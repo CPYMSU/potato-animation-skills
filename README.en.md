@@ -1,5 +1,9 @@
 # Potato Animation Skills
 
+## Kling 4.5 Preview
+
+The minimal installation includes the [offline browser handoff](skills/potato-film-orchestrator/KLING45.md) and a [10-second example](skills/potato-film-orchestrator/kling45.json). Prepare timed prompts, then import a downloaded clip with an optional external mix. No API calls.
+
 ## Recommended single entry point
 
 Run `python tools/install.py ../my-film/.agents/skills --minimal`. Use $potato-film-orchestrator. The full catalog is optional. Reuse approved assets and select one method per missing capability. See [automatic masks](skills/potato-film-orchestrator/MASKS.md) only for shots that need them.

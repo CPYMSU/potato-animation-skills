@@ -1,5 +1,9 @@
 # Potato Animation Skills
 
+## Kling 4.5 Preview 網頁交接
+
+[操作與回接](skills/potato-film-orchestrator/KLING45.md) · [麥田告別 10 秒範例](skills/potato-film-orchestrator/kling45.json)。精簡版已內建，保留手繪首幀，輸出提示詞和設定，下載片段可接回既有時間軸。全程無 API。
+
 ## 建議只安裝一個入口
 
 ~~~sh

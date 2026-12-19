@@ -1,4 +1,4 @@
 interface:
-  display_name: "Potato · 離線導演稿"
-  short_description: "撰寫文字或首幀續動導演稿，對照鏡內節拍、聲音和接觸保護格"
-  default_prompt: "使用 $potato-kling-direction，將這份分鏡寫成離線導演稿，核對跨鏡動作和聲音落格。"
+  display_name: "Potato · Kling 4.5 Preview"
+  short_description: "可靈網頁首尾幀導演稿、單份試片設定與下載片段回接"
+  default_prompt: "使用 $potato-kling-direction，準備可直接貼入 Kling 4.5 Preview 的手繪動畫導演稿和首尾幀設定，不自動提交。"
