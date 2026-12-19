@@ -1,11 +1,20 @@
 ---
 name: potato-kling-direction
-description: Kling 4.5 Preview 網頁圖生影片、首尾幀、離線導演稿、首幀續動與多鏡接續，對照分鏡、聲音與保護格。Use to plan shot prompts or check an offline 24 fps directing draft.
+description: Kling 動漫打戲、參考圖分工、成片續寫、4.5 Preview 網頁首尾幀、離線導演稿與多鏡接續。Use to plan shot prompts or check an offline 24 fps directing draft.
 ---
 
 # 從分鏡寫到可畫的動作
 
-預設只寫一段自然動作，保留方向、因果、接觸和後果。格號供剪輯，步幅與細部運鏡交給模型。 見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
+預設只寫一段自然動作，保留方向、因果、接觸和後果。格號供剪輯，步幅與細部運鏡交給模型。見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
+
+## 續拍已採用的動作戲
+
+1. 分開記錄原提示、實際成片與新設想。找出觀眾最後看到的動作和聽到的半句話，讓下一拍接住它。優先沿用獲選版本的畫風和角色。未採用的試片不進入連戲紀錄。
+2. 選一個明顯轉折。先讓觀眾看懂對手的辦法，再讓另一方看破或利用它。用看得見的結果交給下一鏡。刪掉重播上段高潮、提前揭露結果的畫面和無關角色。
+3. 每張輸入圖只交代一個主要用途。上一段的片尾特寫能鎖定表情，場上人物的位置另用同軸全景交代。從選圖完成後的實際順序重編圖號。首尾幀和多圖參考的用途分開核對。
+4. 在導演稿保留 beats。給 Kling 的 performance 寫清不可省略的轉折，讓模型決定如何完成動作。只有需要同步的鏡頭才改用 timing=windows 並移除 performance。時間碼供剪輯對點，無法保證實際命中時刻。
+
+需要選方法或比較寫法時，查[動漫演出範例、七份官方流程與四份社群參考](references/ANIME.md)。
 
 **影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 

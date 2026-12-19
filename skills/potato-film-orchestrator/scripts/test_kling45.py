@@ -34,6 +34,23 @@ class Kling(unittest.TestCase):
         with self.assertRaises(ValueError):
             packet(self.data,self.root)
 
+    def test_free_action_then_timed_continuation(self):
+        first=self.data["shots"][0]
+        first["performance"]="白鴿在旅人掌心歇了一會兒才起飛，兩人揮別。"
+        second=dict(shot="wheatfield_02",frames=48,join="continue",opening=first["ending"],
+                    camera="保持全景。",timing="windows",beats=[[1,48,"move","旅人走出畫面。"]],
+                    ending="青年獨自站在小徑上。")
+        self.data["shots"].append(second)
+        settings,text=packet(self.data,self.root)
+        self.assertIn(first["performance"],text)
+        self.assertNotIn(first["beats"][0][3],text)
+        self.assertEqual(settings["editorial"][0]["beats"],first["beats"])
+        self.assertEqual(settings["editorial"][1]["start_frame"],241)
+        self.assertIn("約 10–12 秒",text)
+        second["performance"]="走遠。"
+        with self.assertRaisesRegex(ValueError,"free performance or timed beats"):
+            packet(self.data,self.root)
+
     def test_limits(self):
         self.data.pop("first_frame")
         self.data["mode"]="text"
