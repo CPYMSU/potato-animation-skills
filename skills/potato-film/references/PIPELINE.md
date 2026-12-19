@@ -1,5 +1,7 @@
 # 動畫製作與返工
 
+先按[逐鏡與場景審查](../../potato-storyboard/references/SHOT_REVIEW.md)檢查整條觀看路徑。預演後用同版 --production 複驗，草稿輸出不能作正式製作依據。
+
 新作先交[分鏡漫畫](../../potato-storyboard/references/COMIC.md)與機位圖，附逐句聲音提示。再配聲試演，核對方向、接觸和停頓，最後進正式製作。
 
 以[導演稿](../../potato-kling-direction/SKILL.md)接續分鏡。預演後用實際時間表核對每鏡，精畫前解決接觸與遮擋矛盾，建立[獨立圖層清單](../../potato-ai-layered-scene/SKILL.md)。已鎖定的片段只核對影響範圍。

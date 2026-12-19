@@ -6,6 +6,8 @@
 
 ## 編劇與改稿
 
+製作動畫前，Codex 自動執行[逐鏡與場景審查](skills/potato-storyboard/references/SHOT_REVIEW.md)。含跨章狀態、入畫、軸線、對話、危機時間及舊素材復用。試跑 `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --production`。
+
 使用[編劇入口](skills/potato-screenwriter/SKILL.md)。可以直接給口述或劇本，例如「請用 $potato-screenwriter 找出觀眾不知道為何換場的地方，保留懸念，給最小改稿」。[離線檢查範例](skills/potato-screenwriter/CHECK.md)沿用末班船分鏡。分開核對章節選單和劇中揭露的時間，避免標題早說出答案。舊安裝請先試裝到新目錄，再比較本機修改。
 
 ## 把故事排成分鏡漫畫

@@ -5,6 +5,8 @@ description: 追蹤多鏡頭動畫製作和交接的任務、依賴、費用及�
 
 # 動畫製作統籌
 
+涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
+
 新動畫先安排[分鏡漫畫與機位圖](../potato-storyboard/SKILL.md)和[逐句聲音設計](../potato-voice-direction/SKILL.md)。製作清單分列連讀、動態分鏡、步態試演、正式演出與成片。跨鏡重用的動作逐處檢查[插幀時間表](../potato-gpu-animation/REEL.md)。
 
 動畫及視聽工作依[人工審片](../potato-human-review/SKILL.md)分派。逐格目視與觀感決定留給人，代理負責材料、定位、技術驗證及返工。帳本的技術完成不會改變人工狀態。換版、續作時保留舊版原話，另列新版本待複看區段。

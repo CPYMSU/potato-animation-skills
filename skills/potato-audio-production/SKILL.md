@@ -5,6 +5,8 @@ description: 規劃及核對動畫語音、雙語字幕、擬音、音樂、空�
 
 # 配音與聲音製作
 
+涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
+
 動畫製作依[角色選聲與配音](../potato-voice-direction/SKILL.md)，從漫畫格核對鏡距、口型可見性和角色正在做的事。台詞、表演指示與聲場各自保存。把足音對到[接觸格](../potato-cg-acting/WALK.md)。
 
 需要評定配音、情緒或環境聲時，依[人工聽看分工](../potato-human-review/EXAMPLES.md)提供音量匹配、附時間點的有聲片段。助理核對波形、同步和失真，人判斷聽感。

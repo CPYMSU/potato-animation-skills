@@ -5,6 +5,8 @@ description: 製作或修復 2D CG 人物表演、走路腳滑、上下樓、口
 
 # 人物表演與逐格驗收
 
+涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
+
 由人逐格判斷表演和穿幫。按[人工審片](../potato-human-review/SKILL.md)交付全片與同格比較，助理對每則回報自行追查原始動作和接觸格。無警示的區域也可回報。
 
 新作先依[角色設定](../potato-character-model-sheet/SKILL.md)畫一版能連讀的[分鏡漫畫](../potato-storyboard/SKILL.md)。讓人一眼看清站位、視線和動作結果。漫畫每格保留對應鏡號，接觸與反應可以各占一格。再把這些格配上聲音排成[動態分鏡](../potato-animation-previs/SKILL.md)，試過節奏與承重再精畫。插幀後做[連續性檢查](../potato-animation-continuity/SKILL.md)。返工先確認[最小重算範圍](../potato-render-cache/SKILL.md)。

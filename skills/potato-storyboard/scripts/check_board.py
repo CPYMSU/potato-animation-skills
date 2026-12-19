@@ -223,12 +223,41 @@ def main():
     output.add_argument("--comic", type=Path, help="Write a new panel reading copy")
     parser.add_argument("--require-images", action="store_true", help="Require an image on every comic beat")
     output.add_argument("--html", type=Path, help="Write a new offline author copy")
+    parser.add_argument('--next', type=Path, action='append', default=[], help='Append chapter in playback order')
+    parser.add_argument('--review', type=Path, help='Review JSON (default: <board>.audit.json)')
+    parser.add_argument('--template', type=Path, help='Create a new draft review with current shot versions')
+    parser.add_argument('--production', action='store_true', help='Require complete shot and cut review')
     args = parser.parse_args()
+    if args.template and (args.production or args.review):
+        parser.error('template is draft only')
+    if args.next and (args.comic or args.html):
+        parser.error('export comic/html per board before checking the complete path')
     if args.require_images and not args.comic:
         parser.error('--require-images needs --comic')
     try:
         data = json.loads(args.board.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+        from shot_review import run, template
         check(data)
+        boards = [data]
+        for path in args.next:
+            chapter = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_keys)
+            check(chapter)
+            boards.append(chapter)
+        sidecar = args.review or args.board.with_suffix('.audit.json')
+        if args.template:
+            with args.template.open('x', encoding='utf-8') as out:
+                json.dump(template(boards), out, ensure_ascii=False, indent=2)
+                out.write('\n')
+        if not args.template and (args.review or sidecar.exists()):
+            review = json.loads(sidecar.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_keys)
+            blocked = run(boards, review)
+            if blocked and args.production:
+                parser.error('PRODUCTION_BLOCKED: resolve shot review issues before production')
+            print('DRAFT_ONLY' if blocked else 'SHOT_REVIEW_CHECKED')
+        elif args.production:
+            parser.error('PRODUCTION_BLOCKED: missing review, use --template first')
+        else:
+            print('DRAFT_ONLY: no completed shot review checked')
         if args.comic:
             from comic_view import comic
             result = comic(data, args.board.parent, args.require_images)

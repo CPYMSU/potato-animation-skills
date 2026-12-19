@@ -1,0 +1,151 @@
+[
+  {
+    "id": "1/F01A",
+    "previous": null,
+    "version": "b1c58bbc8bc1fb8665afc95df4f832967d37592ea97ecd6ff02816994d5bee15",
+    "cut": "opening",
+    "evidence": "wheel定船位，arrive眼神接住腳步",
+    "start": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "學徒",
+      "boat": "靠岸"
+    },
+    "end": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "學徒",
+      "boat": "靠岸"
+    },
+    "bridges": {},
+    "dialogue": {
+      "V1": "船長喊方向，學徒朝舵邊跑"
+    },
+    "status": "clear",
+    "fix": "",
+    "purpose": "誘導觀眾以為他趕船",
+    "cause": "末班渡輪將走，腳步引船長望右",
+    "staging": "船長在左，學徒從右跑入，布包藏背後",
+    "performance": "跑向船長，學徒不揮手",
+    "timing": "先停18格聽清船繩，再讓腳步靠近",
+    "assets": "沿用岸邊廣角底圖",
+    "arrivals": {
+      "captain": "wheel 起幅已在舵旁",
+      "apprentice": "arrive 第18格循右方腳步跑入"
+    }
+  },
+  {
+    "id": "1/F01B",
+    "previous": "1/F01A",
+    "version": "2666aa5a64d7fac8f02da2b99e607fe373c2547c6a1f1bcc2fe893f9df968baa",
+    "cut": "continuous",
+    "evidence": "reveal左手由背後伸出，結距掌一指",
+    "start": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "學徒",
+      "boat": "靠岸"
+    },
+    "end": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "學徒",
+      "boat": "靠岸"
+    },
+    "bridges": {},
+    "dialogue": {},
+    "status": "clear",
+    "fix": "",
+    "purpose": "亮出包仍保留上船可能",
+    "cause": "對上視線後左手向前",
+    "staging": "木樁居中，同側切近，手從右進",
+    "performance": "手先伸出，船長張掌接",
+    "timing": "84格露包，留到95格看清距離",
+    "assets": "裁原機位，另備手勢",
+    "arrivals": {}
+  },
+  {
+    "id": "1/F01C",
+    "previous": "1/F01B",
+    "version": "d73a42731af0ed3ffc3ac25a8d727049bbf03a8a3b0a839211bbab0a3ed608a4",
+    "cut": "continuous",
+    "evidence": "grip到weight不中斷承重",
+    "start": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "學徒",
+      "boat": "靠岸"
+    },
+    "end": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "船長",
+      "boat": "靠岸"
+    },
+    "bridges": {
+      "in.bundle": "108共握，122學徒指節離繩"
+    },
+    "dialogue": {
+      "V2": "船長接穩後才說重，學徒已鬆手"
+    },
+    "status": "clear",
+    "fix": "",
+    "purpose": "讓重量先於話語",
+    "cause": "布包送到掌邊，船長才握結",
+    "staging": "左手交右掌，保持木樁所在側",
+    "performance": "指節鬆開後肘下沉才說重",
+    "timing": "108握緊，122鬆手，128沉肘",
+    "assets": "共握與放手分別畫保護格",
+    "arrivals": {}
+  },
+  {
+    "id": "1/F01D",
+    "previous": "1/F01C",
+    "version": "6fd12d080c0858aaab5debb33d5ea69e12ae11b32c54c595732366c717d70830",
+    "cut": "continuous",
+    "evidence": "depart水縫擴大，handoff繩結完整",
+    "start": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "船長",
+      "boat": "靠岸"
+    },
+    "end": {
+      "place": "碼頭",
+      "time": "傍晚",
+      "axis": "船左岸右",
+      "danger": "safe",
+      "bundle": "船長",
+      "boat": "離岸"
+    },
+    "bridges": {
+      "in.boat": "176舷邊出現水縫"
+    },
+    "dialogue": {
+      "V3": "自語，岸上的人聽不到，沒有回應"
+    },
+    "status": "clear",
+    "fix": "",
+    "purpose": "看清學徒留岸",
+    "cause": "交接完成，渡輪離開",
+    "staging": "回原側，鞋留在岸右，船向左",
+    "performance": "船長不再喊，學徒停腳",
+    "timing": "176見水縫，216到239保留結和鞋",
+    "assets": "復用首鏡岸景，船體獨立移動",
+    "arrivals": {}
+  }
+]

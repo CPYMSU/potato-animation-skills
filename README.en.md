@@ -6,6 +6,8 @@ Twenty-seven Codex skills for 2D animation, with Python tools for checking an ap
 
 ## Story to screen
 
+Codex runs a [shot and scene review](skills/potato-storyboard/references/SHOT_REVIEW.md) before production. Check each viewing path, including cuts between chapters. Run `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --production`.
+
 Use [screenwriting](skills/potato-screenwriter/SKILL.md) to review motivation, transitions, dialogue and reveal timing. Keep proposed edits separate from locked text. Try the [offline story checks](skills/potato-screenwriter/CHECK.md) before boarding. Check chapter menus and captions at the time viewers can first see them.
 
 Start with the [panel reading copy](skills/potato-storyboard/references/COMIC.md) and [camera and dialogue pages](skills/potato-storyboard/references/CHECK.md). Try `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --comic ferry.html`. The example is a text layout. Add local images for an illustrated copy and pass `--require-images` to reject missing panels. [Direct voices](skills/potato-voice-direction/SKILL.md) to the acting in each shot, time the animatic, then check [foot contact](skills/potato-cg-acting/WALK.md), [faces](skills/potato-cg-acting/FACE.md) and the [interpolation schedule](skills/potato-gpu-animation/REEL.md).

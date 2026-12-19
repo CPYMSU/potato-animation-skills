@@ -5,6 +5,8 @@ description: 規劃與驗收遊戲內過場、插畫膠卷和引擎演出，涵�
 
 # 遊戲內過場
 
+涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
+
 拆鏡前先按[編劇流程](../potato-screenwriter/SKILL.md)核對換場原因、人物知情與台詞目的。鎖稿時保留原文，分列疑點和候選。沿用事件與台詞 ID。
 
 新作先交[可連讀的分鏡漫畫和機位圖](../potato-storyboard/SKILL.md)，再接有時間碼的預演。互動分支各自記下選項前後的在場人物、道具和玩家可知資訊。用[角色選聲](../potato-voice-direction/SKILL.md)對照分支情境。

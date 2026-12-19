@@ -1,9 +1,11 @@
 ---
 name: potato-storyboard
-description: 將作者想法、文章、口述、小說、劇本、分場稿或補充意見轉成可連讀的分鏡漫畫、可繪製的逐鏡分鏡，附每句配音提示詞。用於分鏡細化、對白與場面調度、跨幕核對、改鏡與交接。Use for prose-to-storyboard adaptation, concrete shot lists, continuity across scenes and per-line voice prompts before previs, art or recording.
+description: 將作者想法、文章、口述、小說、劇本、分場稿或補充意見轉成可連讀的分鏡漫畫、可繪製的逐鏡分鏡，附每句配音提示詞。用於逐鏡與場景合理性審查、分鏡細化、對白與場面調度、跨幕核對、改鏡與交接。Use for prose-to-storyboard adaptation, concrete shot lists, continuity across scenes and per-line voice prompts before previs, art or recording.
 ---
 
 # 從原文到可以畫的分鏡
+
+涉及動畫製作或續作時，自動按[逐鏡與場景審查](references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
 
 拆鏡前先按[編劇流程](../potato-screenwriter/SKILL.md)核對換場原因、人物知情與台詞目的。鎖稿時保留原文，分列疑點和候選。沿用事件與台詞 ID。
 
