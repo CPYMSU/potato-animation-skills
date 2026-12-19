@@ -1,0 +1,24 @@
+---
+name: potato-film
+description: 規劃與製作 2D 動畫短片、預告及離線 CG。Use for storyboards, animatics, shot direction, animation production, compositing, audio and delivery review.
+---
+
+# 2D 動畫電影製作
+
+先確認觀眾應從這一場看懂什麼，記下劇本版號、長度、交付媒介與授權範圍。只要求方案時，在對話中交付分鏡或工作清單。這套工具以每秒 24 格為基準，成片從 0 起算，單鏡工作格從 1 起算。
+
+## 先做一段看得出難度的試片
+
+挑一個能暴露問題的表演。若手從臉前越過，再把道具放下，先看遮擋前、接觸中和鬆手後的三張。定下視線、節奏及聲音落點後，再補動作。長片可參考[三十秒試片](references/TEST_SHOT.md)。依專案要求決定何時擴展，記錄哪些項目尚待審看。
+
+1. 對照[能力盤點](references/CAPABILITY.md)整理可用原畫、空景、聲帶與缺件。保留修改前的版本。除非另有授權，素材、聲音與個人工作記錄留在本機。
+2. 用[鏡頭表](references/SHOTS.md)選擇插畫、引擎或表演鏡頭。先定[場景構圖](../potato-scene-director/SKILL.md)和[角色造型](../potato-character-model-sheet/SKILL.md)，再以[預演](../potato-animation-previs/SKILL.md)驗證節奏。需要遊戲內觸發、跳過或重看時讀[過場](../potato-cutscene/SKILL.md)。
+3. 依[人物表演](../potato-cg-acting/SKILL.md)和[拆件動畫](references/PUPPET.md)選擇換畫或分層。按[底圖與接觸檢查](../potato-cg-acting/PLATE_LOCK.md)鎖定乾淨底圖。比對齊全的工作格後才加入相機、雨霧、粒子及調色。若選用[插幀](../potato-gpu-animation/SKILL.md)，同時提供原畫停格版。
+4. 先做[連續性檢查](../potato-animation-continuity/SKILL.md)，再檢視合成結果與最終解碼畫面。修改原畫或聲軌時按[快取規則](../potato-render-cache/SKILL.md)定位受影響的格。核對[美術](../potato-art-director/SKILL.md)、[聲音](references/AUDIO.md)、[輸出](references/RENDER.md)與[驗收](references/ACCEPTANCE.md)。
+5. 按[製作流程](references/PIPELINE.md)存檔交接。長任務可用[分工表](references/ROLES.md)和[本機帳本](../potato-persistent/SKILL.md)保存版本與證據。
+
+## 重現與審看
+
+- 畫面由鏡號、格號、素材、固定種子和參數決定。重算同一格時先驗證無損工作圖。影片解碼後另查色域、時間碼與聲音同步。
+- 執行引擎鏡頭時，以隔離的演出資料播放，關閉存檔、網路、輸入、交易和獎勵。工具、權重和渲染快取留在製作環境。
+- 只使用原創或有授權的素材。記錄真實繪製來源，缺件標為待補。工具通過、目視通過和作者確認分開記錄。

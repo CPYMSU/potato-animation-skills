@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>逐格審片 · Potato Animation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14181e;color:#f4e9cd;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header,nav{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;padding:10px 16px}
+b,#status[data-issue="true"]{color:#ffe1a1}
+button,select{color:inherit;background:#252c36;border:1px solid #596273;border-radius:6px;padding:.4em .7em;font:inherit;max-width:100%}
+button,select,input{cursor:pointer;accent-color:#e3af62}
+button:disabled{opacity:.5;cursor:default}
+#play{background:#ffe1a1;color:#271e11}
+#status{font-size:15px;overflow-wrap:anywhere}
+#stats{color:#c3c8d3;font-size:14px}
+input{min-width:5em;flex:auto}
+#frame{margin:0 auto;position:relative;isolation:isolate;overflow:hidden;background:repeating-conic-gradient(#333 0 25%, #222 0 50%) 0 0/24px 24px}
+img{position:absolute;max-width:none;display:block}
+main{max-width:100%;max-height:75vh;overflow:auto}
+nav{background:#1e242b;margin-bottom:14px}
+footer{padding:14px;color:#c3c8d3;font-size:14px}
+@media(max-width:640px){header,nav{gap:.4em;padding:8px}#at{flex-basis:100%;order:-1}#status{flex-basis:100%;min-height:3em}}
+:root{color-scheme:dark}
+select{-webkit-appearance:none;appearance:none;color:#f4e9cd;background-color:#252c36;padding-right:2.05em;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 1.05em) 53%,calc(100% - .72em) 53%;background-size:.35em .35em;background-repeat:no-repeat}
+select:focus-visible,button:focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
+@media(forced-colors:active){select{-webkit-appearance:menulist;appearance:auto;background-image:none}}
+</style>
+<header><b>逐格審片</b><span id="stats"></span><span id="status" role="status">載入中…</span></header>
+<nav><button id="prev">← 上格</button><button id="play">播放</button><button id="next">下格 →</button>
+<input id="at" type="range" min="0" aria-label="影格">
+<select id="speed" aria-label="速度"><option value=".25">¼ 速</option><option value="1">原速</option></select>
+<select id="zoom" aria-label="放大"><option value="1">100%</option><option value="2">200%</option><option value=".5">50%</option><option value="fit">適應視窗</option></select>
+<select id="view" aria-label="比對"><option value="single">本格</option><option value="prev">前格疊看</option><option value="next">後格疊看</option><option value="ref">參考畫</option><option value="diff">參考差異</option></select>
+<select id="focus" aria-label="動作"></select><button id="find">下一處警示</button></nav>
+<main><div id="frame"></div></main>
+<footer>← → 逐格翻看，空白鍵播放或暫停。100% 時每個原畫像素對應一個 CSS 像素。超差按 RGBA 數值計算，透明區的疊看與差異顯示只供參考。此頁等圖片解碼後才換格，節奏與聲音請另看輸出影片。</footer>
+<script>
+'use strict'
+const data=/*FRAMES*/, rows=data.frames, $=name=>document.getElementById(name)
+const at=$('at'), focusOn=$('focus'), label=$('status'), frame=$('frame'), port=frame.parentElement
+const warnings=data.warnings
+$('stats').textContent=rows.length+' 格 · '+data.fps+' fps · '+warnings.length+' 處警示 · '+data.manual.length+' 項僅目視'
+at.max=rows.length-1
+focusOn.add(new Option('全畫面',''))
+for(const t of data.checks) focusOn.add(new Option(t.id,t.id))
+
+let timer=0, serial=0, run=0, playing=false
+function stop(){
+ playing=false; run++; clearTimeout(timer); $('play').textContent='播放'
+}
+function step(direction){
+ at.value=(Number(at.value)+direction+rows.length)%rows.length
+ return draw()
+}
+async function image(id,src){
+ const img=new Image()
+ img.id=id; img.alt=id==='cur'?'本格':'比對格'; img.src=src
+ await img.decode()
+ if(img.naturalWidth!==data.size[0]||img.naturalHeight!==data.size[1]) throw Error('size')
+ return img
+}
+function prepare(i){
+ const row=rows[i], type=$('view').value
+ const active=row.checks.find(c=>c.id===focusOn.value)
+ const source=type==='prev'?rows[i-1]?.src:type==='next'?rows[i+1]?.src:
+    (type==='diff'||type==='ref')?active?.reference:null
+ const decoded=Promise.all([image('cur',row.src),source?image('layer',source):null]).catch(()=>null)
+ return {i,row,type,active,source,decoded}
+}
+async function draw(locate=false, prepared=prepare(Number(at.value)), token=run){
+ const n=++serial, {i,row,type,active,source,decoded}=prepared
+ const test=data.checks.find(t=>t.id===focusOn.value)
+ const [x,y,r,b]=test?test.roi:[0,0,...data.size]
+ const tag='第 '+row.frame+' 格'
+ const warningsHere=row.checks.filter(c=>c.warning)
+ const info=active?.reference?'超差 '+active.changed+' px　最大色差 '+active.peak+
+   (active.peak_at?'（'+active.peak_at.join(', ')+ '）':''):(test&&!active?'動作範圍以外':'待目視檢查')
+ const text=tag+(active?.warning?'　⚠ 需檢查':warningsHere.length?'　此格另有警示':'')+'　'+info+
+  (!source&&type!=='single'?'　無對照，顯示本格':'')
+ // Only swap decoded pairs. A stale scrub or paused playback cannot replace a newer frame.
+ const pair=await decoded
+ if(n!==serial||token!==run)return
+ at.value=i; at.setAttribute('aria-valuetext',tag)
+ if(!pair){
+  stop(); frame.replaceChildren(); delete frame.dataset.frame
+  label.dataset.issue='true'
+  label.textContent=tag+'　載入失敗，請確認本機原圖、對照圖及尺寸。'
+  return
+ }
+ label.dataset.issue=String(warningsHere.length>0)
+ label.textContent=text
+ const [cur,layer]=pair
+ const available=Math.max(80,Math.min(innerHeight*.74,innerHeight-port.offsetTop-8))
+ const z=$('zoom').value==='fit'?Math.min(1,port.clientWidth/(r-x),available/(b-y)):Number($('zoom').value)
+ frame.style.cssText='width:'+(r-x)*z+'px;height:'+(b-y)*z+'px'
+ const images=layer?[cur,layer]:[cur]
+ for(const img of images){
+  img.style.cssText='width:'+data.size[0]*z+'px;height:'+data.size[1]*z+'px;left:'+(-x*z)+'px;top:'+(-y*z)+'px'
+  if(z>=1)img.style.imageRendering='pixelated'
+ }
+ if(layer){
+  if(type==='prev'||type==='next')layer.style.opacity='.5'
+  if(type==='ref')cur.style.visibility='hidden'
+  if(type==='diff')layer.style.mixBlendMode='difference'
+ }
+ frame.replaceChildren(...images)
+ frame.dataset.frame=row.frame
+ if(locate&&active?.peak_at){
+  const [u,v]=active.peak_at
+  port.scrollLeft=(u-x+.5)*z-port.clientWidth/2
+  port.scrollTop=(v-y+.5)*z-port.clientHeight/2
+ }
+}
+function toggle(){
+ if(playing)return stop()
+ playing=true; $('play').textContent='暫停'
+ const token=++run, interval=1000/data.fps/Number($('speed').value)
+ // Decode just the next pair during the hold. If decoding lags, show every exposure.
+ let target=performance.now()+interval
+ function schedule(){
+  if(run!==token)return
+  const pending=prepare((Number(at.value)+1)%rows.length)
+  timer=setTimeout(async()=>{
+   if(run!==token)return
+   await draw(false,pending,token)
+   target=Math.max(target+interval,performance.now()+interval*.75)
+   schedule()
+  },Math.max(0,target-performance.now()))
+ }
+ schedule()
+}
+$('find').disabled=!warnings.length
+$('find').onclick=()=>{
+ stop()
+ const current=rows[Number(at.value)].frame
+ const index=warnings.findIndex(([num,id])=>num===current&&id===focusOn.value)
+ const [num,id]=(index>=0?warnings[index+1]:warnings.find(([num])=>num>=current))||warnings[0]
+ at.value=num-rows[0].frame;focusOn.value=id;draw(true)
+}
+$('prev').onclick=()=>{stop();step(-1)}
+$('next').onclick=()=>{stop();step(1)}
+$('play').onclick=toggle
+$('speed').onchange=()=>{if(playing){stop();toggle()}}
+focusOn.onchange=()=>{
+ stop()
+ const range=data.checks.find(t=>t.id===focusOn.value)?.frames
+ const current=rows[Number(at.value)].frame
+ if(range&&(current<range[0]||current>range[1]))at.value=range[0]-rows[0].frame
+ port.scrollLeft=0;port.scrollTop=0;draw()
+}
+for(const t of [at,$('view'),$('zoom')])t.oninput=()=>{stop();draw(t===$('zoom'))}
+window.addEventListener('resize',()=>{if($('zoom').value==='fit')draw()})
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return
+ if(!['ArrowLeft','ArrowRight',' '].includes(e.key))return
+ e.preventDefault()
+ if(e.key===' ')toggle()
+ else{stop();step(e.key==='ArrowLeft'?-1:1)}
+})
+// Offline annotations can link to an exact frame without creating a second data file.
+function bookmark(){
+ stop()
+ const params=new URLSearchParams(location.hash.slice(1))
+ const id=params.get('check')
+ focusOn.selectedIndex=1
+ if(id!==null && [...focusOn.options].some(o=>o.value===id))focusOn.value=id
+ const scope=data.checks.find(t=>t.id===focusOn.value)?.frames||[rows[0].frame,rows.at(-1).frame]
+ const f=params.get('frame')
+ const target=/^\d+$/.test(f)&&Number(f)>=scope[0]&&Number(f)<=scope[1]?Number(f):scope[0]
+ at.value=target-rows[0].frame
+ for(const [key,initial] of [['zoom',innerWidth<720?'fit':'1'],['view','single']]){
+  const option=params.get(key)
+  $(key).value=[...$(key).options].some(o=>o.value===option)?option:initial
+ }
+ port.scrollLeft=0;port.scrollTop=0
+ draw(true)
+}
+window.addEventListener('hashchange',bookmark)
+bookmark()
+</script>
+</html>

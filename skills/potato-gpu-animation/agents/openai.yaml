@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 選擇性插幀"
+  short_description: "保留關鍵原畫和接觸格，分段生成並對照 RIFE 中間畫格"
+  default_prompt: "使用 $potato-gpu-animation，檢查這份鏡頭時間表的插幀與保護區，先輸出原畫停格基準版。"

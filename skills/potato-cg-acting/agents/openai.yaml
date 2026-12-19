@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 人物表演與底圖鎖定"
+  short_description: "檢查換畫、抓放、眨眼和遮擋，定位動作附近的背景偏色與接縫"
+  default_prompt: "使用 $potato-cg-acting，比對核准底圖、動作遮罩和逐格畫面，追查手移開後的局部變色。"

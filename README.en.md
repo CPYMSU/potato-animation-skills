@@ -1,0 +1,39 @@
+# Potato Animation Skills
+
+[繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
+
+Fourteen Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+
+## Run the offline example
+
+Use Python 3.10 or newer in a virtual environment. Run these commands from the root of the extracted archive or checkout.
+
+~~~sh
+python -m pip install -r requirements.txt
+python tools/demo.py demo-out
+~~~
+
+Open `demo-out/review/index.html` in a browser. Two intentional defects appear in a synthetic 12-frame strip. At frame 7 a single background pixel changes by one blue level. At frame 9 a protected detail inside the motion mask changes one frame before the block touches the light. The correct light change at frame 10 passes. Compare `demo-out/clean-review/index.html`. Keep the image directories beside the reports. Use arrow keys to step and Space to play. Choose a new output directory on subsequent runs.
+
+The example needs no game, GPU, account, API or model. It generates test patterns and reports locally. A zero-difference check applies to static regions before camera movement, effects and encoding. A reader still needs to check acting, timing, occlusion and the decoded film.
+
+## Install the collection
+
+Choose a project without conflicting skill names. The installer checks the destination before writing and never overwrites an existing skill. It uses only Python's standard library.
+
+~~~sh
+python tools/install.py ../my-short/.agents/skills --dry-run
+python tools/install.py ../my-short/.agents/skills
+~~~
+
+Start a new Codex session in the target project. Try “Use $potato-film to plan a 30-second shot list from my script. Identify contact poses and frames to protect before commissioning artwork.”
+
+Keep all 14 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
+
+## Production and verification
+
+- Prepare a 24 fps [timeline](skills/potato-gpu-animation/example.json) per shot. The first local frame is 1. Keep cuts, blinks and contact changes out of interpolation.
+- Verify the clean plate, approved per-frame masks and reference details through [plate_guard.py](skills/potato-cg-acting/scripts/plate_guard.py). Bind its receipt to the timeline as shown in [PLATE_LOCK.md](skills/potato-cg-acting/PLATE_LOCK.md).
+- Compare the held baseline with an optional local RIFE candidate. Review the final decoded movie separately. See the [Windows guide](skills/potato-gpu-animation/WINDOWS.md) for GPU setup and encoding checks.
+- Run `python tools/verify.py` for a temporary installation, link checks, regression tests and the synthetic example. One browser test is optional. To run it, set `NODE_PATH` to the directory containing the Playwright package, install the matching browser and add `--browser chromium` or `--browser webkit`. GPU inference tests use a test double.
+- Only use trusted local inputs, tools and caches. No private project files, game code, original artwork, voice recordings, model weights or external binaries are included. Check the applicable terms for your own models and assets.

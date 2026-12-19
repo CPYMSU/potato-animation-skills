@@ -1,0 +1,37 @@
+{
+  "goal": "以已授權素材完成一段 12 格動作預演，驗證固定底圖和接觸時序。僅供本機審看。",
+  "level": "Development",
+  "slots": 2,
+  "budget": 0,
+  "tasks": {
+    "routine": {
+      "module": "動作預演",
+      "weight": 3,
+      "priority": 1,
+      "depends": [],
+      "writes": [
+        "work/shot/poses"
+      ],
+      "accept": "交付時間表，標明第 6 至 9 格的接觸與遮擋，這四格只用核准原畫。"
+    },
+    "hearth": {
+      "module": "背景原畫",
+      "weight": 2,
+      "depends": [],
+      "writes": [
+        "work/shot/plates"
+      ],
+      "accept": "核對無人物底圖、色域和固定取樣，保留來源雜湊。"
+    },
+    "journey": {
+      "module": "逐格審片",
+      "weight": 2,
+      "depends": [
+        "routine",
+        "hearth"
+      ],
+      "writes": [],
+      "accept": "核對 12 格，附背景驗證報告、接觸前後圖和逐格觀察。"
+    }
+  }
+}

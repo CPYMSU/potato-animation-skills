@@ -1,0 +1,85 @@
+# Potato Animation Skills
+
+**14 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+
+[下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 先試一次背景檢查
+
+角色的手移開後，原處的藍色突然變淺。若兩個剪輯版本沿用同一組偏色原畫，兩版互相比對可能得到零差異。這套流程把**每格**都對回獨立保存的乾淨底圖，並能鎖住動作區內暫時不能變的細節。
+
+用 Python 3.10 以上版本，在解壓或複製後的倉庫根目錄執行。建議使用獨立虛擬環境。只有閱讀或安裝 Skill 時可省略套件安裝。
+
+~~~sh
+python -m pip install -r requirements.txt
+python tools/demo.py demo-out
+~~~
+
+測試資料為 12 格、24 fps 的合成色塊，無須 GPU、帳號、付費服務或遊戲檔案。重跑時另選一個新目錄。
+
+| 打開檔案 | 可驗證的結果 |
+|---|---|
+| `demo-out/review/index.html` | 用「下一處警示」跳到第 7、9 格，對照原圖與差異。兩個刻意引入的偏差都只有一個色階 |
+| `demo-out/blocked.json` | 第 7 格在動作區外改動一個藍色像素，第 9 格在方塊碰到燈以前改動燈色。第 10 格接觸後才允許亮燈 |
+| `demo-out/clean-review/index.html` | 看乾淨版本的 12 格。沒有數值警示，仍保留目視項 |
+| `demo-out/shot.json` 與 `demo-out/plate-lock.json` | 查看可執行時間表、遮罩、取樣及雜湊如何連接 |
+
+審片頁直接在瀏覽器本機打開。保留輸出目錄的相對結構。方向鍵逐格查看，空白鍵播放或暫停。零差異要求適用於運鏡、光效與有損壓縮之前的固定區。最終影片另查解碼色彩、運動和聲畫同步。
+
+## 安裝到動畫專案
+
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 14 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+
+~~~sh
+python tools/install.py ../my-short/.agents/skills --dry-run
+python tools/install.py ../my-short/.agents/skills
+~~~
+
+在目標專案開啟新的 Codex 工作階段，試試以下請求。
+
+> 使用 $potato-film，把我的劇本排成 30 秒的分鏡。請列出接觸和遮擋哪幾格需要補畫，先不生成新素材。
+
+> 使用 $potato-cg-acting，根據我提供的底圖、工作格和動作遮罩，找出手移開後的背景色偏，產生離線審片頁。
+
+說明中的 `skills/` 路徑從本倉庫根目錄起算。安裝到專案後替換成 `.agents/skills/`。`tools/` 以及範例命令留在下載目錄。`potato-gpu-animation` 會載入旁邊的 `potato-cg-acting`，請保持相鄰。使用指令列工具時只讀取可信來源的本機計畫、檔案和程式。
+
+## 八個核心 Skill
+
+| Skill | 適用工作 |
+|---|---|
+| [potato-film](skills/potato-film/SKILL.md) | 從劇本到交付，含[三十秒鏡頭表](skills/potato-film/references/TEST_SHOT.md) |
+| [potato-character-model-sheet](skills/potato-character-model-sheet/SKILL.md) | 造型、表情、比例、道具與跨鏡參照 |
+| [potato-animation-previs](skills/potato-animation-previs/SKILL.md) | 動態分鏡、姿勢節奏與接觸保護格 |
+| [potato-cg-acting](skills/potato-cg-acting/SKILL.md) | 眨眼、抓放、遮擋、底圖鎖定和審片頁 |
+| [potato-gpu-animation](skills/potato-gpu-animation/SKILL.md) | 原畫停格基準、RIFE 中點、前景合成與獨立讀回 |
+| [potato-animation-continuity](skills/potato-animation-continuity/SKILL.md) | 比較固定區、單格閃爍與跨鏡漂移 |
+| [potato-render-cache](skills/potato-render-cache/SKILL.md) | 根據相依內容和雜湊做局部重算 |
+| [potato-cutscene](skills/potato-cutscene/SKILL.md) | 遊戲過場、跳過、重看、低動態與存檔隔離 |
+
+## 六個製作配套 Skill
+
+| Skill | 適用工作 |
+|---|---|
+| [potato-art-director](skills/potato-art-director/SKILL.md) | 精靈、動作可讀性、服飾、色彩與特效 |
+| [potato-scene-director](skills/potato-scene-director/SKILL.md) | 完整場景構圖、鏡位與分層 |
+| [potato-interactive-scene](skills/potato-interactive-scene/SKILL.md) | 深度線、停靠點、物件接觸和局部動畫 |
+| [potato-scene-quality-audit](skills/potato-scene-quality-audit/SKILL.md) | 實際場景和目視審查 |
+| [potato-audio-production](skills/potato-audio-production/SKILL.md) | 配音編目、聲音落點、字幕與混音 |
+| [potato-persistent](skills/potato-persistent/SKILL.md) | 任務依賴、斷點續作、證據與費用帳本 |
+
+## 使用自己的鏡頭
+
+1. 先按[時間表範例](skills/potato-gpu-animation/example.json)準備 24 fps 的單鏡資料、原畫和連號停格樣本。單鏡格號從 1 開始。切鏡、眨眼、握住、放開與遮擋轉換保留原畫。
+2. 依[背景與細節鎖定](skills/potato-cg-acting/PLATE_LOCK.md)準備乾淨底圖與逐格核准遮罩。用 `plate_guard.py` 驗證，通過後把 `plate_guard` 綁定加入時間表。禁止從畫面差異反推允許改變的範圍。
+3. 先做無插幀基準，再按[Windows 手冊](skills/potato-gpu-animation/WINDOWS.md)為合適的格段選用本機 RIFE。GPU 推理、FFmpeg 編碼、繪圖與配音服務各自可選。這個倉庫不會下載模型或送出付費請求。
+4. 用[逐格工具](skills/potato-cg-acting/SKILL.md)查看工作格，再看加上環境與聲音的解碼成片。驗證結果 `BACKGROUND_STABLE` 僅涵蓋受檢範圍。`REVIEW_REQUIRED` 表示仍需目視。
+
+## 驗證整套工具
+
+~~~sh
+python tools/verify.py
+~~~
+
+此指令在臨時目錄試裝、檢查內部連結、執行測試並重跑色偏範例。預設略過一項瀏覽器測試。可另備 Node.js、Playwright、相符的瀏覽器及指向其 `node_modules` 的 `NODE_PATH`，執行 `python tools/verify.py --browser chromium` 或 `--browser webkit`。自動測試用替身檢查推理介面。實際 GPU、編碼器和實機畫質須依目標環境驗證。
+
+本公開版只含可重用的工作方法、程式和測試資料。未附遊戲原始碼、未公開劇本、原畫、成片、聲音、私人紀錄、第三方權重或可執行檔。外部工具、模型及使用者提供的素材沿用各自條款。

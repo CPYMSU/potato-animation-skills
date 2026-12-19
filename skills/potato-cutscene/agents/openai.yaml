@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 遊戲過場"
+  short_description: "規劃插畫與引擎過場，檢查首播跳過、重看、字幕和存檔隔離"
+  default_prompt: "使用 $potato-cutscene，規劃一段可跳過的演出，說明中斷、重看和減少動態的驗收方式。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動作預演"
+  short_description: "用姿勢、聲音落點與接觸時機建立二十四格動畫的分鏡與時間表"
+  default_prompt: "使用 $potato-animation-previs，把這個動作拆成預演姿勢和保護格，先標明接觸和遮擋順序。"

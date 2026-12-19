@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動畫製作統籌"
+  short_description: "按鏡頭記錄工作依賴、交接、輸出證據與費用，續作時核對版本"
+  default_prompt: "使用 $potato-persistent，檢查這次動畫製作的本機進度與證據，列出可續作項目，不啟動付費工作。"

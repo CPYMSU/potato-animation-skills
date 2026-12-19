@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 場景原畫與構圖"
+  short_description: "規劃完整場景的視線、構圖、透視、演員尺度、分層與乾淨底圖"
+  default_prompt: "使用 $potato-scene-director，為這一鏡規劃視線與背景層次，列出人物離開後會露出的區域。"

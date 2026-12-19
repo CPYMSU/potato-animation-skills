@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 跨幀連續性"
+  short_description: "對照原畫、插幀和成片，找出單格閃爍、輪廓漂移及錯誤遮擋"
+  default_prompt: "使用 $potato-animation-continuity，核對基準與候選版關鍵格，按格號列出警示及需要目視的部位。"

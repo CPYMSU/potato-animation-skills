@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動畫美術總監"
+  short_description: "在工作原圖和實際播放尺寸審查配色、角色造型與動作可讀性"
+  default_prompt: "使用 $potato-art-director，對照設定表與播放畫面，指出角色辨識、接觸姿勢或光向的問題。"

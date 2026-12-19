@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 角色設定表"
+  short_description: "鎖定角色轉面、比例、表情、左右手、道具接觸與色彩依據"
+  default_prompt: "使用 $potato-character-model-sheet，用指定參考圖建立角色造型表，標出缺失角度和待確認的手勢。"

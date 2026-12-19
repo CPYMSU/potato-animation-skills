@@ -1,0 +1,17 @@
+{
+  "shot": "boat-demo",
+  "fps": 24,
+  "frames": 12,
+  "protected": [[6, 9]],
+  "keys": [
+    [1, "001.png", "mid"],
+    [3, "003.png", "mid"],
+    [5, "005.png", "hold"],
+    [6, "006.png", "hold"],
+    [7, "007.png", "hold"],
+    [8, "008.png", "hold"],
+    [9, "009.png", "hold"],
+    [10, "010.png", "mid"],
+    [12, "012.png", "end"]
+  ]
+}

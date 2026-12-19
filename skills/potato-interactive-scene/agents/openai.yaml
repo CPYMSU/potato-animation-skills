@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 互動演出與局部動畫"
+  short_description: "按場景原圖標註前後景、深度、接觸點、局部光源與物件動畫"
+  default_prompt: "使用 $potato-interactive-scene，依核准原畫規劃演員經過前景時的遮擋、接觸點和物件狀態。"

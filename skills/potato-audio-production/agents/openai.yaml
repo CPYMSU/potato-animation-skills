@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動畫聲音製作"
+  short_description: "核對角色演出、語音、字幕、擬音、音樂、費用和混音的交付證據"
+  default_prompt: "使用 $potato-audio-production，依鏡頭表核對台詞、字幕與聲音落點，先列出缺件，不送錄。"

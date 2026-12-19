@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 局部重算"
+  short_description: "按檔案內容和鏡頭依賴決定返工格號，驗證重用及重算的結果"
+  default_prompt: "使用 $potato-render-cache，分析這次更換原畫後要重算的畫格和需要複驗的切點。"

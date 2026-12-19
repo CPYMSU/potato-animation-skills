@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 場景獨立審查"
+  short_description: "從真實畫面和播放結果檢查構圖、接地、前景遮擋和裝置差異"
+  default_prompt: "使用 $potato-scene-quality-audit，先獨立查看實際畫面和連續運動，再報告可見的場景問題和未驗證項。"
