@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 賽璐璐差分合成"
+  short_description: "複用靜態底圖，替換口型、眼瞼與完整動作，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-cel-animation，複用靜態底圖，替換口型、眼瞼與完整動作，遵循共用構圖與原畫保護規則。"

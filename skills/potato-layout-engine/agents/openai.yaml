@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 共用構圖藍圖"
+  short_description: "確立地平線、鏡頭和定位點，匯出共用 SVG，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-layout-engine，確立地平線、鏡頭和定位點，匯出共用 SVG，遵循共用構圖與原畫保護規則。"

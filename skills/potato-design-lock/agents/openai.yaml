@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 角色決定稿"
+  short_description: "鎖定角色三視圖、身高、服裝及易錯特徵，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-design-lock，鎖定角色三視圖、身高、服裝及易錯特徵，遵循共用構圖與原畫保護規則。"

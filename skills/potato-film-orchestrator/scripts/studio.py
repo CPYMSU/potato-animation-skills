@@ -1,6 +1,7 @@
 """Offline film planner and parallel compositor. No service calls."""
 import argparse
 import cinematic
+import cels
 import hashlib
 import html
 import json
@@ -61,10 +62,10 @@ def plan(file, out):
     assets = config["assets"]
     paths, hashes, art, missing, costs = {}, {}, {}, [], []
     seen = set()
-    tiles = {}
+    tiles, sizes, drawings = {}, {}, {}
     for name, a in assets.items():
         kind = a["kind"]
-        check(kind in ("master", "mask", "plate", "sheet", "scene", "clip", "audio"), name)
+        check(kind in ("master", "mask", "cel", "plate", "sheet", "scene", "clip", "audio"), name)
         p = (file.parent / a["path"]).resolve()
         check(p.is_relative_to(file.parent.resolve()) and not p.is_relative_to(out.resolve()), str(p))
         check(p not in seen, "Reuse one ID per input path")
@@ -88,10 +89,16 @@ def plan(file, out):
             costs.append(cost)
             continue
         key = hashes[name] = fingerprint(p)
-        if kind in ("master", "mask", "plate", "sheet", "scene"):
+        if kind in ("master", "mask", "cel", "plate", "sheet", "scene"):
             from PIL import Image
             with Image.open(p) as im:
-                if kind in ("plate","master","mask"):
+                if kind == "cel":
+                    sizes[name] = im.size
+                    if "swatch" in a:
+                        check(im.mode=="L" and im.getextrema()[0]==0, "Use a grayscale coverage mask with clear background")
+                    else:
+                        check(im.mode=="RGBA" and im.getextrema()[3][0]==0, "Cel requires a transparent background")
+                elif kind in ("plate","master","mask"):
                     check(im.size == (width, height), name)
                     if kind == "mask":
                         check(im.mode in ("L","1"), "Use a grayscale mask")
@@ -110,7 +117,7 @@ def plan(file, out):
         check(assets[audio]["kind"] == "audio", "Expected audio")
     jobs, start, ids = [], 0, set()
     for s in config["shots"]:
-        check(set(s) <= {"id","frames","plate","clip","scene","layers","note","master","motion","camera"}, "Unknown shot field")
+        check(set(s) <= {"id","frames","plate","clip","scene","layers","note","master","motion","camera","layout","palette","cels"}, "Unknown shot field")
         name = s["id"]
         check(re.fullmatch(r"[A-Za-z0-9_-]+", name) and name not in ids, name)
         ids.add(name)
@@ -123,6 +130,13 @@ def plan(file, out):
             check("layers" not in s, "Scene is already composed")
             check(sum(timing(assets[s[kind]])) == count, f"{name}: incorrect scene duration")
         deps = [s[kind]]
+        if "layout" in s or "cels" in s or "palette" in s or "layout" in assets[s[kind]]:
+            check(kind=="master" and s.get("layout") and assets[s[kind]].get("layout")==s["layout"],
+                  "Master and shot require the same layout ID")
+            check(re.fullmatch(r"[A-Za-z0-9_-]+",s["layout"]), "Invalid layout ID")
+            used, resolved = cels.compile_tracks(config,s,sizes)
+            deps.extend(used)
+            drawings[name]=resolved
         if kind == "master":
             check("layers" not in s, "Do not reassemble the master")
             deps.extend(cinematic.validate(s, assets, width, height))
@@ -143,6 +157,8 @@ def plan(file, out):
                   and 0 <= layer.get("start", 0) < layer.get("end", count) <= count, name)
         refs = {k: [hashes.get(k), {f: assets[k][f] for f in ("cols", "rows", "holds", "hold", "inset")
                                    if f in assets[k]}] for k in deps}
+        if name in drawings:
+            refs = [refs, drawings[name]]
         key = digest([VERSION, fps, width, height, {k:v for k,v in s.items() if k != "id"}, refs])
         target = out / (key + ".mp4")
         state = "blocked" if set(deps) - hashes.keys() else "ready"
@@ -161,8 +177,8 @@ def plan(file, out):
             mode = "preserved clip or D"
         else:
             mode = "opt-in grid" if "scene" in shot else "legacy layers"
-        routes[shot["id"]] = mode
-    report = dict(routes=routes, scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
+        routes[shot["id"]] = mode + ("+D(cels)" if shot.get("cels") else "")
+    report = dict(registered=drawings, routes=routes, scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
                   known_cost=sum(x for x in costs if x is not None), unpriced=costs.count(None),
                   cache_bytes=sum(p.stat().st_size for p in out.glob("*.mp4")),
                   shots=jobs, audio=audio, status="planned")
@@ -172,7 +188,7 @@ def plan(file, out):
 def board(out, r):
     write(out / "plan.json", json.dumps(r, ensure_ascii=False, indent=2))
     rows = [f'<li>{x["id"]} [{x["start"]}, {x["end"]}) {x["state"]}</li>' for x in r["shots"]]
-    summary = {k:v for k,v in r.items() if k not in ("shots", "originals","pending_art")}
+    summary = {k:v for k,v in r.items() if k not in ("shots", "originals","pending_art","registered")}
     summary["pending_art"] = [r["originals"][k] for k in r["pending_art"]]
     write(out / "index.html", '<meta charset="utf-8"><h1>Film</h1><pre>' +
           html.escape(json.dumps(summary, ensure_ascii=False, indent=2)) + '</pre><ol>' +
@@ -329,9 +345,11 @@ if __name__ == "__main__":
     if args.mode == "build":
         print(build(args.manifest, args.out, args.jobs))
     else:
-        _, _, report = plan(args.manifest, args.out)
+        cfg, _, report = plan(args.manifest, args.out)
         if args.mode == "plan":
             args.out.mkdir(parents=True, exist_ok=True)
+            for key in {s["layout"] for s in cfg["shots"] if "layout" in s}:
+                write(args.out / f"layout-{key}.svg", cels.guide(cfg,key))
             board(args.out, report)
             print(args.out / "index.html")
         else:

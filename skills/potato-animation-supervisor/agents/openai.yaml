@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 作畫監督"
+  short_description: "依決定稿一次檢視新增原畫，記錄偏差與局部修正，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-animation-supervisor，依決定稿一次檢視新增原畫，記錄偏差與局部修正，遵循共用構圖與原畫保護規則。"

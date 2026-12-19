@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 數位定位"
+  short_description: "用局部定位點和畫面錨點對齊關鍵姿勢，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-registration，用局部定位點和畫面錨點對齊關鍵姿勢，遵循共用構圖與原畫保護規則。"

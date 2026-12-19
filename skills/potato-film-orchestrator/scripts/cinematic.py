@@ -1,5 +1,6 @@
 """A locked painting, procedural pollen in an allow mask, optional camera crop."""
 import math
+import cels
 import random
 
 
@@ -59,13 +60,14 @@ def render(shot, cfg, paths, pipe):
         dx,dy = m.get("wind",[20,-5])
         radius = max(1,round(height/800))
         light = Image.new("RGB",base.size,(255,238,179))
-    if not cam and not m:
+    compose = cels.prepare(shot,cfg,paths) if shot.get("cels") else None
+    if not cam and not m and not compose:
         pixels = base.tobytes()
         for _ in range(shot["frames"]):
             pipe.write(pixels)
         return
     for i in range(shot["frames"]):
-        frame = base
+        frame = compose(base,i) if compose else base
         if m:
             t = i/cfg["fps"]
             travel = t + m.get("gust",0)*(1-math.cos(t))
@@ -75,7 +77,7 @@ def render(shot, cfg, paths, pipe):
                 u,v = (x+dx*travel)%width, (y+dy*travel)%height
                 strength = round(m.get("opacity",80)*(.65+.35*math.sin(t*2+phase)))
                 draw.ellipse((u-radius,v-radius,u+radius,v+radius),fill=strength)
-            frame = Image.composite(light,base,ImageChops.multiply(alpha,mask))
+            frame = Image.composite(light,frame,ImageChops.multiply(alpha,mask))
         if cam:
             t = i/(shot["frames"]-1)
             ease = t*t*(3-2*t)

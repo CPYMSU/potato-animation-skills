@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · Blender 空間預演"
+  short_description: "用共用 Layout 建立透視攝影機、地面與站位灰模，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-3d-previs，用共用 Layout 建立透視攝影機、地面與站位灰模，遵循共用構圖與原畫保護規則。"

@@ -8,6 +8,19 @@ description: 統籌新片、舊片潤色、並行合成和續作。用於動畫�
 先辨認新製或潤色，鎖好不可變更內容，依下方操作交付可播放版本。
 
 
+## 開畫前
+
+先讀[共用前製與律表](PREPRODUCTION.md)。同一鏡頭共用決定稿、構圖與色票。完整母版優先，需局部演出時用定位差分。
+
+- [角色決定稿](../potato-design-lock/SKILL.md)負責鎖定角色三視圖、身高、服裝及易錯特徵。
+- [共用構圖藍圖](../potato-layout-engine/SKILL.md)負責確立地平線、鏡頭和定位點，匯出共用 SVG。
+- [賽璐璐差分合成](../potato-cel-animation/SKILL.md)負責複用靜態底圖，替換口型、眼瞼與完整動作。
+- [律表](../potato-exposure-sheet/SKILL.md)負責按格排定原畫、停格、拍二拍三和聲畫落點。
+- [數位定位](../potato-registration/SKILL.md)負責用局部定位點和畫面錨點對齊關鍵姿勢。
+- [色彩指定](../potato-color-script/SKILL.md)負責管理日夜色票並以指定 RGB 合成單色差分。
+- [作畫監督](../potato-animation-supervisor/SKILL.md)負責依決定稿一次檢視新增原畫，記錄偏差與局部修正。
+- [Blender 空間預演](../potato-3d-previs/SKILL.md)負責用共用 Layout 建立透視攝影機、地面與站位灰模。
+
 ## 預設 A+B 製作
 
 先讀[失敗原因與處置](FAILURES.md)，用[鏡頭選擇](../potato-shot-routing/SKILL.md)逐事件決定。每鏡一張完整母版，安全區域做環境微動。沒有必要可靜止。按劇情增選 C 攝影、D 特殊表演。按獨立鏡頭並行。完成後保留已核准清單、素材版本、效果參數、鏡頭 ID 與作者回饋，供同類鏡頭復用。
@@ -63,5 +76,5 @@ python scripts/studio.py locate movie/film.json --out movie/work --seconds 5.25
 
 - [預設範例](example.json)的 field 是完整不透明 RGB 圖，air 是等尺寸黑白或 8 位灰階允許遮罩，兩者均為 1920 × 1080。範例取 144 幀，即 6 秒。未附創作資產，可直接 plan 列缺件。工作母版尺寸須與 size 相符，原始高解析度檔另存。
 - A 使用 master 指向完整原畫。B 使用 motion.mask 引用 mask，黑區保護，白區允許。省略 motion 就靜止。此版本內建暖色飄塵，wind 為每秒位移，seed 控制粒子初始位置，density 為粒子數 1–1000，opacity 為 1–255，gust 為 0–1。其他風浪、衣角、反光、光照等按環境模組另製，不能把未製作的效果報為完成。
-- C 為選用 camera，from 和 to 是 [左,上,寬,高] 的同畫幅裁切框，reason 需填敘事理由。內建平移與推拉，不自動生成景深或視差。D 優先用 clip 導入專製短段，音訊統一走總混音。master 不接受 layers，禁止用矩形貼片補表演。
+- C 為選用 camera，from 和 to 是 [左,上,寬,高] 的同畫幅裁切框，reason 需填敘事理由。內建平移與推拉，不自動生成景深或視差。D 局部表演用 cels，複雜動作用 clip 導入專製短段，音訊統一走總混音。master 不接受 layers，禁止用矩形貼片補表演。
 - plan.json 的 routes 顯示各鏡實際配方。無需運鏡或微粒時移除對應欄位及未使用資產。保留鏡頭 ID、原畫與核准參數。多線程以鏡頭為單位，禁止按主體拆分同鏡。舊版 [24 格](scene-example.json) 和 [分層](layered-example.json) 可原樣續作，不強制轉換。

@@ -5,6 +5,8 @@ description: 規劃與製作 2D 動畫短片、預告及離線 CG。Use for stor
 
 # 2D 動畫電影製作
 
+影片開畫前遵循[共用前製規格](../potato-film-orchestrator/PREPRODUCTION.md)。同一構圖與設定版本下才可分工。口型、眨眼等局部表演可用清底母版與定位差分，按律表換畫。
+
 **影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 
 

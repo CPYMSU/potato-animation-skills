@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 律表"
+  short_description: "按格排定原畫、停格、拍二拍三和聲畫落點，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-exposure-sheet，按格排定原畫、停格、拍二拍三和聲畫落點，遵循共用構圖與原畫保護規則。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 色彩指定"
+  short_description: "管理日夜色票並以指定 RGB 合成單色差分，供動畫新製及舊片修正使用"
+  default_prompt: "使用 $potato-color-script，管理日夜色票並以指定 RGB 合成單色差分，遵循共用構圖與原畫保護規則。"

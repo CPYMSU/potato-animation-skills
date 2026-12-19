@@ -1,0 +1,19 @@
+{
+  "fps":24,"size":[1920,1080],
+  "designs":{"hero":{"version":"coat-v1","references":["refs/front.png","refs/side.png","refs/back.png"],"rules":["瀏海向左","領扣固定兩枚"]}},
+  "layouts":{"gate":{"horizon":430,"lens_mm":45,"anchors":{"feet":[720,930],"mouth":[720,285],"eyes":[720,238],"visitor":[1290,845]},"blocks":[{"foot":"feet","height":760,"width":236},{"foot":"visitor","height":652,"width":185}]}},
+  "palettes":{"dusk":{"ink":"#4e2632"},"night":{"ink":"#251b34"}},
+  "assets":{
+    "gate":{"kind":"master","path":"art/clean.png","layout":"gate"},
+    "closed":{"kind":"cel","path":"art/rest.png","peg":[36,18],"layout":"gate","design":"hero","version":"coat-v1","swatch":"ink"},
+    "open":{"kind":"cel","path":"art/speak.png","peg":[40,24],"layout":"gate","design":"hero","version":"coat-v1"},
+    "eyes":{"kind":"cel","path":"art/eyes.png","peg":[80,22],"layout":"gate","design":"hero","version":"coat-v1"},
+    "blink":{"kind":"cel","path":"art/blink.png","peg":[80,22],"layout":"gate","design":"hero","version":"coat-v1"}
+  },
+  "shots":[{"id":"gate_01","frames":48,"master":"gate","layout":"gate","palette":"dusk",
+    "note":"對白示例。工作底圖已補齊口眼下方膚色，差分需沿同一構圖製作。",
+    "cels":[
+      {"design":"hero","anchor":"mouth","exposures":[{"asset":"closed","hold":12},{"asset":"open","hold":6},{"asset":"closed","hold":3},{"asset":"open","hold":6},{"asset":"closed","hold":21}]},
+      {"design":"hero","anchor":"eyes","exposures":[{"asset":"eyes","hold":30},{"asset":"blink","hold":3},{"asset":"eyes","hold":15}]}
+    ]}]
+}
