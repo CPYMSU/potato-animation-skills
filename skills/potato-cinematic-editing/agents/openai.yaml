@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 電影剪輯與情緒節奏"
+  short_description: "設計動作切點、聲畫銜接與跨鏡情緒，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-cinematic-editing，設計動作切點、聲畫銜接與跨鏡情緒，沿用 A+B 製作規則。"

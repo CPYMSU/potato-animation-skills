@@ -1,4 +1,4 @@
 interface:
   display_name: "Potato · 整景連續圖集"
-  short_description: "按鏡頭並行生成完整連續畫面，切格組裝草剪或動作段落"
+  short_description: "僅供選用草剪，生成完整連續畫面，切格組裝草剪或動作段落"
   default_prompt: "使用 $potato-scene-sheet 為每個鏡頭共同繪製人物、動物與場景，交由製片工具組裝。"

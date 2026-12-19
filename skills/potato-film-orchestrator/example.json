@@ -1,11 +1,14 @@
 {
   "fps": 24,
-  "size": [256, 256],
+  "size": [1920,1080],
   "assets": {
-    "field": {
-      "kind": "scene", "path": "art/field.png", "owner": "field-unit",
-      "cols": 6, "rows": 4, "inset": 1, "hold": 24
-    }
+    "field": {"kind":"master","path":"art/field.png","owner":"field-unit"},
+    "air": {"kind":"mask","path":"art/air.png","owner":"field-unit"}
   },
-  "shots": [{"id": "field_01", "scene": "field", "frames": 576}]
+  "shots": [{
+    "id":"field_01","master":"field","frames":144,
+    "note":"麥田告別。保持人物輪廓與地平線，逆光花粉向右飄。",
+    "motion":{"mask":"air","seed":41,"wind":[32,-8],"density":48,"opacity":90,"gust":0.2},
+    "camera":{"from":[0,0,1920,1080],"to":[48,27,1824,1026],"reason":"靠近兩人交會的視線"}
+  }]
 }

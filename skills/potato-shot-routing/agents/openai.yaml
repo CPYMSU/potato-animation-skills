@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 自動選擇鏡頭方案"
+  short_description: "依劇情動詞與現有素材選擇 A+B、C 或 D，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-shot-routing，依劇情動詞與現有素材選擇 A+B、C 或 D，沿用 A+B 製作規則。"

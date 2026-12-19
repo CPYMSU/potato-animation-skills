@@ -99,3 +99,54 @@ class Studio(unittest.TestCase):
         self.save()
         with self.assertRaises(ValueError):
             plan(self.file,self.out)
+
+    def master_setup(self):
+        self.film["assets"] = dict(bg=dict(kind="master",path="bg.png"),
+                                   air=dict(kind="mask",path="air.png"))
+        mask = Image.new("L",(32,32))
+        mask.paste(255,(16,0,32,32))
+        mask.save(self.root/"air.png")
+        self.film["shots"] = [dict(id="field",master="bg",frames=6,
+            motion=dict(mask="air",density=70,seed=8,wind=[30,-5],gust=.5)),
+            dict(id="still",master="bg",frames=6)]
+        self.save()
+
+    def test_protection(self):
+        from studio import frames
+        from io import BytesIO
+        self.master_setup()
+        cfg,paths,r=plan(self.file,self.out)
+        self.assertEqual(len(r["originals"]),1)
+        self.assertEqual(r["routes"],{"field":"A+B","still":"A"})
+        def pixels():
+            buf=BytesIO()
+            frames(cfg["shots"][0],cfg,paths,buf)
+            return buf.getvalue()
+        data=pixels()
+        self.assertEqual(data,pixels())
+        self.assertTrue(any(data))
+        self.assertFalse(any(data[i:i+48]!=bytes(48) for i in range(0,len(data),96)))
+        Image.new("L",(32,32)).save(self.root/"air.png")
+        changed=plan(self.file,self.out)[2]
+        self.assertNotEqual(r["shots"][0]["key"],changed["shots"][0]["key"])
+        self.assertEqual(r["shots"][1]["key"],changed["shots"][1]["key"])
+
+    def test_unsafe_camera_or_motion(self):
+        self.master_setup()
+        shot=self.film["shots"][0]
+        for field,value in [("camera",dict(reason="focus",**{"from":[0,0,32,32],"to":[8,8,30,30]})),
+                           ("layers",[]),("motion",dict(mask="bg")),("motion",dict(mask="air",gust=2))]:
+            shot[field]=value
+            self.save()
+            with self.assertRaises(ValueError):
+                plan(self.file,self.out)
+            del shot[field]
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "Requires FFmpeg")
+    def test_cinematic_build(self):
+        self.master_setup()
+        self.film["shots"][0]["camera"]={"from":[0,0,32,32],"to":[2,2,28,28],"reason":"reveal"}
+        self.save()
+        self.assertEqual(probe(build(self.file,self.out),"v:0")["nb_frames"],"12")
+        (self.root/"air.png").unlink()
+        self.assertEqual([j["state"] for j in plan(self.file,self.out)[2]["shots"]],["blocked","cached"])

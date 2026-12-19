@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 電影攝影"
+  short_description: "選擇固定鏡頭、推拉和平移，避免無目的運鏡，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-cinematography，選擇固定鏡頭、推拉和平移，避免無目的運鏡，沿用 A+B 製作規則。"

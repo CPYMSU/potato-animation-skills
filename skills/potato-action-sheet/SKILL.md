@@ -1,11 +1,11 @@
 ---
 name: potato-action-sheet
-description: 人物走路、跑步、飛鳥、表情、逐幀精靈和 AI 角色連續動作。僅限遊戲精靈或明確分層需求，影片請用 potato-scene-sheet。一次畫一張完整角色多姿勢圖集，按格切出動畫。Use for full-pose sprite sheets, gait repair, slicing and held-frame playback.
+description: 人物走路、跑步、飛鳥、表情、逐幀精靈和 AI 角色連續動作。僅限遊戲精靈或明確分層需求，影片請用 potato-film-orchestrator。一次畫一張完整角色多姿勢圖集，按格切出動畫。Use for full-pose sprite sheets, gait repair, slicing and held-frame playback.
 ---
 
 # 單張動作圖集與完整姿勢
 
-**影片優先依[整景連續圖集](../potato-scene-sheet/SKILL.md)製作。** 按鏡頭分工，同鏡所有角色、動物和環境一次共同生成。下文分層與單角色流程限既有素材、遊戲精靈或明確指定。**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每張新整景圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+**影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 
 
 先查已核准的動作與[角色表](../potato-character-model-sheet/SKILL.md)。有合用的舊循環就沿用。新作或身腿脫節時，預設同一人物或動物、同一視角、同一動作由同一次繪製完成一張有序原畫表。畫面中的每格都要包含該景別下完整、連續的主體。保留舊版供對照，只換問題動作。

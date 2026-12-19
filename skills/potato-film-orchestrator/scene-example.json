@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "size": [256, 256],
+  "assets": {
+    "field": {
+      "kind": "scene", "path": "art/field.png", "owner": "field-unit",
+      "cols": 6, "rows": 4, "inset": 1, "hold": 24
+    }
+  },
+  "shots": [{"id": "field_01", "scene": "field", "frames": 576}]
+}

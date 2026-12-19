@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 原畫保護"
+  short_description: "處理允許遮罩、遮擋露底與局部返修，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-art-preservation，處理允許遮罩、遮擋露底與局部返修，沿用 A+B 製作規則。"

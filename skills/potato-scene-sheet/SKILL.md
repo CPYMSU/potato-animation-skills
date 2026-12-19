@@ -1,11 +1,11 @@
 ---
 name: potato-scene-sheet
-description: 新製動畫、影片補鏡、站位失準、人物與動物互動、整景分鏡和連續動作。Use full-scene contact sheets for film shots, timing and spatial continuity.
+description: 僅限指定整景圖集草剪或既有圖集續作。Use full-scene contact sheets for film shots, timing and spatial continuity.
 ---
 
 # 整景連續圖集
 
-影片預設一鏡一張，每格都是可直接放映的完整畫面。每個獨立鏡頭可並行，禁止把同鏡人物、動物、前景、光影分派為獨立生成後再貼合。原片已核准的內容維持原狀。遊戲精靈、既有分層工程和作者指定的分層需求沿用原工作流。
+僅在作者明確要求或沿用圖集時使用。預設依[製片入口](../potato-film-orchestrator/SKILL.md)完成 A+B。此選用流程一鏡一張，每格都是可直接放映的完整畫面。每個獨立鏡頭可並行，禁止把同鏡人物、動物、前景、光影分派為獨立生成後再貼合。原片已核准的內容維持原狀。遊戲精靈、既有分層工程和作者指定的分層需求沿用原工作流。
 
 ## 決定節奏
 
@@ -21,6 +21,6 @@ description: 新製動畫、影片補鏡、站位失準、人物與動物互動�
 
 ## 交付與修正
 
-依[製片入口](../potato-film-orchestrator/SKILL.md)執行 plan、build 和 locate。參照[範例](../potato-film-orchestrator/example.json)。資產 kind=scene，鏡頭用 scene 引用其 ID。cols、rows 為等格數，inset 為每格向內略去的像素數，無框時填 0。hold 指統一停格幀數，也可以改填 holds 陣列，每格一個正整數，二者選一，總和必須等於 frames。等比補黑邊，不拉伸。禁止附加 layers。音訊另走總混音。
+依[製片入口](../potato-film-orchestrator/SKILL.md)執行 plan、build 和 locate。參照[範例](../potato-film-orchestrator/scene-example.json)。資產 kind=scene，鏡頭用 scene 引用其 ID。cols、rows 為等格數，inset 為每格向內略去的像素數，無框時填 0。hold 指統一停格幀數，也可以改填 holds 陣列，每格一個正整數，二者選一，總和必須等於 frames。等比補黑邊，不拉伸。禁止附加 layers。音訊另走總混音。
 
 每張新原圖只整體看一次，確認美術、劇本和版面有無明顯錯行、跨格、角色混淆。尺寸可整除不能保證 AI 畫出了規則格線。格線錯位時只修該圖。免逐格審片及聽音，交作者看完整版本。若作者指出背景漂移或動作跳變，定位該段，優先用固定參考縮短整景序列或補接觸姿勢。禁止自動退回拆人物貼背景或全片重畫。

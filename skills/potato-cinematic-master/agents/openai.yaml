@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 完整電影原畫"
+  short_description: "建立並鎖定全幅母版，固定人物身份、構圖與光影，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-cinematic-master，建立並鎖定全幅母版，固定人物身份、構圖與光影，沿用 A+B 製作規則。"

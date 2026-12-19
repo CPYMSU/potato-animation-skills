@@ -5,7 +5,7 @@ description: AI 原畫、動作生成、技術選型、跨角色案例遷移、�
 
 # AI 動作生成實驗
 
-**影片優先依[整景連續圖集](../potato-scene-sheet/SKILL.md)製作。** 按鏡頭分工，同鏡所有角色、動物和環境一次共同生成。下文分層與單角色流程限既有素材、遊戲精靈或明確指定。**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每張新整景圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+**影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 
 每次接到新動作、舊技術在新主體上使用、重複失敗或模型版本改變時自動執行。由 Codex 讀取作者授權的本機專案，自己整理資料與測試，不要求作者填表。只有方案時唯讀。沿用[正式製作前檢查](../potato-storyboard/references/SHOT_REVIEW.md)、[原畫規則](../potato-action-sheet/SKILL.md)與[責任分工](../potato-film/references/ROLES.md)。
 

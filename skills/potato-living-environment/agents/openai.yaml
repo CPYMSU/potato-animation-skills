@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 環境生命感"
+  short_description: "規劃局部光線、微粒、水紋與環境動態，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-living-environment，規劃局部光線、微粒、水紋與環境動態，沿用 A+B 製作規則。"

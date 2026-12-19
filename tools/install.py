@@ -7,6 +7,14 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
 NAMES = tuple('potato-' + s for s in (
+    'cinematic-master',
+    'living-environment',
+    'motion-field',
+    'cinematography',
+    'selective-motion',
+    'art-preservation',
+    'shot-routing',
+    'cinematic-editing',
     'scene-sheet',
     'film-orchestrator',
     'production-bible',

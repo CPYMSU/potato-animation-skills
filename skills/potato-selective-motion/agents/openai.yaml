@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 必要動作判斷"
+  short_description: "分辨環境微動與必須畫出來的角色表演，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-selective-motion，分辨環境微動與必須畫出來的角色表演，沿用 A+B 製作規則。"

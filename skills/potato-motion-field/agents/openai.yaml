@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 共用風場"
+  short_description: "統一風向、速度、陣風與可重現的粒子參數，供動畫新製及舊片局部潤色使用"
+  default_prompt: "使用 $potato-motion-field，統一風向、速度、陣風與可重現的粒子參數，沿用 A+B 製作規則。"

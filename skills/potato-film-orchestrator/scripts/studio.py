@@ -1,5 +1,6 @@
 """Offline film planner and parallel compositor. No service calls."""
 import argparse
+import cinematic
 import hashlib
 import html
 import json
@@ -63,7 +64,7 @@ def plan(file, out):
     tiles = {}
     for name, a in assets.items():
         kind = a["kind"]
-        check(kind in ("plate", "sheet", "scene", "clip", "audio"), name)
+        check(kind in ("master", "mask", "plate", "sheet", "scene", "clip", "audio"), name)
         p = (file.parent / a["path"]).resolve()
         check(p.is_relative_to(file.parent.resolve()) and not p.is_relative_to(out.resolve()), str(p))
         check(p not in seen, "Reuse one ID per input path")
@@ -87,11 +88,14 @@ def plan(file, out):
             costs.append(cost)
             continue
         key = hashes[name] = fingerprint(p)
-        if kind in ("plate", "sheet", "scene"):
+        if kind in ("master", "mask", "plate", "sheet", "scene"):
             from PIL import Image
             with Image.open(p) as im:
-                if kind == "plate":
+                if kind in ("plate","master","mask"):
                     check(im.size == (width, height), name)
+                    if kind == "mask":
+                        check(im.mode in ("L","1"), "Use a grayscale mask")
+                        continue
                 else:
                     check(im.width % a["cols"] == im.height % a["rows"] == 0, name)
                     if kind == "scene":
@@ -106,12 +110,12 @@ def plan(file, out):
         check(assets[audio]["kind"] == "audio", "Expected audio")
     jobs, start, ids = [], 0, set()
     for s in config["shots"]:
-        check(set(s) <= {"id","frames","plate","clip","scene","layers","note"}, "Unknown shot field")
+        check(set(s) <= {"id","frames","plate","clip","scene","layers","note","master","motion","camera"}, "Unknown shot field")
         name = s["id"]
         check(re.fullmatch(r"[A-Za-z0-9_-]+", name) and name not in ids, name)
         ids.add(name)
         count = positive(s["frames"])
-        modes = set(s) & {"clip", "plate", "scene"}
+        modes = set(s) & {"clip", "plate", "scene", "master"}
         check(len(modes) == 1, name)
         kind = modes.pop()
         check(assets[s[kind]]["kind"] == kind, name)
@@ -119,6 +123,12 @@ def plan(file, out):
             check("layers" not in s, "Scene is already composed")
             check(sum(timing(assets[s[kind]])) == count, f"{name}: incorrect scene duration")
         deps = [s[kind]]
+        if kind == "master":
+            check("layers" not in s, "Do not reassemble the master")
+            deps.extend(cinematic.validate(s, assets, width, height))
+        else:
+            check(not ({"motion","camera"} & set(s)), "Motion and camera need master")
+
         check(kind == "plate" or not s.get("layers"), "Locked clips cannot have layers")
         for layer in s.get("layers", []):
             check(set(layer) <= {"asset","start","end","xy","to","loop"}
@@ -143,7 +153,16 @@ def plan(file, out):
     check(jobs, "Empty timeline")
     reviews = config.get("art_reviews", {})
     pending = [k for k in art if reviews.get(k) != "pass"]
-    report = dict(scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
+    routes = {}
+    for shot in config["shots"]:
+        if "master" in shot:
+            mode = "A" + ("+B" if "motion" in shot else "") + ("+C" if "camera" in shot else "")
+        elif "clip" in shot:
+            mode = "preserved clip or D"
+        else:
+            mode = "opt-in grid" if "scene" in shot else "legacy layers"
+        routes[shot["id"]] = mode
+    report = dict(routes=routes, scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
                   known_cost=sum(x for x in costs if x is not None), unpriced=costs.count(None),
                   cache_bytes=sum(p.stat().st_size for p in out.glob("*.mp4")),
                   shots=jobs, audio=audio, status="planned")
@@ -180,6 +199,8 @@ def scene_frames(asset, path, size, pipe):
 
 
 def frames(s, cfg, paths, pipe):
+    if "master" in s:
+        return cinematic.render(s, cfg, paths, pipe)
     if "scene" in s:
         key = s["scene"]
         return scene_frames(cfg["assets"][key], paths[key], cfg["size"], pipe)
