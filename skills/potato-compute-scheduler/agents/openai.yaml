@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 運算排程"
+  short_description: "限制 CPU、GPU 與服務並發，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-compute-scheduler，限制 CPU、GPU 與服務並發，按 Production 交付。"

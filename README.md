@@ -1,8 +1,14 @@
 # Potato Animation Skills
 
-**29 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**41 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 新作與舊片潤色
+
+使用 [$potato-film-orchestrator](skills/potato-film-orchestrator/SKILL.md)。新增 12 個分工模組，提供可執行的離線多線程合成、缺件分派清單、續作與版本化輸出。請從 [main 下載](https://github.com/CPYMSU/potato-animation-skills/archive/refs/heads/main.zip)。
+
+預設只看每張新空景和完整動作圖集一次。成片交作者觀看。以下逐格檢視、試播與實驗為按需選項。
 
 ## 先找可遷移的方法
 
@@ -10,11 +16,11 @@
 
 ## 一張圖畫完整動作
 
-新作先用[完整動作圖集](skills/potato-action-sheet/SKILL.md)。讓同一位原畫負責人一次畫整套姿勢，再切格試播。走路先試 4 × 3，逐格檢查身腿與腳底，飛行檢查翼根。參照[分工表](skills/potato-film/references/ROLES.md)與[本機任務](skills/potato-action-sheet/team.json)。工作規則隨各模組安裝，不覆蓋專案 AGENTS.md。舊版請試裝到新目錄再整合。
+新作先用[完整動作圖集](skills/potato-action-sheet/SKILL.md)。讓同一位原畫負責人一次畫整套姿勢，再切格試播。走路先試 4 × 3，如需診斷可逐格檢查身腿與腳底，飛行檢查翼根。參照[分工表](skills/potato-film/references/ROLES.md)與[本機任務](skills/potato-action-sheet/team.json)。工作規則隨各模組安裝，不覆蓋專案 AGENTS.md。舊版請試裝到新目錄再整合。
 
 ## 編劇與改稿
 
-製作動畫前，Codex 自動執行[逐鏡與場景審查](skills/potato-storyboard/references/SHOT_REVIEW.md)。含跨章狀態、入畫、軸線、對話、危機時間及舊素材復用。試跑 `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --production`。
+製作前只核對文字分鏡的因果、空間與轉場。
 
 使用[編劇入口](skills/potato-screenwriter/SKILL.md)。可以直接給口述或劇本，例如「請用 $potato-screenwriter 找出觀眾不知道為何換場的地方，保留懸念，給最小改稿」。[離線檢查範例](skills/potato-screenwriter/CHECK.md)沿用末班船分鏡。分開核對章節選單和劇中揭露的時間，避免標題早說出答案。舊安裝請先試裝到新目錄，再比較本機修改。
 
@@ -59,7 +65,7 @@ python tools/demo.py demo-out
 
 審片頁直接在瀏覽器本機打開。保留輸出目錄的相對結構。方向鍵逐格查看，空白鍵播放或暫停。零差異要求適用於運鏡、光效與有損壓縮之前的固定區。最終影片另查解碼色彩、運動和聲畫同步。
 
-## 人逐格看，助理負責找原因和修正
+## 人看成片，助理負責找原因和修正
 
 [人工審片](skills/potato-human-review/SKILL.md)把「數值檢查」「本人看過」「本人認可」分開。人在畫面上點一下，寫「這裡突然變亮」。也可以直接在對話裡說。助理負責定位、排查、修改和送回同格複看。
 
@@ -69,7 +75,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 29 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 41 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run
@@ -123,7 +129,7 @@ python tools/install.py ../my-short/.agents/skills
 | [potato-audio-production](skills/potato-audio-production/SKILL.md) | 配音編目、聲音落點、字幕與混音 |
 | [potato-persistent](skills/potato-persistent/SKILL.md) | 任務依賴、斷點續作、證據與費用帳本 |
 
-## 使用自己的鏡頭
+## 選用診斷流程
 
 1. 先按[時間表範例](skills/potato-gpu-animation/example.json)準備 24 fps 的單鏡資料、原畫和連號停格樣本。單鏡格號從 1 開始。切鏡、眨眼、握住、放開與遮擋轉換保留原畫。
 2. 依[背景與細節鎖定](skills/potato-cg-acting/PLATE_LOCK.md)準備乾淨底圖與逐格核准遮罩。用 `plate_guard.py` 驗證，通過後把 `plate_guard` 綁定加入時間表。禁止從畫面差異反推允許改變的範圍。

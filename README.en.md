@@ -2,7 +2,11 @@
 
 [繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
 
-Twenty-nine Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+Forty-one Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+
+## Parallel production
+
+Start with [$potato-film-orchestrator](skills/potato-film-orchestrator/SKILL.md) from [main](https://github.com/CPYMSU/potato-animation-skills/archive/refs/heads/main.zip). Plan assets, render independent shots concurrently with Pillow and FFmpeg, resume from cached segments and deliver a cut for human review. Inspect unique source art once. Detailed diagnostic and research workflows below are opt-in.
 
 ## AI motion trials
 
@@ -14,7 +18,7 @@ Use [one action sheet](skills/potato-action-sheet/SKILL.md) per action and view.
 
 ## Story to screen
 
-Codex runs a [shot and scene review](skills/potato-storyboard/references/SHOT_REVIEW.md) before production. Check each viewing path, including cuts between chapters. Run `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --production`.
+Check textual story continuity before production.
 
 Use [screenwriting](skills/potato-screenwriter/SKILL.md) to review motivation, transitions, dialogue and reveal timing. Keep proposed edits separate from locked text. Try the [offline story checks](skills/potato-screenwriter/CHECK.md) before boarding. Check chapter menus and captions at the time viewers can first see them.
 
@@ -58,7 +62,7 @@ python tools/install.py ../my-short/.agents/skills
 
 Start a new Codex session in the target project. Try “Use $potato-film to plan a 30-second shot list from my script. Identify contact poses and frames to protect before commissioning artwork.”
 
-Keep all 29 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
+Keep all 41 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
 
 ## Production and verification
 

@@ -5,6 +5,8 @@ description: Incremental shot rendering and compositing. 用於原畫改版、�
 
 # 局部返工
 
+**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每份新場景原圖、整張動作圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+
 參照[執行手冊](../potato-gpu-animation/WINDOWS.md)。方案唯讀。使用可信本機既有成果和 report.json 作為 --reuse 來源，每次輸出到新目錄。按鏡保留版本。不要刪原畫、母版和已核准輸出。
 
 |改動|重算內容|

@@ -7,6 +7,18 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
 NAMES = tuple('potato-' + s for s in (
+    'film-orchestrator',
+    'production-bible',
+    'asset-library',
+    'task-graph',
+    'parallel-production',
+    'scene-assembler',
+    'film-timeline',
+    'compute-scheduler',
+    'production-recovery',
+    'production-dashboard',
+    'storage-manager',
+    'production-economics',
     'film', 'screenwriter', 'story-causality', 'character-arc', 'dialogue',
     'dramatic-tension', 'story-continuity', 'foreshadowing', 'script-doctor',
     'storyboard', 'kling-direction', 'voice-direction', 'human-review', 'character-model-sheet', 'animation-previs', 'action-sheet', 'generation-lab', 'cg-acting',
@@ -51,7 +63,7 @@ def install(target, dry_run=False):
         dest.parent.mkdir(parents=True, exist_ok=True)
         with src.open('rb') as source, dest.open('xb') as out:
             shutil.copyfileobj(source, out)
-    print('Installed. Keep the folders together. Start with $potato-film.')
+    print('Installed. Keep the folders together. Start with $potato-film-orchestrator.')
 
 
 if __name__ == '__main__':

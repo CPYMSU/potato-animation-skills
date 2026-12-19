@@ -1,0 +1,15 @@
+{
+  "fps": 24,
+  "size": [1920,1080],
+  "assets": {
+    "street": {"kind":"plate","path":"art/street.png","owner":"background"},
+    "walk": {"kind":"sheet","path":"art/hero-walk.png","owner":"action","cols":4,"rows":3,"holds":[2,2,2,2,2,2,2,2,2,2,2,2]},
+    "bird": {"kind":"sheet","path":"art/bird.png","owner":"animals","cols":4,"rows":3},
+    "mix": {"kind":"audio","path":"audio/mix.wav","owner":"sound"}
+  },
+  "audio":"mix",
+  "shots":[
+    {"id":"S01","plate":"street","frames":96,"layers":[{"asset":"bird","xy":[60,220],"to":[1550,100],"loop":true}]},
+    {"id":"S02","plate":"street","frames":144,"layers":[{"asset":"walk","xy":[120,540],"to":[1050,540],"loop":true}]}
+  ]
+}

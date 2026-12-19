@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 製片任務依賴"
+  short_description: "從劇本與資產生成可派發任務，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-task-graph，從劇本與資產生成可派發任務，按 Production 交付。"

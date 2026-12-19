@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 製作成本預估"
+  short_description: "按缺件用量估算生成成本，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-production-economics，按缺件用量估算生成成本，按 Production 交付。"

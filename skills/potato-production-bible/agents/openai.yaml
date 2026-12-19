@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 全片設定"
+  short_description: "統一角色、環境與畫面比例，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-production-bible，統一角色、環境與畫面比例，按 Production 交付。"

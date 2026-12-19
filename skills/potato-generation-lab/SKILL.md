@@ -5,6 +5,8 @@ description: AI 原畫、動作生成、技術選型、跨角色案例遷移、�
 
 # AI 動作生成實驗
 
+**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每份新場景原圖、整張動作圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+
 每次接到新動作、舊技術在新主體上使用、重複失敗或模型版本改變時自動執行。由 Codex 讀取作者授權的本機專案，自己整理資料與測試，不要求作者填表。只有方案時唯讀。沿用[正式製作前檢查](../potato-storyboard/references/SHOT_REVIEW.md)、[原畫規則](../potato-action-sheet/SKILL.md)與[責任分工](../potato-film/references/ROLES.md)。
 
 ## 從成功與失敗案例出發

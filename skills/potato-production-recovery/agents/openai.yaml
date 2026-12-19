@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 續作與局部返修"
+  short_description: "恢復中斷任務，依時間碼定位，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-production-recovery，恢復中斷任務，依時間碼定位，按 Production 交付。"

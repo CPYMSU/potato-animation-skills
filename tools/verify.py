@@ -59,7 +59,7 @@ def run(browser):
         subprocess.run([*py, str(target / 'potato-persistent/scripts/ledger.py'),
                         'sheet-plan', 'check', str(target / 'potato-action-sheet/team.json')],
                        cwd=temp, env=env, check=True)
-        for part in ('potato-generation-lab/scripts', 'potato-action-sheet/scripts', 'potato-screenwriter/scripts', 'potato-storyboard/scripts', 'potato-kling-direction/scripts',
+        for part in ('potato-film-orchestrator/scripts', 'potato-generation-lab/scripts', 'potato-action-sheet/scripts', 'potato-screenwriter/scripts', 'potato-storyboard/scripts', 'potato-kling-direction/scripts',
                      'potato-ai-layered-scene/scripts', 'potato-cg-acting/scripts', 'potato-gpu-animation/scripts',
                      'potato-persistent/tests'):
             subprocess.run([*py, '-m', 'unittest', 'discover', '-s', str(target / part)],

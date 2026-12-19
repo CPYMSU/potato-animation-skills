@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 多線程動畫製片"
+  short_description: "統籌新片、舊片潤色、並行合成和續作，適用於新動畫製作及舊片局部潤色"
+  default_prompt: "使用 $potato-film-orchestrator，統籌新片、舊片潤色、並行合成和續作，按 Production 交付。"
