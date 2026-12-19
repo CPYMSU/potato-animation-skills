@@ -7,7 +7,9 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'skills'
 NAMES = tuple('potato-' + s for s in (
-    'film', 'storyboard', 'kling-direction', 'voice-direction', 'human-review', 'character-model-sheet', 'animation-previs', 'cg-acting',
+    'film', 'screenwriter', 'story-causality', 'character-arc', 'dialogue',
+    'dramatic-tension', 'story-continuity', 'foreshadowing', 'script-doctor',
+    'storyboard', 'kling-direction', 'voice-direction', 'human-review', 'character-model-sheet', 'animation-previs', 'cg-acting',
     'ai-layered-scene', 'gpu-animation', 'animation-continuity', 'render-cache', 'cutscene',
     'art-director', 'scene-director', 'interactive-scene', 'scene-quality-audit',
     'audio-production', 'persistent',

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 場景因果與轉場"
+  short_description: "檢查換場跳躍、動機缺口、時間省略和場景銜接，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-story-causality 處理這份稿件的場景因果與轉場，依據原文定位並提出可試讀的版本。"

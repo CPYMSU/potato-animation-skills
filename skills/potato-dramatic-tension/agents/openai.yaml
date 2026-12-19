@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 戲劇張力與節奏"
+  short_description: "改善平淡分場、節奏、懸念、笑點與情緒落點，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-dramatic-tension 處理這份稿件的戲劇張力與節奏，依據原文定位並提出可試讀的版本。"

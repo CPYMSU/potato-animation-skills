@@ -5,6 +5,8 @@ description: 規劃與製作 2D 動畫短片、預告及離線 CG。Use for stor
 
 # 2D 動畫電影製作
 
+拆鏡前先按[編劇流程](../potato-screenwriter/SKILL.md)核對換場原因、人物知情與台詞目的。鎖稿時保留原文，分列疑點和候選。沿用事件與台詞 ID。
+
 新作先從[原文拆鏡](../potato-storyboard/SKILL.md)開始。先交可連讀的[分鏡漫畫](../potato-storyboard/references/COMIC.md)和獨立機位圖，依[角色與場景選聲](../potato-voice-direction/SKILL.md)附逐句表演提示。再配聲試演，核對支撐、視線與反應，之後才精畫、合成與插幀。
 
 依分鏡漫畫和機位圖，用[離線導演稿](../potato-kling-direction/SKILL.md)逐鏡寫動作、聲音和落幅。只需 Kling 文字稿或首幀續動稿時，交稿即止。

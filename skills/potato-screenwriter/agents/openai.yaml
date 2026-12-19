@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動畫與遊戲編劇"
+  short_description: "從大綱、劇本或口述建立分場，處理劇情跳接、角色、台詞和揭密順序，交給分鏡，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-screenwriter 處理這份稿件的動畫與遊戲編劇，依據原文定位並提出可試讀的版本。"

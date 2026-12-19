@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 敘事狀態與知情順序"
+  short_description: "追蹤角色知識、觀眾知情、時間、道具與分支狀態，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-story-continuity 處理這份稿件的敘事狀態與知情順序，依據原文定位並提出可試讀的版本。"

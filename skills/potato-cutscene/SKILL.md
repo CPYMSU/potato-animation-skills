@@ -5,6 +5,8 @@ description: 規劃與驗收遊戲內過場、插畫膠卷和引擎演出，涵�
 
 # 遊戲內過場
 
+拆鏡前先按[編劇流程](../potato-screenwriter/SKILL.md)核對換場原因、人物知情與台詞目的。鎖稿時保留原文，分列疑點和候選。沿用事件與台詞 ID。
+
 新作先交[可連讀的分鏡漫畫和機位圖](../potato-storyboard/SKILL.md)，再接有時間碼的預演。互動分支各自記下選項前後的在場人物、道具和玩家可知資訊。用[角色選聲](../potato-voice-direction/SKILL.md)對照分支情境。
 
 交付實際進入、播放、跳過和重播的畫面。控制邏輯由助理驗證，鏡頭銜接、字幕和動作觀感由人按[人工審片](../potato-human-review/EXAMPLES.md)評看。

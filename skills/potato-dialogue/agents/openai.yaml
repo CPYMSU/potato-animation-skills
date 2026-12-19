@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 角色台詞與潛台詞"
+  short_description: "修正無厘頭對話、角色同聲、重複解說和不自然的接話，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-dialogue 處理這份稿件的角色台詞與潛台詞，依據原文定位並提出可試讀的版本。"

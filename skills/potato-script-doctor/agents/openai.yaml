@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 劇本診斷與複審"
+  short_description: "診斷劇本斷點、台詞失真與劇情吸引力，對照改稿並提出最小修復，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-script-doctor 處理這份稿件的劇本診斷與複審，依據原文定位並提出可試讀的版本。"

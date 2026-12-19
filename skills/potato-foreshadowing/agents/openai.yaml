@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 伏筆與揭密"
+  short_description: "設計可回看的線索、誤導、揭露時機和未解之謎，保留原稿並標明候選修改"
+  default_prompt: "使用 $potato-foreshadowing 處理這份稿件的伏筆與揭密，依據原文定位並提出可試讀的版本。"

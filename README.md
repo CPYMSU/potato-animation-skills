@@ -1,8 +1,12 @@
 # Potato Animation Skills
 
-**19 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**27 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 編劇與改稿
+
+使用 main 版的 [編劇入口](skills/potato-screenwriter/SKILL.md)。可以直接給口述或劇本，例如「請用 $potato-screenwriter 找出觀眾不知道為何換場的地方，保留懸念，給最小改稿」。[離線檢查範例](skills/potato-screenwriter/CHECK.md)沿用末班船分鏡。舊安裝請先試裝到新目錄，再比較本機修改。
 
 ## 把故事排成分鏡漫畫
 
@@ -55,7 +59,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 19 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 27 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run
@@ -75,6 +79,14 @@ python tools/install.py ../my-short/.agents/skills
 | Skill | 適用工作 |
 |---|---|
 | [potato-film](skills/potato-film/SKILL.md) | 從劇本到交付，含[三十秒鏡頭表](skills/potato-film/references/TEST_SHOT.md) |
+| [potato-screenwriter](skills/potato-screenwriter/SKILL.md) | 動畫與遊戲編劇 |
+| [potato-story-causality](skills/potato-story-causality/SKILL.md) | 場景因果與轉場 |
+| [potato-character-arc](skills/potato-character-arc/SKILL.md) | 角色選擇與轉變 |
+| [potato-dialogue](skills/potato-dialogue/SKILL.md) | 角色台詞與潛台詞 |
+| [potato-dramatic-tension](skills/potato-dramatic-tension/SKILL.md) | 戲劇張力與節奏 |
+| [potato-story-continuity](skills/potato-story-continuity/SKILL.md) | 敘事狀態與知情順序 |
+| [potato-foreshadowing](skills/potato-foreshadowing/SKILL.md) | 伏筆與揭密 |
+| [potato-script-doctor](skills/potato-script-doctor/SKILL.md) | 劇本診斷與複審 |
 | [potato-storyboard](skills/potato-storyboard/SKILL.md) | 原文、分鏡漫畫、機位、動作與跨場核對 |
 | [potato-kling-direction](skills/potato-kling-direction/SKILL.md) | 離線導演稿、首幀續動、動作與聲音落格 |
 | [potato-voice-direction](skills/potato-voice-direction/SKILL.md) | 角色選聲、逐句演出提示、空間及語種 |

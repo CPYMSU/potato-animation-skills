@@ -1,0 +1,22 @@
+{
+  "version":"ferry-1", "path":"first viewing",
+  "initial":{"audience.delivery":"unknown","bundle":"學徒"},
+  "not_before":{"audience.delivery":"leave"},
+  "scenes":[
+    {"id":"pier","goal":"讓阿蘭接住包","obstacle":"末班船即將離岸","choice":"學徒跑到舷邊才亮出包","result":"阿蘭接下重量",
+     "beats":[
+       {"id":"wheel","action":"阿蘭守著舵"},
+       {"id":"arrive","action":"學徒藏著一隻手跑來","plant":"rush","line":"V1","speaker":"captain","intent":"指引他靠近"},
+       {"id":"reveal","action":"露出黃布包","then":{"audience.delivery":"suspect"}},
+       {"id":"grip","action":"兩人共握","need":{"bundle":"學徒"},"then":{"bundle":"共握"}},
+       {"id":"let-go","action":"學徒鬆手","need":{"bundle":"共握"},"then":{"bundle":"船長"}},
+       {"id":"weight","action":"阿蘭手腕一沉","line":"V2","speaker":"captain","intent":"讓學徒知道她已經接穩","need":{"bundle":"船長"}}
+     ]},
+    {"id":"leave","bridge":{"from":"pier","mode":"cause","why":"交接完成，學徒可以退開讓船離岸"},
+     "goal":"向學徒道別","obstacle":"船已離開岸邊","choice":"阿蘭說給自己聽","result":"觀眾明白學徒只為送包而來",
+     "beats":[
+       {"id":"depart","action":"船離岸，他仍站在碼頭","pay":"rush","line":"V3","speaker":"captain","intent":"說完沒來得及的道別","then":{"audience.delivery":"known"}},
+       {"id":"handoff","action":"結仍繫著","need":{"audience.delivery":"known","bundle":"船長"}}
+     ]}
+  ]
+}
