@@ -1,0 +1,172 @@
+{
+  "segment": 1,
+  "opening": {
+    "progress": "救援者未出手",
+    "axis": "左守右攻"
+  },
+  "locks": {
+    "axis": "左守右攻"
+  },
+  "ending": {
+    "progress": "陣壁已破，回眸交代同伴安全"
+  },
+  "needs_intermediate": false,
+  "panels": [
+    {
+      "id": "K1",
+      "beat": [
+        "counter",
+        1,
+        48
+      ],
+      "image": "art/01.png",
+      "meaning": "同伴沒有退路",
+      "visible": "敵刃愈逼愈近。救援者的目光從同伴移到劍鋒，身體先沉下。",
+      "cast": [
+        "救援者",
+        "同伴",
+        "敵刃"
+      ],
+      "requires": [],
+      "after": {
+        "progress": "同伴沒有退路"
+      },
+      "must_send": true
+    },
+    {
+      "id": "K2",
+      "beat": [
+        "counter",
+        49,
+        78
+      ],
+      "image": "art/02.png",
+      "meaning": "救援者選擇搶進劍路",
+      "visible": "左腳踏水，右手的劍由左下急送到同伴身前。",
+      "cast": [
+        "救援者",
+        "同伴",
+        "敵刃"
+      ],
+      "requires": [
+        "K1"
+      ],
+      "after": {
+        "progress": "救援者選擇搶進劍路"
+      },
+      "must_send": false
+    },
+    {
+      "id": "K3",
+      "beat": [
+        "counter",
+        79,
+        108
+      ],
+      "image": "art/03.png",
+      "meaning": "敵刃被擋住",
+      "visible": "以劍身架住敵刃。兩劍保持咬合，救援者手肘彎曲，肩膀下沉。",
+      "cast": [
+        "救援者",
+        "同伴",
+        "敵刃"
+      ],
+      "requires": [
+        "K2"
+      ],
+      "after": {
+        "progress": "敵刃被擋住"
+      },
+      "must_send": false
+    },
+    {
+      "id": "K4",
+      "beat": [
+        "counter",
+        109,
+        168
+      ],
+      "image": "art/04.png",
+      "meaning": "救援者承受衝力，同伴得以撤走",
+      "visible": "後腳滑退，犁出一道短水痕後站穩。同伴從交鋒下方撤向左後。",
+      "cast": [
+        "救援者",
+        "同伴",
+        "敵刃"
+      ],
+      "requires": [
+        "K3"
+      ],
+      "after": {
+        "progress": "救援者承受衝力，同伴得以撤走"
+      },
+      "must_send": false
+    },
+    {
+      "id": "K5",
+      "beat": [
+        "counter",
+        169,
+        216
+      ],
+      "image": "art/05.png",
+      "meaning": "同伴離開後才可反擊",
+      "visible": "借下壓之勢卸開敵刃。腰胯反向蓄力，劍尖最後才加速。",
+      "cast": [
+        "救援者",
+        "敵刃"
+      ],
+      "requires": [
+        "K4"
+      ],
+      "after": {
+        "progress": "同伴離開後才可反擊"
+      },
+      "must_send": false
+    },
+    {
+      "id": "K6",
+      "beat": [
+        "counter",
+        217,
+        264
+      ],
+      "image": "art/06.png",
+      "meaning": "同一條接縫承受劍鋒壓力",
+      "visible": "一道上挑斬進右側陣壁；接觸處先凹陷，裂紋再從這一點向外分岔。",
+      "cast": [
+        "救援者",
+        "陣壁"
+      ],
+      "requires": [
+        "K5"
+      ],
+      "after": {
+        "progress": "同一條接縫承受劍鋒壓力"
+      },
+      "must_send": false
+    },
+    {
+      "id": "K7",
+      "beat": [
+        "counter",
+        265,
+        360
+      ],
+      "image": "art/07.png",
+      "meaning": "陣壁已破，回眸交代同伴安全",
+      "visible": "碎片向右後方散去，水波追過前腳。救援者收劍，回頭確認同伴已脫險。",
+      "cast": [
+        "救援者",
+        "同伴"
+      ],
+      "requires": [
+        "K6"
+      ],
+      "after": {
+        "progress": "陣壁已破，回眸交代同伴安全"
+      },
+      "must_send": true
+    }
+  ]
+}

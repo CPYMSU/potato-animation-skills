@@ -5,6 +5,8 @@ description: 將作者想法、文章、口述、小說、劇本、分場稿或�
 
 # 從原文到可以畫的分鏡
 
+把蓄力、接觸和後果畫成能無聲連讀的構圖。拿掉亮光後，仍應看得清誰改變了局面。 見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
+
 外部模型送件前必須按[無聲連讀與送件核對](../potato-film-orchestrator/STORY_PREFLIGHT.md)逐拍寫明觀眾獲得的資訊、可見證據與後果。
 
 影片開畫前遵循[共用前製規格](../potato-film-orchestrator/PREPRODUCTION.md)。同一構圖與設定版本下才可分工。口型、眨眼等局部表演可用清底母版與定位差分，按律表換畫。

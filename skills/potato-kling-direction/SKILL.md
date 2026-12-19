@@ -5,6 +5,8 @@ description: Kling 4.5 Preview 網頁圖生影片、首尾幀、離線導演稿�
 
 # 從分鏡寫到可畫的動作
 
+預設只寫一段自然動作，保留方向、因果、接觸和後果。格號供剪輯，步幅與細部運鏡交給模型。 見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
+
 **影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 
 

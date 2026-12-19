@@ -123,11 +123,29 @@ def review(data,root,settings,prompt,board,receipt=None):
     elif board.get("needs_intermediate") or any(
             p.get("must_send",False) and files.get(p["image"]) not in slots.values() for p in panels):
         issues.append("本段需要中間動作圖作模型輸入，4.5 首尾模式不適用。改用相容工作區或按因果切段")
+    impact_checks={}
+    for hit in settings.get("impacts",[]):
+        key=hit["shot"]+"/"+hit["id"]
+        shot_cards=[c for c,p in zip(cells,panels) if p["beat"][0]==hit["shot"]]
+        for cue in hit["cues"]:
+            if cue["beat"]>=len(shot_cards):
+                issues.append(key+" 缺少動作卡")
+                continue
+            cell=shot_cards[cue["beat"]]
+            cell.setdefault("impact",[]).append(cue["label"]+" "+cue["text"])
+        impact_checks[key]={"contact_readable":False,"force_and_reaction":False,
+                            "result_visible":False,"evidence":""}
+        actual=receipt.get("impact_checks",{}).get(key,{})
+        require(all(actual.get(k) is True for k in ("contact_readable","force_and_reaction","result_visible"))
+                and isinstance(actual.get("evidence"),str) and actual["evidence"].strip(),
+                key+" 待確認接觸、力的傳遞及結果")
     token=digest([board,settings,prompt,files])
     require(receipt.get("fingerprint")==token,"尚未核對這一版送件內容")
     require(receipt.get("silent_read") is True and receipt.get("payload_checked") is True,
             "待確認靜音可讀性與實際送件清單")
     template=dict(fingerprint=token,checks=expected,silent_read=False,payload_checked=False)
+    if impact_checks:
+        template["impact_checks"]=impact_checks
     return dict(status="blocked" if issues else "reviewed_offline",issues=issues,panels=cells,
                 upload_slots=slots,previous=previous,images=files,fingerprint=token),template
 
@@ -149,6 +167,6 @@ def write_review(folder,root,report,template):
             page.append("<p>待畫</p>")
         slots=[key for key,value in report["upload_slots"].items() if value and value==cell["sha256"]]
         page.append("<details><summary>核對動作與意義</summary>"+html.escape("、".join(slots) or "內部圖")+"<br>"+html.escape(
-            " ／ ".join(str(cell[k]) for k in ("action","visible","meaning")))+"</details></article>")
+            " ／ ".join(str(v) for v in [cell["action"],cell["visible"],cell["meaning"],*cell.get("impact",[])]))+"</details></article>")
     page.append("</main>")
     (folder/"board.html").write_text("".join(page),encoding="utf8")

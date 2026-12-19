@@ -1,5 +1,7 @@
 # Potato animation production
 
+Before assigning art, choose or inherit one [visual direction](skills/potato-film-orchestrator/LOOK.md) across workers. For action, use [impact staging](skills/potato-film-orchestrator/IMPACT.md). Keep precise timing internal and send a concise causal performance by default. Do not run style sweeps or repeated media checks.
+
 ## Minimum necessary tools (applies to every agent and persistent resume)
 
 Use one entry point, potato-film-orchestrator. The full collection is a reference library, never a checklist. Select the simplest proven route that meets the shot's purpose. Reuse approved work. Read only the guide needed for a concrete missing capability. Do not enumerate, activate or test the whole catalog during production. Pass this rule to workers. Stop when the requested result exists. Never chain competing models or launch another backend just because it is installed. Use one heavy job per GPU. A request for a particular tool takes precedence. Collection maintenance tests below apply only to changes to this repository.

@@ -20,7 +20,9 @@ class Kling(unittest.TestCase):
     def test_first_last(self):
         a,p=packet(self.data,self.root)
         self.assertEqual((a["status"],a["resolution"],a["duration"]),("missing_reference","480p Draft",10))
-        self.assertIn("8–10 秒",p)
+        self.assertNotIn("8–10 秒",p)
+        self.data["shots"][0]["timing"]="windows"
+        self.assertIn("約 8–10 秒",packet(self.data,self.root)[1])
         self.assertNotIn(".png",p)
         (self.root/"art").mkdir()
         for path in ("art/wheatfield.png","end.png"):
