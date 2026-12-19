@@ -1,5 +1,7 @@
 # Potato Animation Skills
 
+[分鏡與送件核對](skills/potato-film-orchestrator/STORY_PREFLIGHT.md)先檢查每拍的意義、實際送圖及跨段接點。未通過只出草稿。
+
 ## Kling 4.5 Preview 網頁交接
 
 [操作與回接](skills/potato-film-orchestrator/KLING45.md) · [麥田告別 10 秒範例](skills/potato-film-orchestrator/kling45.json)。精簡版已內建，保留手繪首幀，輸出提示詞和設定，下載片段可接回既有時間軸。全程無 API。

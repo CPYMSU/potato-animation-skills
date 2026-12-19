@@ -11,6 +11,8 @@ description: Kling 4.5 Preview 網頁圖生影片、首尾幀、離線導演稿�
 
 沿用已選的劇本、角色、聲帶、鏡號與美術基準。只詢問方法時唯讀。只需提示稿時直接交文字。可靈（Kling）指稿件用途。本工具在本機整理文字，不登入、上傳或送出生成請求，無法保證外部模型逐格遵循。
 
+對外生成前先做[送件核對](../potato-film-orchestrator/STORY_PREFLIGHT.md)。模型工作區、實際圖片和上段接點未核對前只交草稿。
+
 ## Kling 4.5 Preview 首選入口
 
 需要實際在可靈網頁創作時，直接依[網頁交接流程](../potato-film-orchestrator/KLING45.md)處理，使用[麥田範例](../potato-film-orchestrator/kling45.json)。只交一份可貼上的正文與設定。無須另外跑下方舊版工具或其他模組。若只需要提示詞，直接給正文。既有核准片段不重做。

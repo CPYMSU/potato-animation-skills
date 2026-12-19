@@ -1,0 +1,102 @@
+{
+  "segment": 1,
+  "opening": {
+    "進展": "同行"
+  },
+  "ending": {
+    "進展": "一人離開，一人留步，同行結束"
+  },
+  "needs_intermediate": true,
+  "panels": [
+    {
+      "id": "W1",
+      "beat": [
+        "wheatfield_01",
+        1,
+        72
+      ],
+      "meaning": "同行暫停，視線轉向白鴿",
+      "visible": "兩人向右走幾步，重心自然交替。銀髮旅人先停，青年在他左後方停下。",
+      "cast": [
+        "青年",
+        "旅人",
+        "白鴿"
+      ],
+      "image": "art/wheatfield.png",
+      "requires": [],
+      "after": {
+        "進展": "同行暫停，視線轉向白鴿"
+      },
+      "must_send": true
+    },
+    {
+      "id": "W2",
+      "beat": [
+        "wheatfield_01",
+        73,
+        144
+      ],
+      "meaning": "白鴿信任旅人，雙爪確實承重",
+      "visible": "旅人轉向青年，伸出空著的手，掌心向上。白鴿從路面起飛，雙爪落在掌心，翅膀收攏。",
+      "cast": [
+        "青年",
+        "旅人",
+        "白鴿"
+      ],
+      "image": "art/w2.png",
+      "requires": [
+        "W1"
+      ],
+      "after": {
+        "進展": "白鴿信任旅人，雙爪確實承重"
+      },
+      "must_send": true
+    },
+    {
+      "id": "W3",
+      "beat": [
+        "wheatfield_01",
+        145,
+        192
+      ],
+      "meaning": "旅人放手，兩人的目光被帶向天空",
+      "visible": "旅人微微抬手，白鴿蹬離掌心，向右上方振翅飛起。兩人的視線隨牠抬高。",
+      "cast": [
+        "青年",
+        "旅人",
+        "白鴿"
+      ],
+      "image": "art/w3.png",
+      "requires": [
+        "W2"
+      ],
+      "after": {
+        "進展": "旅人放手，兩人的目光被帶向天空"
+      },
+      "must_send": true
+    },
+    {
+      "id": "W4",
+      "beat": [
+        "wheatfield_01",
+        193,
+        240
+      ],
+      "meaning": "一人離開，一人留步，同行結束",
+      "visible": "旅人轉身向右離去，青年留在原地，抬起手輕輕揮別。",
+      "cast": [
+        "青年",
+        "旅人",
+        "白鴿"
+      ],
+      "image": "art/w4.png",
+      "requires": [
+        "W3"
+      ],
+      "after": {
+        "進展": "一人離開，一人留步，同行結束"
+      },
+      "must_send": true
+    }
+  ]
+}

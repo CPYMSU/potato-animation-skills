@@ -2,6 +2,8 @@
 
 已有合格成片直接沿用。靜態或環境微動保留 A+B。人物連續走路、轉身、抓放、飛鳥落手、戰鬥或魔法等較難的 D 鏡頭，優先準備一份可靈圖生影片稿。不可為同一鏡頭同時啟動骨骼、分層、插幀和雲端生成。原畫由作者指定的 Astra 製作，配音沿用 ElevenLabs。
 
+優先執行[分鏡與送件核對](STORY_PREFLIGHT.md)。以下無 --board 的命令只作草稿及回接示範。麥田四拍範例若指定全部必送，須另選相容多圖模式或按因果重排。
+
 ## 給 Codex 的交付順序
 
 1. 取得劇本事件、核准的單幅手繪首幀與前後鏡狀態。核對一次人物左右、接觸點、服裝和光向。無圖可先寫稿，明確列出待補素材。不要交 24 格拼圖。只有落幅確有構圖要求才加同機位尾幀。若作者只要文字，直接交提示詞即可。
@@ -18,7 +20,7 @@
 python scripts/kling45.py movie/shot.json --out movie/draft01
 ~~~
 
-缺少首尾圖時狀態為 missing_reference。prepared_offline 僅表示本機資料齊備。若採純文字，mode 改為 text 並刪除 first_frame 和 last_frame。要指定首尾幀，mode 保持 first 並添加 last_frame。每張圖片上限 30 MB，寬高比介於 2:5 與 5:2。不要提供中間幀或 Omni Reference。aspect 可選 Auto、21:9、16:9、4:3、1:1、3:4、9:16。
+無分鏡時狀態為 draft_only，無審核紀錄時為 blocked。首尾圖狀態記在 frames。若採純文字，mode 改為 text 並刪除 first_frame 和 last_frame。要指定首尾幀，mode 保持 first 並添加 last_frame。每張圖片上限 30 MB，寬高比介於 2:5 與 5:2。不要提供中間幀或 Omni Reference。aspect 可選 Auto、21:9、16:9、4:3、1:1、3:4、9:16。
 
 原導演稿的 beats 為鏡內 1 起算的閉區間，須連續覆蓋全部格數。工具轉為全段累計秒數。多鏡 join=continue 須原句承接前一個 ending，join=cut 另填 transition。整次生成 3–45 整秒。原半秒紙船稿只是局部節拍，必須與相鄰動作一起安排，禁止自動延長。正文遵守官方 16,000 token 上限，工具不估算平台分詞。
 

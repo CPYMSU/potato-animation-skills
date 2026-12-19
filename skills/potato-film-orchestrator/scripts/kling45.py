@@ -1,5 +1,6 @@
 """Prepare a Kling 4.5 Preview web handoff offline. No uploads, API or account access."""
 import argparse
+from board_review import review, write_review
 import json
 from pathlib import Path
 import re
@@ -41,7 +42,7 @@ def reference(root, name):
     return {"state":"present","file":name,"size":[w,h]}
 
 
-def packet(data,root,final=False):
+def packet(data,root,final=False,multi=None):
     check(set(data)<={"mode","style","shots","aspect","first_frame","last_frame"},
           "Only Keyframes text, first frame, or first and last frame are supported")
     mode=data["mode"]
@@ -49,7 +50,14 @@ def packet(data,root,final=False):
     aspect=data.get("aspect","Auto")
     check(aspect in ASPECTS,"Unsupported aspect")
     refs={}
-    if mode=="first":
+    if multi is not None:
+        check(mode=="first" and "last_frame" not in data and "first_frame" not in data,
+              "Use only the ordered multi-reference list for this workspace")
+        check(multi["model"] in ("Kling 4.0","Kling 4.0 Flash") and multi["resolution"] in ("720p","1080p"),
+              "Specify the actual baseline or comparison model and resolution")
+        check(type(multi["verified_limit"]) is int and multi["files"],"Missing workspace capacity or images")
+        refs={f"ref-{i}":{"file":words(f),"state":"pending_review"} for i,f in enumerate(multi["files"],1)}
+    elif mode=="first":
         refs["First frame"]=reference(root,data.get("first_frame"))
         if "last_frame" in data:
             refs["Last frame"]=reference(root,data["last_frame"])
@@ -87,7 +95,7 @@ def packet(data,root,final=False):
             words(cue)
         lines.append(words(s["ending"]))
         total+=n
-    check(72<=total<=1080 and total%24==0,"Use a 3–45 whole-second job. Regroup shots without retiming.")
+    check(total%24==0 and (multi is not None or 72<=total<=1080),"Use a 3–45 whole-second job. Regroup shots without retiming.")
     if "Last frame" in refs:
         lines.append("最後自然銜接指定尾幀的姿勢與構圖。")
     lines.append("保持手繪風格，不加字幕、旁白、對白或配樂。")
@@ -96,6 +104,9 @@ def packet(data,root,final=False):
                   frames=refs,shots=ids,status="missing_reference" if any(
                       r["state"]=="missing" for r in refs.values()) else "prepared_offline",
                   audio="external_mix",sound_cues=[s.get("sound",[]) for s in shots])
+    if multi is not None:
+        settings.update(model=multi["model"],resolution=multi["resolution"],mode="multi-reference",
+                        verified_limit=multi["verified_limit"])
     return settings,"\n".join(lines)+"\n"
 
 
@@ -122,18 +133,29 @@ def attach(video,folder,settings,mix=None):
     (folder/"film.json").write_text(json.dumps(film,indent=2),encoding="utf8")
 
 
-def export(src,out,final=False,video=None,mix=None):
+def export(src,out,final=False,video=None,mix=None,board=None,receipt=None,multi=None):
     check(not out.exists(),"Choose a new version folder")
     check(not mix or video,"--mix requires --clip")
     data=json.loads(src.read_text(encoding="utf-8-sig"))
-    settings,prompt=packet(data,src.parent,final)
+    check(not multi or (board and not final),"Multi-reference requires --board and its own resolution")
+    settings,prompt=packet(data,src.parent,final,json.loads(multi.read_text(encoding="utf-8-sig")) if multi else None)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         job=Path(tmp)/"job"
         job.mkdir()
+        check(not receipt or board,"--review requires --board")
+        if board:
+            report,template=review(data,src.parent,settings,prompt,
+                json.loads(board.read_text(encoding="utf-8-sig")),
+                json.loads(receipt.read_text(encoding="utf-8-sig")) if receipt else None)
+            write_review(job,src.parent,report,template)
+            settings["status"]=report["status"]
+            settings["review_fingerprint"]=report["fingerprint"]
+        else:
+            settings["status"]="draft_only"
         if video:
             attach(video,job,settings,mix)
-        (job/"prompt.txt").write_text(prompt,encoding="utf8")
+        (job/("prompt.txt" if settings["status"]=="reviewed_offline" else "draft.txt")).write_text(prompt,encoding="utf8")
         (job/"settings.json").write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding="utf8")
         job.rename(out)
     return settings
@@ -146,5 +168,8 @@ if __name__=="__main__":
     parser.add_argument("--final",action="store_true",help="Prepare 1080p settings only")
     parser.add_argument("--clip",type=Path)
     parser.add_argument("--mix",type=Path)
+    parser.add_argument("--board",type=Path)
+    parser.add_argument("--review",type=Path)
+    parser.add_argument("--multi",type=Path)
     args=parser.parse_args()
-    print(export(args.source,args.out,args.final,args.clip,args.mix)["status"])
+    print(export(args.source,args.out,args.final,args.clip,args.mix,args.board,args.review,args.multi)["status"])

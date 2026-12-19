@@ -5,6 +5,8 @@ description: 將作者想法、文章、口述、小說、劇本、分場稿或�
 
 # 從原文到可以畫的分鏡
 
+外部模型送件前必須按[無聲連讀與送件核對](../potato-film-orchestrator/STORY_PREFLIGHT.md)逐拍寫明觀眾獲得的資訊、可見證據與後果。
+
 影片開畫前遵循[共用前製規格](../potato-film-orchestrator/PREPRODUCTION.md)。同一構圖與設定版本下才可分工。口型、眨眼等局部表演可用清底母版與定位差分，按律表換畫。
 
 **影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
