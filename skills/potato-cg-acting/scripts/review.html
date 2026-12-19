@@ -26,27 +26,109 @@ footer{padding:14px;color:#c3c8d3;font-size:14px}
 select{-webkit-appearance:none;appearance:none;color:#f4e9cd;background-color:#252c36;padding-right:2.05em;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 1.05em) 53%,calc(100% - .72em) 53%;background-size:.35em .35em;background-repeat:no-repeat}
 select:focus-visible,button:focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
 @media(forced-colors:active){select{-webkit-appearance:menulist;appearance:auto;background-image:none}}
+[hidden]{display:none!important}
+#workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,328px);align-items:start;gap:14px;padding:0 14px}
+#frame[data-frame]{cursor:crosshair;touch-action:manipulation}
+#frame img{user-select:none;-webkit-user-drag:none}
+#point{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:24px;height:24px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #633716,inset 0 0 0 1px #633716}
+#identity{color:#c3c8d3;font-size:14px;overflow-wrap:anywhere}
+#status{font-weight:600}
+#station{border:1px solid #39424f;border-radius:12px;background:#1e242b;overflow-wrap:anywhere;padding:14px;min-width:0}
+#station h2{font-size:17px;margin:0}
+#station small,#station p{display:block;font-size:14px;color:#c3c8d3;margin:.35em 0}
+#station label,#station summary{font-size:15px;display:block;margin-top:10px}
+#station summary{display:list-item;cursor:pointer}
+#station details{border-top:1px solid #39424f;margin-top:12px;padding-top:2px}
+#station button{font-size:15px;min-height:38px}
+#station input,#station textarea{width:100%;border:1px solid #616d80;background:#14181e;font:inherit;padding:7px;color:inherit;border-radius:6px;cursor:text}
+#station textarea{resize:vertical;display:block}
+#station :focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
+#station .primary{background:#9ee0cc;color:#082e28;font-weight:600;border:1px solid #9ee0cc}
+#mark{width:100%;margin-top:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#station #message,#station #storage{color:#ffd393}
+#items{max-height:28vh;overflow:auto}
+#items article{border-left:2px solid #9ee0cc;padding:0 0 0 10px;margin:12px 0}
+#items article p{white-space:pre-wrap;color:#f4e9cd}
+#items .jump{max-width:100%;text-align:left}
+#station a{color:#9ee0cc}
+#station footer{padding:0}
+@media(max-width:940px){
+ #workspace{grid-template-columns:minmax(0,1fr);padding:0 8px;gap:10px}
+ #station{padding:12px}
+}
+@media(max-width:640px){
+ header{padding:6px 9px}
+ #status{min-height:1.5em}
+ nav{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:5px;padding:6px 8px}
+ #at,#focus{grid-column:1/-1;width:100%;margin:3px 0}
+ #zoom{grid-column:span 2}
+ #view{grid-column:span 2}
+ #swap,#find{grid-column:span 2}
+ #swap[hidden]+#find{grid-column:1/-1}
+ nav select,nav button{min-width:0;font-size:14px;min-height:36px}
+ nav select{padding-left:.4em}
+ nav button{padding:5px .55em}
+ #items{max-height:none}
+ nav{margin-bottom:8px}
+}
 </style>
-<header><b>逐格審片</b><span id="stats"></span><span id="status" role="status">載入中…</span></header>
+<header><b>逐格審片</b><span id="identity"></span><span id="stats"></span><span id="status" role="status">載入中…</span></header>
 <nav><button id="prev">← 上格</button><button id="play">播放</button><button id="next">下格 →</button>
 <input id="at" type="range" min="0" aria-label="影格">
 <select id="speed" aria-label="速度"><option value=".25">¼ 速</option><option value="1">原速</option></select>
 <select id="zoom" aria-label="放大"><option value="1">100%</option><option value="2">200%</option><option value=".5">50%</option><option value="fit">適應視窗</option></select>
 <select id="view" aria-label="比對"><option value="single">本格</option><option value="prev">前格疊看</option><option value="next">後格疊看</option><option value="ref">參考畫</option><option value="diff">參考差異</option></select>
-<select id="focus" aria-label="動作"></select><button id="find">下一處警示</button></nav>
-<main><div id="frame"></div></main>
+<select id="focus" aria-label="動作"></select><button id="swap" hidden>看修前</button><button id="find">下一處警示</button></nav>
+<div id="workspace">
+<main aria-label="畫面"><div id="frame"></div></main>
+<aside id="station" aria-label="人工審片">
+<h2>我的審片筆記</h2>
+<small>點畫面標出位置，或只記格號。說你看到的就好。</small>
+<button id="mark" class="primary" disabled>記下這格</button>
+<section id="editor" hidden>
+<p id="pin"></p>
+<label for="ranges">格號或區段（包含頭尾）</label>
+<input id="ranges" type="text" placeholder="例如 12–15、18、22" maxlength="1500" autocomplete="off">
+<label for="remark">哪裡看起來不對？</label>
+<textarea id="remark" rows="3" maxlength="2400" placeholder="例如，窗框旁的牆突然變亮"></textarea>
+<div class="row"><button id="save" class="primary">儲存意見</button><button id="cancel">取消</button></div>
+</section>
+<p id="message" role="status"></p>
+<div id="items"></div>
+<div class="row"><button id="copy" disabled>複製給助理</button><button id="export" disabled>匯出 JSON</button><button id="restore">匯入</button></div>
+<input type="file" id="load" accept=".json,application/json" aria-label="匯入本版筆記" hidden>
+<textarea id="fallback" aria-label="手動複製意見" rows="6" readonly hidden></textarea>
+<small id="storage"></small>
+<details id="progress">
+<summary id="count">本人看過的格數</summary>
+<p>只記自己逐格看過的區段，方便下次續看。看過不代表認可。</p>
+<label for="watched">本人看過的格號或區段</label>
+<input id="watched" type="text" placeholder="例如 0–95、125" maxlength="1500" autocomplete="off">
+<div class="row"><button id="seen">記為看過</button><button id="undoSeen">移除紀錄</button><button id="resume">下一格未看</button></div>
+<small id="coverage"></small>
+</details>
+<details><summary>操作與隱私</summary><small>按 M 記下目前畫格，Esc 取消編輯。可在看相鄰格後填範圍。筆記只留在本機。要讓助理收到，請把複製的文字或匯出的 JSON 傳回對話。匯入同版資料會合併筆記和看過的區段。</small></details>
+</aside>
+</div>
 <footer>← → 逐格翻看，空白鍵播放或暫停。100% 時每個原畫像素對應一個 CSS 像素。超差按 RGBA 數值計算，透明區的疊看與差異顯示只供參考。此頁等圖片解碼後才換格，節奏與聲音請另看輸出影片。</footer>
 <script>
 'use strict'
 const data=/*FRAMES*/, rows=data.frames, $=name=>document.getElementById(name)
 const at=$('at'), focusOn=$('focus'), label=$('status'), frame=$('frame'), port=frame.parentElement
 const warnings=data.warnings
+const hasEarlier=rows.some(row=>row.before)
+if(hasEarlier){
+ $('view').add(new Option('修前同格','before'))
+ $('swap').hidden=false
+ $('swap').disabled=true
+}
 $('stats').textContent=rows.length+' 格 · '+data.fps+' fps · '+warnings.length+' 處警示 · '+data.manual.length+' 項僅目視'
 at.max=rows.length-1
 focusOn.add(new Option('全畫面',''))
 for(const t of data.checks) focusOn.add(new Option(t.id,t.id))
 
-let timer=0, serial=0, run=0, playing=false
+let timer=0, serial=0, run=0, playing=false, visible=null
 function stop(){
  playing=false; run++; clearTimeout(timer); $('play').textContent='播放'
 }
@@ -64,20 +146,21 @@ async function image(id,src){
 function prepare(i){
  const row=rows[i], type=$('view').value
  const active=row.checks.find(c=>c.id===focusOn.value)
- const source=type==='prev'?rows[i-1]?.src:type==='next'?rows[i+1]?.src:
+ const source=type==='before'?row.before:type==='prev'?rows[i-1]?.src:type==='next'?rows[i+1]?.src:
     (type==='diff'||type==='ref')?active?.reference:null
  const decoded=Promise.all([image('cur',row.src),source?image('layer',source):null]).catch(()=>null)
  return {i,row,type,active,source,decoded}
 }
 async function draw(locate=false, prepared=prepare(Number(at.value)), token=run){
  const n=++serial, {i,row,type,active,source,decoded}=prepared
- const test=data.checks.find(t=>t.id===focusOn.value)
+ const check=focusOn.value, zoom=$('zoom').value
+ const test=data.checks.find(t=>t.id===check)
  const [x,y,r,b]=test?test.roi:[0,0,...data.size]
  const tag='第 '+row.frame+' 格'
  const warningsHere=row.checks.filter(c=>c.warning)
  const info=active?.reference?'超差 '+active.changed+' px　最大色差 '+active.peak+
    (active.peak_at?'（'+active.peak_at.join(', ')+ '）':''):(test&&!active?'動作範圍以外':'待目視檢查')
- const text=tag+(active?.warning?'　⚠ 需檢查':warningsHere.length?'　此格另有警示':'')+'　'+info+
+ const text=tag+(source&&type==='before'?'　修前同格':row.before&&type==='single'?'　修後':'')+(active?.warning?'　⚠ 需檢查':warningsHere.length?'　此格另有警示':'')+'　'+info+
   (!source&&type!=='single'?'　無對照，顯示本格':'')
  // Only swap decoded pairs. A stale scrub or paused playback cannot replace a newer frame.
  const pair=await decoded
@@ -85,6 +168,7 @@ async function draw(locate=false, prepared=prepare(Number(at.value)), token=run)
  at.value=i; at.setAttribute('aria-valuetext',tag)
  if(!pair){
   stop(); frame.replaceChildren(); delete frame.dataset.frame
+  visible=null; $('mark').disabled=true; $('swap').disabled=true
   label.dataset.issue='true'
   label.textContent=tag+'　載入失敗，請確認本機原圖、對照圖及尺寸。'
   return
@@ -93,7 +177,7 @@ async function draw(locate=false, prepared=prepare(Number(at.value)), token=run)
  label.textContent=text
  const [cur,layer]=pair
  const available=Math.max(80,Math.min(innerHeight*.74,innerHeight-port.offsetTop-8))
- const z=$('zoom').value==='fit'?Math.min(1,port.clientWidth/(r-x),available/(b-y)):Number($('zoom').value)
+ const z=zoom==='fit'?Math.min(1,port.clientWidth/(r-x),available/(b-y)):Number(zoom)
  frame.style.cssText='width:'+(r-x)*z+'px;height:'+(b-y)*z+'px'
  const images=layer?[cur,layer]:[cur]
  for(const img of images){
@@ -102,11 +186,16 @@ async function draw(locate=false, prepared=prepare(Number(at.value)), token=run)
  }
  if(layer){
   if(type==='prev'||type==='next')layer.style.opacity='.5'
-  if(type==='ref')cur.style.visibility='hidden'
+  if(type==='ref'||type==='before')cur.style.visibility='hidden'
   if(type==='diff')layer.style.mixBlendMode='difference'
  }
  frame.replaceChildren(...images)
  frame.dataset.frame=row.frame
+ visible={i,frame:row.frame,check,zoom,view:source?type:'single'}
+ $('mark').disabled=false
+ $('swap').disabled=!row.before&&type!=='before'
+ $('swap').textContent=type==='before'?'看修後':'看修前'
+ drawPoint()
  if(locate&&active?.peak_at){
   const [u,v]=active.peak_at
   port.scrollLeft=(u-x+.5)*z-port.clientWidth/2
@@ -131,6 +220,13 @@ function toggle(){
  }
  schedule()
 }
+$('swap').onclick=()=>{
+ if(!visible)return
+ const wasBefore=$('view').value==='before'
+ freezeVisible()
+ $('view').value=wasBefore?'single':'before'
+ draw()
+}
 $('find').disabled=!warnings.length
 $('find').onclick=()=>{
  stop()
@@ -153,7 +249,11 @@ focusOn.onchange=()=>{
 for(const t of [at,$('view'),$('zoom')])t.oninput=()=>{stop();draw(t===$('zoom'))}
 window.addEventListener('resize',()=>{if($('zoom').value==='fit')draw()})
 window.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return
+ if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'&&draft){cancelNote();return}
+ if(e.target.matches('select,textarea,input:not([type=range]),[contenteditable]'))return
+ if(e.key===' '&&e.target.matches('button,summary'))return
+ if(e.key.toLowerCase()==='m'){e.preventDefault();startNote();return}
  if(!['ArrowLeft','ArrowRight',' '].includes(e.key))return
  e.preventDefault()
  if(e.key===' ')toggle()
@@ -177,6 +277,7 @@ function bookmark(){
  port.scrollLeft=0;port.scrollTop=0
  draw(true)
 }
+/*NOTES*/
 window.addEventListener('hashchange',bookmark)
 bookmark()
 </script>

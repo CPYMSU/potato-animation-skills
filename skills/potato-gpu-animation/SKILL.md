@@ -5,6 +5,8 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 
 # 原畫與本機插幀
 
+是否採用插幀的觀感判斷交給[人工審片](../potato-human-review/SKILL.md)。助理對齊原畫版與候選版，標示新增格和保護格。實際看過的範圍及採用決定依人的明確回覆記錄。
+
 ## V3 分段選擇
 
 先依[角色設定](../potato-character-model-sheet/SKILL.md)和[預演](../potato-animation-previs/SKILL.md)鎖定時間表。建立同一份計畫的 --baseline 與候選，再做[跨幀比較](../potato-animation-continuity/SKILL.md)。按[快取規則](../potato-render-cache/SKILL.md)重算。
@@ -18,7 +20,7 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 ## 分工
 
 - 原畫、角色造型、缺失底圖、接觸姿勢與修正原畫全部交給使用者指定的原畫團隊。先確認會話可用的繪圖能力與已交付素材。無法直接調用時，列出缺畫鏡號、格號、相鄰原畫、姿勢與固定區，標為待補畫，繼續其他可做鏡頭。禁止代換本地繪圖模型、LoRA、文生影片或生成式重繪。
-- Codex 排時間軸，標示保護區，驗證素材，逐格看結果。已驗證的本機 GPU 只在明確許可的格段用 RIFE 生成中間格，另可用 NVENC 做預覽。未連上本機時只做規劃、程式與離線驗證，禁止報 GPU 已跑。
+- Codex 排時間軸，標示保護區，驗證素材，逐格比對檔案並準備審片頁。已驗證的本機 GPU 只在明確許可的格段用 RIFE 生成中間格，另可用 NVENC 做預覽。未連上本機時只做規劃、程式與離線驗證，禁止報 GPU 已跑。
 - 交付維持 24 fps。先做原畫停格基準版，再比較局部插幀版。禁止全片倍幀、遞迴拿合成格再插、用播放端幀生成當作交付或擅改總時長。4 秒有 96 個輸出格，按動作分配原畫與停格，沒有固定原畫張數配額。
 
 ## 每鏡執行順序

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 人工審片"
+  short_description: "由人逐格判斷畫面，助理準備對照、記下意見、修正並交回複看"
+  default_prompt: "使用 $potato-human-review 準備人工審片材料，讓我直接指出畫面問題，再整理修正和複看位置。"

@@ -5,6 +5,8 @@ description: 規劃與驗收遊戲內過場、插畫膠卷和引擎演出，涵�
 
 # 遊戲內過場
 
+交付實際進入、播放、跳過和重播的畫面。控制邏輯由助理驗證，鏡頭銜接、字幕和動作觀感由人按[人工審片](../potato-human-review/EXAMPLES.md)評看。
+
 先寫一句過場結束時玩家能看懂的改變，以及恢復操作後可以做的事。純影片與預告使用[電影流程](../potato-film/SKILL.md)。設計請求只交付方案。
 
 1. 依[形式與規則](references/FORMS.md)選插畫膠卷或引擎演出。出現角色時按[美術總監](../potato-art-director/SKILL.md)核對表演。遇到遮擋、接觸與眼口變化，使用[逐格檢查](../potato-cg-acting/SKILL.md)。

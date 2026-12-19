@@ -93,6 +93,21 @@ def compare(cur, expected, rule):
     return out
 
 
+def review_identity(result):
+    rows = result['frames']
+    # A fresh render or reference must never inherit a person's review progress.
+    # Bind to content and spec, not machine-specific output paths.
+    identity = hashlib.sha256(('review-v1/' + result['spec_sha256']).encode('ascii'))
+    for row in rows:
+        identity.update(bytes.fromhex(row['sha256']))
+        if 'before_sha256' in row:
+            identity.update(b'before' + bytes.fromhex(row['before_sha256']))
+        for item in row['checks']:
+            if 'reference_sha256' in item:
+                identity.update(bytes.fromhex(item['reference_sha256']))
+    return identity.hexdigest()
+
+
 def scan(spec, source, dest):
     """Ranges include both ends. Rectangles use [left, top, right, bottom).
 
@@ -105,6 +120,9 @@ def scan(spec, source, dest):
     plan = json.loads(payload.decode('utf-8-sig'), object_pairs_hook=unique_fields)
     if not isinstance(plan, dict) or not {'range', 'fps', 'checks'} <= plan.keys():
         raise ValueError('expected range, fps and checks')
+    label = plan.get('label', '')
+    if not isinstance(label, str) or len(label) > 120 or not label.isprintable():
+        raise ValueError('label must be plain text, up to 120 characters')
     a, b = numbers(plan['range'], 2, 'range')
     if (a < 0 or b < a or b > 2**53-1 or
             type(plan['fps']) is not int or not 0 < plan['fps'] <= 240):
@@ -159,6 +177,14 @@ def scan(spec, source, dest):
                 raise FileNotFoundError(p)
         elif tolerance or budget:
             raise ValueError(f'tolerances require a reference for {name}')
+    # Optional, aligned earlier shots are visual context, not pixel-test baselines.
+    before = {}
+    if 'before' in plan:
+        if not isinstance(plan['before'], str) or not plan['before'].strip():
+            raise ValueError('before must name a directory of aligned PNGs')
+        before = sequence(spec.parent / plan['before'])
+        if not before or before.keys() - files.keys():
+            raise ValueError('before frames must be a non-empty subset of the current cut')
     rows = []
     alerts = []
     for i in range(a, b+1):
@@ -167,6 +193,14 @@ def scan(spec, source, dest):
         if cur.shape != (height, width, 4):
             raise ValueError(f'size mismatch at {i}')
         row = dict(frame=i, src=link(frame), sha256=sha, checks=[])
+        if i in before:
+            p = before[i]
+            if p.samefile(frame):
+                raise ValueError(f'self comparison at {i}')
+            earlier, old_sha = decode(p)
+            if earlier.shape != cur.shape:
+                raise ValueError(f'before size mismatch at {i}')
+            row.update(before=link(p), before_sha256=old_sha)
         for rule in tests:
             lo, hi = rule['frames']
             if not lo <= i <= hi:
@@ -192,10 +226,13 @@ def scan(spec, source, dest):
                   spec_sha256=hashlib.sha256(payload).hexdigest(),
                   manual=[rule['id'] for rule in tests if rule['id'] not in refs],
                   checks=tests, warnings=alerts, frames=rows)
+    result.update(review_id=review_identity(result), label=label)
     raw = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
     template = Path(__file__).with_name('review.html').read_text(encoding='utf8')
-    if template.count('/*FRAMES*/') != 1:
+    notes = Path(__file__).with_name('review-notes.js').read_text(encoding='utf8')
+    if any(template.count(mark) != 1 for mark in ('/*FRAMES*/', '/*NOTES*/')):
         raise ValueError('missing or duplicate review template placeholder')
+    template = template.replace('/*NOTES*/', notes)
     dest.mkdir(parents=True, exist_ok=False)
     (dest/'audit.json').write_text(raw+'\n', encoding='utf8')
     (dest/'index.html').write_text(template.replace('/*FRAMES*/', raw.replace('<', '\\u003c')),

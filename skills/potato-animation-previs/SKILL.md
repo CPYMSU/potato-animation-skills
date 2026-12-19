@@ -5,6 +5,8 @@ description: CG animatic, pose-to-pose blocking, timing sheets and contact plann
 
 # 精畫前先看節奏
 
+預演先交正常速度的片段，讓人判斷視線、停頓、切點和情緒，再按[人工審片](../potato-human-review/SKILL.md)提供逐格版本。預演獲肯定的範圍不延伸到新繪的動作。
+
 參照[角色設定](../potato-character-model-sheet/SKILL.md)及[人物表演](../potato-cg-acting/SKILL.md)。方案唯讀。製作時以已核准草圖或 原畫團隊提供的低成本姿勢預演，保留舊版。
 
 1. 每鏡記「鏡號、設定版號、首尾格、動作目的、運鏡、聲音落點、主體尺度」。24 fps，每鏡從 1 開始，第 f 格時間為 (f−1)/24 秒。剪接處拆鏡。

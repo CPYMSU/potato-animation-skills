@@ -1,6 +1,6 @@
 # Potato Animation Skills
 
-**14 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**15 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
 
@@ -26,9 +26,17 @@ python tools/demo.py demo-out
 
 審片頁直接在瀏覽器本機打開。保留輸出目錄的相對結構。方向鍵逐格查看，空白鍵播放或暫停。零差異要求適用於運鏡、光效與有損壓縮之前的固定區。最終影片另查解碼色彩、運動和聲畫同步。
 
+## 人逐格看，助理負責找原因和修正
+
+[人工審片](skills/potato-human-review/SKILL.md)把「數值檢查」「本人看過」「本人認可」分開。人在畫面上點一下，寫「這裡突然變亮」。也可以直接在對話裡說。助理負責定位、排查、修改和送回同格複看。
+
+- 按 `M` 只記格號。可寫多段，例如 `4–6、9–10`。方向鍵檢查前後格，正在輸入時保留文字編輯功能。
+- 審片筆記只留在本機。按「複製給助理」後貼回對話，或匯出 JSON 備份。重新匯入限同版。片段的自動播放和警示數都不會改變本人看過的紀錄。
+- 開啟 `demo-out/clean-review/index.html#frame=7&check=&zoom=2`，按「看修前」比較同一格的兩個版本。詳見[審片交接](skills/potato-human-review/HANDOFF.md)。
+
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 14 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 15 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run
@@ -43,11 +51,12 @@ python tools/install.py ../my-short/.agents/skills
 
 說明中的 `skills/` 路徑從本倉庫根目錄起算。安裝到專案後替換成 `.agents/skills/`。`tools/` 以及範例命令留在下載目錄。`potato-gpu-animation` 會載入旁邊的 `potato-cg-acting`，請保持相鄰。使用指令列工具時只讀取可信來源的本機計畫、檔案和程式。
 
-## 八個核心 Skill
+## 九個核心 Skill
 
 | Skill | 適用工作 |
 |---|---|
 | [potato-film](skills/potato-film/SKILL.md) | 從劇本到交付，含[三十秒鏡頭表](skills/potato-film/references/TEST_SHOT.md) |
+| [potato-human-review](skills/potato-human-review/SKILL.md) | 逐格人工目視、點選位置、原話傳回、修後同格複看和[其他感官工作](skills/potato-human-review/EXAMPLES.md) |
 | [potato-character-model-sheet](skills/potato-character-model-sheet/SKILL.md) | 造型、表情、比例、道具與跨鏡參照 |
 | [potato-animation-previs](skills/potato-animation-previs/SKILL.md) | 動態分鏡、姿勢節奏與接觸保護格 |
 | [potato-cg-acting](skills/potato-cg-acting/SKILL.md) | 眨眼、抓放、遮擋、底圖鎖定和審片頁 |
@@ -80,6 +89,6 @@ python tools/install.py ../my-short/.agents/skills
 python tools/verify.py
 ~~~
 
-此指令在臨時目錄試裝、檢查內部連結、執行測試並重跑色偏範例。預設略過一項瀏覽器測試。可另備 Node.js、Playwright、相符的瀏覽器及指向其 `node_modules` 的 `NODE_PATH`，執行 `python tools/verify.py --browser chromium` 或 `--browser webkit`。自動測試用替身檢查推理介面。實際 GPU、編碼器和實機畫質須依目標環境驗證。
+此指令在臨時目錄試裝、檢查內部連結、執行測試並重跑色偏範例。預設略過瀏覽器測試。可另備 Node.js、Playwright、相符的瀏覽器及指向其 `node_modules` 的 `NODE_PATH`，執行 `python tools/verify.py --browser chromium` 或 `--browser webkit`。自動測試用替身檢查推理介面。實際 GPU、編碼器和實機畫質須依目標環境驗證。
 
 本公開版只含可重用的工作方法、程式和測試資料。未附遊戲原始碼、未公開劇本、原畫、成片、聲音、私人紀錄、第三方權重或可執行檔。外部工具、模型及使用者提供的素材沿用各自條款。

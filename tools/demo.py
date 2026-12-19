@@ -116,10 +116,14 @@ def run(folder):
     ]})
     audit = ACT / 'audit.py'
     call(audit, config, folder / 'fault', folder / 'review', '--fail-on-warning', expected=1)
-    call(audit, config, candidate, folder / 'clean-review', '--fail-on-warning')
+    repaired = folder / 'repair-plan.json'
+    put(repaired, dict(read(config), label='Clean strip', before='fault'))
+    call(audit, repaired, candidate, folder / 'clean-review', '--fail-on-warning')
     require(read(folder / 'review/audit.json')['warnings'] == [[7, 'Reference'], [9, 'Reference']],
             'wrong alerts in diagnostic strip')
     require(not read(folder / 'clean-review/audit.json')['warnings'], 'clean strip flagged')
+    require(all('before_sha256' in r for r in read(folder / 'clean-review/audit.json')['frames']),
+            'missing aligned earlier frames')
     print('BACKGROUND_STABLE: 12 clean frames, 24 fps, no interpolation. Human review remains.')
     print('Compare at', (folder / 'review/index.html').resolve().as_uri() + '#frame=7&check=Reference&view=diff&zoom=fit')
     print('Clean strip:', (folder / 'clean-review/index.html').resolve().as_uri())
