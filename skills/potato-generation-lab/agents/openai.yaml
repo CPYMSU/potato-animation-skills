@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · AI 動作生成實驗"
+  short_description: "從既有案例提出跨類別試驗，對照整圖、分段與母版編輯，追蹤品質與返工"
+  default_prompt: "使用 $potato-generation-lab，先搜尋已驗收的相似動作和失敗記錄，再用同一相位表比較合適的生成方式，列出候選、實測與待驗項。"

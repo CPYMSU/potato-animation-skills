@@ -9,7 +9,7 @@ SKILLS = ROOT / 'skills'
 NAMES = tuple('potato-' + s for s in (
     'film', 'screenwriter', 'story-causality', 'character-arc', 'dialogue',
     'dramatic-tension', 'story-continuity', 'foreshadowing', 'script-doctor',
-    'storyboard', 'kling-direction', 'voice-direction', 'human-review', 'character-model-sheet', 'animation-previs', 'action-sheet', 'cg-acting',
+    'storyboard', 'kling-direction', 'voice-direction', 'human-review', 'character-model-sheet', 'animation-previs', 'action-sheet', 'generation-lab', 'cg-acting',
     'ai-layered-scene', 'gpu-animation', 'animation-continuity', 'render-cache', 'cutscene',
     'art-director', 'scene-director', 'interactive-scene', 'scene-quality-audit',
     'audio-production', 'persistent',

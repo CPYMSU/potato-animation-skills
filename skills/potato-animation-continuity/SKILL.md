@@ -5,6 +5,8 @@ description: CG temporal continuity review. 檢查角色跨幀漂移、固定區
 
 # 逐鏡連續性審查
 
+新動作或反覆返工前自動查[AI 動作生成實驗](../potato-generation-lab/SKILL.md)。先找跨主體成功與退件案例，同一母版小試整圖、短條或定姿編輯。只遷移方法，不沿用別的角色的驗收。
+
 新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。分別查整張原稿、單格、循環接縫和場景合成，找出第一次脫節的步相。
 
 涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。

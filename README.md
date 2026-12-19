@@ -1,8 +1,12 @@
 # Potato Animation Skills
 
-**28 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**29 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 先找可遷移的方法
+
+[AI 動作生成實驗](skills/potato-generation-lab/SKILL.md)把已審的飛鳥、人物、四足動物、物件、布料與特效案例列為候選。用同一母版與相位表對照單圖、短條、母版編輯。跨類別重新驗收。[研究來源、差異和授權](skills/potato-generation-lab/SOURCES.md)列出五個固定版本。第三方程式片段按各自授權散布。
 
 ## 一張圖畫完整動作
 
@@ -65,7 +69,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 28 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 29 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run
@@ -99,6 +103,7 @@ python tools/install.py ../my-short/.agents/skills
 | [potato-human-review](skills/potato-human-review/SKILL.md) | 逐格人工目視、點選位置、原話傳回、修後同格複看和[其他感官工作](skills/potato-human-review/EXAMPLES.md) |
 | [potato-character-model-sheet](skills/potato-character-model-sheet/SKILL.md) | 造型、表情、比例、道具與跨鏡參照 |
 | [potato-animation-previs](skills/potato-animation-previs/SKILL.md) | 動態分鏡、姿勢節奏與接觸保護格 |
+| [potato-generation-lab](skills/potato-generation-lab/SKILL.md) | AI 動作生成對照、方法遷移與退件追蹤 |
 | [potato-action-sheet](skills/potato-action-sheet/SKILL.md) | 完整角色動作圖集、透明切格、腰胯檢查與試播 |
 | [potato-cg-acting](skills/potato-cg-acting/SKILL.md) | 眨眼、抓放、遮擋、底圖鎖定和審片頁 |
 | [potato-ai-layered-scene](skills/potato-ai-layered-scene/SKILL.md) | 固定底圖、獨立遮罩、前後遮擋與可重算合成 |

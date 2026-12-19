@@ -4,10 +4,21 @@
   "slots": 2,
   "budget": 0,
   "tasks": {
+    "research": {
+      "module": "跨主體方法調研",
+      "weight": 1,
+      "depends": [],
+      "writes": [
+        "work/cycle/v1/research"
+      ],
+      "accept": "查已授權案例，列出技術假設、風險與最小試驗。無資料時明確標出。"
+    },
     "plan": {
       "module": "導演與預演",
       "weight": 1,
-      "depends": [],
+      "depends": [
+        "research"
+      ],
       "writes": [
         "work/cycle/v1/plan"
       ],
@@ -78,7 +89,7 @@
       "writes": [
         "work/cycle/v1/review"
       ],
-      "accept": "交兩輪播放、逐格定位與人工待審清單，不代簽。"
+      "accept": "交兩輪播放、逐格定位與人工待審清單，不代簽。 記錄同版審看與退件，列出下一類別的待驗項。"
     }
   }
 }
