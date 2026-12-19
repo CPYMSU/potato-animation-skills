@@ -5,6 +5,8 @@ description: 動畫生成前隔離固定底圖與動態物件，按已核准的�
 
 # 固定底圖與獨立動態圖層
 
+新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。人物與動物各以完整姿勢作獨立層。只有有意互動才共組，固定底圖不進原畫表。
+
 涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
 
 在生成動畫素材前，依[鏡頭表](../potato-film/references/SHOTS.md)和[導演稿](../potato-kling-direction/SKILL.md)確認遮擋與接觸。先試最難的姿勢，例如手指鬆開後，指縫間能否看見原本的河面。

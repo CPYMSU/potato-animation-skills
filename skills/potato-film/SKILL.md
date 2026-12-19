@@ -5,6 +5,8 @@ description: 規劃與製作 2D 動畫短片、預告及離線 CG。Use for stor
 
 # 2D 動畫電影製作
 
+新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。同一動作由一人整張繪製。按[分工表](references/ROLES.md)交接。
+
 涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
 
 拆鏡前先按[編劇流程](../potato-screenwriter/SKILL.md)核對換場原因、人物知情與台詞目的。鎖稿時保留原文，分列疑點和候選。沿用事件與台詞 ID。

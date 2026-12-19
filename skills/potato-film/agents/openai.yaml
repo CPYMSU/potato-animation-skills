@@ -1,4 +1,4 @@
 interface:
   display_name: "Potato · 動畫電影製作"
   short_description: "安排分鏡、角色表演、聲音和逐格審查，將短片從劇本帶到交付"
-  default_prompt: "使用 $potato-film，依我提供的劇本擬定 24 fps 試片鏡頭表，列出缺件和驗收項。"
+  default_prompt: "使用 $potato-film，角色動作預設單圖整姿，交代圖集、背景及試播的分工與依賴。"

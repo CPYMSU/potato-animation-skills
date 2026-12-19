@@ -5,6 +5,8 @@ description: CG animatic, pose-to-pose blocking, timing sheets and contact plann
 
 # 精畫前先看節奏
 
+新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。先排每格完整姿勢與實際停留格，再測循環接縫和支撐腳。
+
 涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
 
 先排[分鏡漫畫](../potato-storyboard/references/COMIC.md)，把每個事件 ID 連到動態分鏡格段。使用[逐句聲音提示](../potato-voice-direction/SKILL.md)和現有聲帶試時間。步行另用固定機位試[腳掌承重](../potato-cg-acting/WALK.md)，再加入跟拍。

@@ -5,6 +5,8 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 
 # 原畫與本機插幀
 
+新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。透明原畫先切格直接播放。此處的 RGB 插幀工具不能直接讀入透明圖集或透明序列。
+
 涉及動畫製作或續作時，自動按[逐鏡與場景審查](../potato-storyboard/references/SHOT_REVIEW.md)核對每鏡及跨章切點。文字分鏡先查，預演後在正式製作前跑同版 `check_board.py --production`（帶分鏡及審查表）。未通過時保留舊素材，先修受影響段落。純諮詢與非動畫工作不觸發製作。
 
 是否採用插幀的觀感判斷交給[人工審片](../potato-human-review/SKILL.md)。助理對齊原畫版與候選版，標示新增格和保護格。實際看過的範圍及採用決定依人的明確回覆記錄。

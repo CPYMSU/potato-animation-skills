@@ -2,7 +2,11 @@
 
 [繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
 
-Twenty-seven Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+Twenty-eight Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+
+## Full-pose animation
+
+Use [one action sheet](skills/potato-action-sheet/SKILL.md) per action and view. One artist owns the whole cycle. Slice complete poses and review the unassisted loop before optional interpolation. See [agent responsibilities](skills/potato-film/references/ROLES.md) and the [offline task plan](skills/potato-action-sheet/team.json). The installer preserves project AGENTS.md.
 
 ## Story to screen
 
@@ -50,7 +54,7 @@ python tools/install.py ../my-short/.agents/skills
 
 Start a new Codex session in the target project. Try “Use $potato-film to plan a 30-second shot list from my script. Identify contact poses and frames to protect before commissioning artwork.”
 
-Keep all 27 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
+Keep all 28 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
 
 ## Production and verification
 

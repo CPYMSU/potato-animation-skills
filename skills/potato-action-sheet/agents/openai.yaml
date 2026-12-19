@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 完整角色動作圖集"
+  short_description: "同張畫完整動作，切格、整體對位、驗證支撐與循環，保留鎖定背景"
+  default_prompt: "使用 $potato-action-sheet，依角色設定規劃一張完整姿勢圖集與逐格時長，驗證切格並交付未插幀試播。"

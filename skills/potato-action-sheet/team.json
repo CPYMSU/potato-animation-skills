@@ -1,0 +1,84 @@
+{
+  "goal": "用本機已有的整姿圖集和空景試播一個循環。無付費、無發行。",
+  "level": "Development",
+  "slots": 2,
+  "budget": 0,
+  "tasks": {
+    "plan": {
+      "module": "導演與預演",
+      "weight": 1,
+      "depends": [],
+      "writes": [
+        "work/cycle/v1/plan"
+      ],
+      "accept": "核對分鏡、角色表、相位、腳印和時長，附逐鏡審查證據。"
+    },
+    "sheet": {
+      "module": "單一整姿原畫負責人",
+      "weight": 1,
+      "depends": [
+        "plan"
+      ],
+      "writes": [
+        "work/cycle/v1/sheet"
+      ],
+      "accept": "核對同一來源全身圖集、順序與細節，缺圖標記阻塞。"
+    },
+    "plate": {
+      "module": "空景核對",
+      "weight": 1,
+      "depends": [
+        "plan"
+      ],
+      "writes": [
+        "work/cycle/v1/plate"
+      ],
+      "accept": "驗證既有鎖定底圖與光向。"
+    },
+    "slice": {
+      "module": "切格及試播",
+      "weight": 1,
+      "depends": [
+        "sheet"
+      ],
+      "writes": [
+        "work/cycle/v1/slice"
+      ],
+      "accept": "新目錄交整姿 PNG、時間表、循環播放器及來源雜湊。"
+    },
+    "gait": {
+      "module": "動作複核",
+      "weight": 1,
+      "depends": [
+        "slice"
+      ],
+      "writes": [
+        "work/cycle/v1/gait"
+      ],
+      "accept": "逐格查腰胯、支撐、首尾與足印，附量測及未測項。"
+    },
+    "baseline": {
+      "module": "合成",
+      "weight": 1,
+      "depends": [
+        "plate",
+        "gait"
+      ],
+      "writes": [
+        "work/cycle/v1/baseline"
+      ],
+      "accept": "交原速未插幀版、固定機位及實際運鏡。"
+    },
+    "review": {
+      "module": "審片交接",
+      "weight": 1,
+      "depends": [
+        "baseline"
+      ],
+      "writes": [
+        "work/cycle/v1/review"
+      ],
+      "accept": "交兩輪播放、逐格定位與人工待審清單，不代簽。"
+    }
+  }
+}
