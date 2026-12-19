@@ -5,10 +5,9 @@ description: 追蹤多鏡頭動畫製作和交接的任務、依賴、費用及�
 
 # 動畫製作統籌
 
-**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每份新場景原圖、整張動作圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+**影片優先依[整景連續圖集](../potato-scene-sheet/SKILL.md)製作。** 按鏡頭分工，同鏡所有角色、動物和環境一次共同生成。下文分層與單角色流程限既有素材、遊戲精靈或明確指定。**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每張新整景圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
 
 
-新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。採用[可驗證任務範例](../potato-action-sheet/team.json)，同一圖集只派一位原畫負責人。切格、動作複核和合成按依賴接手。
 
 
 新動畫先安排[分鏡漫畫與機位圖](../potato-storyboard/SKILL.md)和[逐句聲音設計](../potato-voice-direction/SKILL.md)。製作清單分列連讀、動態分鏡、步態試演、正式演出與成片。跨鏡重用的動作逐處檢查[插幀時間表](../potato-gpu-animation/REEL.md)。

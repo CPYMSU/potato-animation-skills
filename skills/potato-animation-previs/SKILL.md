@@ -5,10 +5,9 @@ description: CG animatic, pose-to-pose blocking, timing sheets and contact plann
 
 # 精畫前先看節奏
 
-**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每份新場景原圖、整張動作圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+**影片優先依[整景連續圖集](../potato-scene-sheet/SKILL.md)製作。** 按鏡頭分工，同鏡所有角色、動物和環境一次共同生成。下文分層與單角色流程限既有素材、遊戲精靈或明確指定。**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每張新整景圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
 
 
-新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。先排每格完整姿勢與實際停留格，再測循環接縫和支撐腳。
 
 
 先排[分鏡漫畫](../potato-storyboard/references/COMIC.md)，把每個事件 ID 連到動態分鏡格段。使用[逐句聲音提示](../potato-voice-direction/SKILL.md)和現有聲帶試時間。步行另用固定機位試[腳掌承重](../potato-cg-acting/WALK.md)，再加入跟拍。

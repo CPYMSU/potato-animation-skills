@@ -5,9 +5,8 @@ description: CG 角色設定集與跨鏡造型。Use before drawing a new charac
 
 # 鎖定角色設定
 
-**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每份新場景原圖、整張動作圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
+**影片優先依[整景連續圖集](../potato-scene-sheet/SKILL.md)製作。** 按鏡頭分工，同鏡所有角色、動物和環境一次共同生成。下文分層與單角色流程限既有素材、遊戲精靈或明確指定。**動畫製作預設 Production，優先於下文舊版審查步驟。** 依[並行製片](../potato-film-orchestrator/SKILL.md)執行。只對每張新整景圖集各看一次美術及劇本符合度。保留文字連戲檢查。免逐格、逐鏡試播、聽音、二次複審及逐項等人簽核。成片交作者完整觀看。下文重檢只供指定問題的 Diagnostic，試驗只在明確要求 Research 時做。
 
-新製 2D 人物或動物動作，預設依[單圖完整姿勢](../potato-action-sheet/SKILL.md)處理。角色表提供固定比例、光向、裝束、足底線及整姿參考。
 
 把同一版造型帶入[逐句配音提示](../potato-voice-direction/SKILL.md)與[分鏡漫畫](../potato-storyboard/references/COMIC.md)。加入全身側面、鞋底、前後腳交替和持物姿勢。角色年齡感、用力、服裝負重與呼吸交給人一併核對。
 

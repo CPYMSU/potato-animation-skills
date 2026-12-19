@@ -1,22 +1,26 @@
 # Potato Animation Skills
 
-**41 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**42 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 預設按完整鏡頭並行
+
+[整景連續圖集](skills/potato-scene-sheet/SKILL.md)將人、動物、環境與陰影一起畫在每格。[新版清單](skills/potato-film-orchestrator/example.json)直接切格，舊片仍支援分層與影片片段。24 格可以是 24 秒草剪，也可以是 2 秒動作，取決於停格時間。
 
 ## 新作與舊片潤色
 
 使用 [$potato-film-orchestrator](skills/potato-film-orchestrator/SKILL.md)。新增 12 個分工模組，提供可執行的離線多線程合成、缺件分派清單、續作與版本化輸出。請從 [main 下載](https://github.com/CPYMSU/potato-animation-skills/archive/refs/heads/main.zip)。
 
-預設只看每張新空景和完整動作圖集一次。成片交作者觀看。以下逐格檢視、試播與實驗為按需選項。
+預設只看每張新整景圖集一次。成片交作者觀看。以下逐格檢視、試播與實驗為按需選項。
 
 ## 先找可遷移的方法
 
 [AI 動作生成實驗](skills/potato-generation-lab/SKILL.md)把已審的飛鳥、人物、四足動物、物件、布料與特效案例列為候選。用同一母版與相位表對照單圖、短條、母版編輯。跨類別重新驗收。[研究來源、差異和授權](skills/potato-generation-lab/SOURCES.md)列出五個固定版本。第三方程式片段按各自授權散布。
 
-## 一張圖畫完整動作
+## 遊戲精靈與既有分層專案
 
-新作先用[完整動作圖集](skills/potato-action-sheet/SKILL.md)。讓同一位原畫負責人一次畫整套姿勢，再切格試播。走路先試 4 × 3，如需診斷可逐格檢查身腿與腳底，飛行檢查翼根。參照[分工表](skills/potato-film/references/ROLES.md)與[本機任務](skills/potato-action-sheet/team.json)。工作規則隨各模組安裝，不覆蓋專案 AGENTS.md。舊版請試裝到新目錄再整合。
+需要拆層時用[完整動作圖集](skills/potato-action-sheet/SKILL.md)。讓同一位原畫負責人一次畫整套姿勢，再切格試播。走路先試 4 × 3，如需診斷可逐格檢查身腿與腳底，飛行檢查翼根。參照[分工表](skills/potato-film/references/ROLES.md)與[本機任務](skills/potato-action-sheet/team.json)。工作規則隨各模組安裝，不覆蓋專案 AGENTS.md。舊版請試裝到新目錄再整合。
 
 ## 編劇與改稿
 
@@ -75,7 +79,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 41 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 42 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run

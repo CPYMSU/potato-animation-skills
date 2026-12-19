@@ -66,3 +66,36 @@ class Studio(unittest.TestCase):
         self.assertEqual(probe(final,"v:0")["nb_frames"],"96")
         self.assertEqual(probe(final,"a:0")["codec_type"],"audio")
         self.assertTrue(result.exists())
+
+    def test_whole_scene(self):
+        from io import BytesIO
+        from studio import frames
+        grid = Image.new("RGB", (48,32))
+        for i in range(24):
+            x,y = (i%6)*8,(i//6)*8
+            grid.paste((i,0,0),(x+1,y+1,x+7,y+7))
+        grid.save(self.root/"grid.png")
+        asset = dict(kind="scene",path="grid.png",cols=6,rows=4,inset=1,hold=24)
+        shot = dict(id="field",scene="field",frames=576)
+        self.film = dict(fps=24,size=[6,6],assets=dict(field=asset),shots=[shot])
+        self.save()
+        cfg, paths, r = plan(self.file,self.out)
+        self.assertEqual((len(r["originals"]),r["seconds"]),(1,24))
+        buf = BytesIO()
+        frames(shot,cfg,paths,buf)
+        self.assertEqual(buf.getvalue(),b"".join(bytes([i,0,0])*36*24 for i in range(24)))
+        del asset["hold"]
+        asset["holds"] = [23,25]*12
+        self.save()
+        self.assertNotEqual(plan(self.file,self.out)[2]["shots"][0]["key"],r["shots"][0]["key"])
+        for field,value in [("inset",4),("cols",5),("holds",[2]*24)]:
+            old=asset[field]
+            asset[field]=value
+            self.save()
+            with self.assertRaises(ValueError):
+                plan(self.file,self.out)
+            asset[field]=old
+        shot["layers"]=[]
+        self.save()
+        with self.assertRaises(ValueError):
+            plan(self.file,self.out)

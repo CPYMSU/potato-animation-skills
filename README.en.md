@@ -2,7 +2,11 @@
 
 [繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
 
-Forty-one Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+Forty-two Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+
+## Whole-scene sheets by default
+
+Use [scene sheets](skills/potato-scene-sheet/SKILL.md) and the [manifest](skills/potato-film-orchestrator/example.json). Parallelize shots. Compose all subjects and the environment together in each tile. A 24-cell sheet held for one second per cell is an animatic. Use denser poses for motion. Legacy layers and clips remain supported.
 
 ## Parallel production
 
@@ -12,7 +16,7 @@ Start with [$potato-film-orchestrator](skills/potato-film-orchestrator/SKILL.md)
 
 Use [the generation lab](skills/potato-generation-lab/SKILL.md) to propose cross-subject pilots and compare sheets, short strips and locked-reference edits. Check [sources, changes and third-party licenses](skills/potato-generation-lab/SOURCES.md) for the pinned research and the separately licensed code.
 
-## Full-pose animation
+## Legacy layers and game sprites
 
 Use [one action sheet](skills/potato-action-sheet/SKILL.md) per action and view. One artist owns the whole cycle. Slice complete poses and review the unassisted loop before optional interpolation. See [agent responsibilities](skills/potato-film/references/ROLES.md) and the [offline task plan](skills/potato-action-sheet/team.json). The installer preserves project AGENTS.md.
 
@@ -62,7 +66,7 @@ python tools/install.py ../my-short/.agents/skills
 
 Start a new Codex session in the target project. Try “Use $potato-film to plan a 30-second shot list from my script. Identify contact poses and frames to protect before commissioning artwork.”
 
-Keep all 41 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
+Keep all 42 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
 
 ## Production and verification
 

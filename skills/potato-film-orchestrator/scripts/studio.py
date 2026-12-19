@@ -60,16 +60,24 @@ def plan(file, out):
     assets = config["assets"]
     paths, hashes, art, missing, costs = {}, {}, {}, [], []
     seen = set()
+    tiles = {}
     for name, a in assets.items():
         kind = a["kind"]
-        check(kind in ("plate", "sheet", "clip", "audio"), name)
+        check(kind in ("plate", "sheet", "scene", "clip", "audio"), name)
         p = (file.parent / a["path"]).resolve()
         check(p.is_relative_to(file.parent.resolve()) and not p.is_relative_to(out.resolve()), str(p))
         check(p not in seen, "Reuse one ID per input path")
         seen.add(p)
         paths[name] = p
-        if kind == "sheet":
+        if kind in ("sheet", "scene"):
             cells = positive(a["cols"]) * positive(a["rows"])
+            if kind == "scene":
+                check(type(a.get("inset", 0)) is int and a.get("inset", 0) >= 0, name)
+                check(("holds" in a) != ("hold" in a), "Specify hold or holds")
+                if "hold" in a:
+                    positive(a["hold"])
+                else:
+                    check(isinstance(a["holds"], list) and len(a["holds"]) == cells, name)
             holds = a.get("holds", [1] * cells)
             check(0 < len(holds) <= cells and all(positive(x) for x in holds), name)
         if not p.is_file() or not p.stat().st_size:
@@ -79,27 +87,37 @@ def plan(file, out):
             costs.append(cost)
             continue
         key = hashes[name] = fingerprint(p)
-        if kind in ("plate", "sheet"):
+        if kind in ("plate", "sheet", "scene"):
             from PIL import Image
             with Image.open(p) as im:
                 if kind == "plate":
                     check(im.size == (width, height), name)
                 else:
                     check(im.width % a["cols"] == im.height % a["rows"] == 0, name)
+                    if kind == "scene":
+                        border = a.get("inset", 0)
+                        w = positive(im.width // a["cols"] - 2 * border)
+                        h = positive(im.height // a["rows"] - 2 * border)
+                        tiles[name] = dict(source=[w,h], upscale=min(width/w,height/h) > 1,
+                                           padding=w*height != h*width)
             art.setdefault(key, []).append(name)
     audio = config.get("audio")
     if audio is not None:
         check(assets[audio]["kind"] == "audio", "Expected audio")
     jobs, start, ids = [], 0, set()
     for s in config["shots"]:
-        check(set(s) <= {"id","frames","plate","clip","layers","note"}, "Unknown shot field")
+        check(set(s) <= {"id","frames","plate","clip","scene","layers","note"}, "Unknown shot field")
         name = s["id"]
         check(re.fullmatch(r"[A-Za-z0-9_-]+", name) and name not in ids, name)
         ids.add(name)
         count = positive(s["frames"])
-        check(("plate" in s) != ("clip" in s), name)
-        kind = "clip" if "clip" in s else "plate"
+        modes = set(s) & {"clip", "plate", "scene"}
+        check(len(modes) == 1, name)
+        kind = modes.pop()
         check(assets[s[kind]]["kind"] == kind, name)
+        if kind == "scene":
+            check("layers" not in s, "Scene is already composed")
+            check(sum(timing(assets[s[kind]])) == count, f"{name}: incorrect scene duration")
         deps = [s[kind]]
         check(kind == "plate" or not s.get("layers"), "Locked clips cannot have layers")
         for layer in s.get("layers", []):
@@ -113,7 +131,7 @@ def plan(file, out):
                 check(len(xy) == 2 and all(type(x) is int for x in xy), field)
             check(type(layer.get("start", 0)) is int and type(layer.get("end", count)) is int
                   and 0 <= layer.get("start", 0) < layer.get("end", count) <= count, name)
-        refs = {k: [hashes.get(k), {f: assets[k][f] for f in ("cols", "rows", "holds")
+        refs = {k: [hashes.get(k), {f: assets[k][f] for f in ("cols", "rows", "holds", "hold", "inset")
                                    if f in assets[k]}] for k in deps}
         key = digest([VERSION, fps, width, height, {k:v for k,v in s.items() if k != "id"}, refs])
         target = out / (key + ".mp4")
@@ -125,7 +143,7 @@ def plan(file, out):
     check(jobs, "Empty timeline")
     reviews = config.get("art_reviews", {})
     pending = [k for k in art if reviews.get(k) != "pass"]
-    report = dict(pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
+    report = dict(scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
                   known_cost=sum(x for x in costs if x is not None), unpriced=costs.count(None),
                   cache_bytes=sum(p.stat().st_size for p in out.glob("*.mp4")),
                   shots=jobs, audio=audio, status="planned")
@@ -142,7 +160,30 @@ def board(out, r):
           ''.join(rows) + '</ol>')
 
 
+def timing(asset):
+    if "holds" in asset:
+        return asset["holds"]
+    return [asset["hold"]] * (asset["cols"] * asset["rows"])
+
+
+def scene_frames(asset, path, size, pipe):
+    from PIL import Image, ImageOps
+    cols, border = asset["cols"], asset.get("inset", 0)
+    with Image.open(path) as source:
+        w, h = source.width // cols, source.height // asset["rows"]
+        for i, duration in enumerate(timing(asset)):
+            x, y = i % cols * w, i // cols * h
+            tile = source.crop((x+border, y+border, x+w-border, y+h-border))
+            data = ImageOps.pad(tile.convert("RGB"), tuple(size), color="black").tobytes()
+            for _ in range(duration):
+                pipe.write(data)
+
+
 def frames(s, cfg, paths, pipe):
+    if "scene" in s:
+        key = s["scene"]
+        return scene_frames(cfg["assets"][key], paths[key], cfg["size"], pipe)
+
     from PIL import Image
     def load(name):
         with Image.open(paths[name]) as im:
