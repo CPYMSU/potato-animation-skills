@@ -2,6 +2,11 @@
   "version":"ferry-1", "path":"first viewing",
   "initial":{"audience.delivery":"unknown","bundle":"學徒"},
   "not_before":{"audience.delivery":"leave"},
+  "reveal_terms":{"audience.delivery":["只為送包","只為了送包"]},
+  "labels":[
+    {"id":"menu-2","surface":"章節目錄","text":"末班船"},
+    {"id":"recap","surface":"看完回顧","text":"學徒只為送包","after":"depart","reveals":["audience.delivery"]}
+  ],
   "scenes":[
     {"id":"pier","goal":"讓阿蘭接住包","obstacle":"末班船即將離岸","choice":"學徒跑到舷邊才亮出包","result":"阿蘭接下重量",
      "beats":[

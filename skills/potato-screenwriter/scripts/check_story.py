@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import unicodedata
 
 
 def require(ok, message):
@@ -24,6 +25,46 @@ def mapping(row, key):
     d = row.get(key, {})
     require(isinstance(d, dict) and all(label(k) and label(v) for k, v in d.items()), key)
     return d
+
+
+def check_labels(data, events, learned):
+    """Compare first-visible labels with the viewer's knowledge at that instant."""
+    def normalized(text):
+        return ''.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+    terms = data.get('reveal_terms', {})
+    require(isinstance(terms, dict), 'invalid reveal_terms')
+    for key, names in terms.items():
+        require(key in data.get('not_before', {}), 'no reveal lock for ' + key)
+        require(isinstance(names, list) and names and all(label(n) for n in names),
+                'invalid terms for ' + key)
+    labels = data.get('labels', [])
+    require(isinstance(labels, list), 'invalid labels')
+    points = {eid: n for n, eid in enumerate(events)}
+    seen = set()
+    errors = []
+    for row in labels:
+        fields(row, 'id surface text', 'label')
+        name = row['id']
+        require(name not in seen, 'duplicate label ' + name)
+        seen.add(name)
+        at = -1
+        if 'after' in row:
+            event = row['after']
+            require(label(event) and event in points, name + ': unknown visibility event')
+            at = points[event]
+        keys = row.get('reveals', [])
+        require(isinstance(keys, list) and all(label(k) and k in data.get('not_before', {})
+                                              for k in keys), name + ': unknown reveal')
+        exposed = set(keys)
+        text = normalized(row['text'])
+        for key, names in terms.items():
+            if any(normalized(term) in text for term in names):
+                exposed.add(key)
+        for key in sorted(exposed):
+            if key not in learned or at < learned[key]:
+                errors.append(f"{name} ({row['surface']}): label reveals {key} too early")
+    return errors
 
 
 def check(data, board=None):
@@ -49,6 +90,7 @@ def check(data, board=None):
             if changes.get(key) == 'known' and index < order[first]:
                 errors.append(f'{where}: early reveal {key} before {first}')
 
+    learned = {}
     early(state, -1, 'initial')
     for i, scene in enumerate(scenes):
         sid = scene['id']
@@ -84,7 +126,11 @@ def check(data, board=None):
                         planted.add(token)
             changes = mapping(beat, 'then')
             early(changes, i, eid)
+            for key in locks:
+                if changes.get(key) == 'known' and i >= order[locks[key]]:
+                    learned.setdefault(key, len(events) - 1)
             state.update(changes)
+    errors.extend(check_labels(data, events, learned))
     later = mapping(data, 'defer')
     for key in sorted((planted - paid) ^ set(later)):
         errors.append('unresolved setup or stale deferral ' + key)

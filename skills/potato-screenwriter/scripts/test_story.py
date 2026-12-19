@@ -57,3 +57,44 @@ class StoryTests(unittest.TestCase):
         self.beat['then']['audience.delivery'] = 'know'
         with self.assertRaises(ValueError):
             check(self.data)
+
+    def test_menu_visible_from_start(self):
+        self.data['reveal_terms'] = {'audience.delivery': ['只為送包', 'Only a delivery']}
+        self.data['labels'] = [{'id':'ch2', 'surface':'chapter menu', 'text':'ＯＮＬＹ a　delivery'}]
+        self.assertIn('ch2 (chapter menu)', check(self.data)[0])
+
+    def test_menu_before_and_after_same_scene_reveal(self):
+        row = {'id':'end', 'surface':'recap', 'text':'他留在岸上', 'reveals':['audience.delivery']}
+        self.data['labels'] = [row]
+        row['after'] = 'weight'
+        self.assertIn('too early', check(self.data)[0])
+        row['after'] = 'depart'
+        self.assertFalse(check(self.data))
+
+    def test_label_unconfirmed_secret(self):
+        self.last['beats'][0]['then']['audience.delivery'] = 'suspect'
+        self.last['beats'][1]['need']['audience.delivery'] = 'suspect'
+        self.data['labels'] = [{'id':'hint', 'surface':'hint', 'text':'原因', 'after':'handoff',
+                               'reveals':['audience.delivery']}]
+        self.assertIn('too early', check(self.data)[0])
+
+    def test_harmless_label(self):
+        self.data['labels'] = [{'id':'still', 'surface':'alt', 'text':'船邊一個人'}]
+        self.assertEqual(check(self.data), [])
+
+    def test_typo_in_surface(self):
+        row = {'id':'blurb', 'surface':'trailer', 'text':'碼頭'}
+        for bad in ({'after':'missing'}, {'after':None}, {'reveals':['unknown']},
+                    {'reveals':'audience.delivery'}, {'text':' '}):
+            self.data['labels'] = [{**row, **bad}]
+            with self.assertRaises(ValueError):
+                check(self.data)
+        self.data['labels'] = [row, row.copy()]
+        with self.assertRaises(ValueError):
+            check(self.data)
+
+    def test_terms_require_a_registered_fact(self):
+        for terms in ({'unlocked':['also']}, {'audience.delivery':['']}, {'audience.delivery':'word'}):
+            self.data['reveal_terms'] = terms
+            with self.assertRaises(ValueError):
+                check(self.data)

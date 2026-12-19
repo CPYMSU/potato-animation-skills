@@ -6,7 +6,7 @@
 
 ## 編劇與改稿
 
-使用 main 版的 [編劇入口](skills/potato-screenwriter/SKILL.md)。可以直接給口述或劇本，例如「請用 $potato-screenwriter 找出觀眾不知道為何換場的地方，保留懸念，給最小改稿」。[離線檢查範例](skills/potato-screenwriter/CHECK.md)沿用末班船分鏡。舊安裝請先試裝到新目錄，再比較本機修改。
+使用[編劇入口](skills/potato-screenwriter/SKILL.md)。可以直接給口述或劇本，例如「請用 $potato-screenwriter 找出觀眾不知道為何換場的地方，保留懸念，給最小改稿」。[離線檢查範例](skills/potato-screenwriter/CHECK.md)沿用末班船分鏡。分開核對章節選單和劇中揭露的時間，避免標題早說出答案。舊安裝請先試裝到新目錄，再比較本機修改。
 
 ## 把故事排成分鏡漫畫
 
