@@ -5,6 +5,8 @@ description: 依劇情動詞與現有素材選擇 A+B、C 或 D。用於動畫�
 
 # 自動選擇鏡頭方案
 
+同一固定機位已有多張壓平的完整原畫且需要圖層時，可按[反向分層](../potato-film-orchestrator/DECOMPOSITION.md)恢復候選底板與差分。保留不確定性標記。
+
 影片開畫前遵循[共用前製規格](../potato-film-orchestrator/PREPRODUCTION.md)。同一構圖與設定版本下才可分工。口型、眨眼等局部表演可用清底母版與定位差分，按律表換畫。
 
 在建立清單時按順序判斷，留下決策原因。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · Blender 二維圖層"
+  short_description: "把估計底板和差分律表匯入可編輯 VSE 軌道，供固定鏡頭原畫與舊片潤色使用"
+  default_prompt: "使用 $potato-blender-2d，把估計底板和差分律表匯入可編輯 VSE 軌道，保留原畫並標明不確定區域。"

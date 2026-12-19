@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 候選底板恢復"
+  short_description: "排除前景後從可見樣本估計靜態底板，供固定鏡頭原畫與舊片潤色使用"
+  default_prompt: "使用 $potato-background-recovery，排除前景後從可見樣本估計靜態底板，保留原畫並標明不確定區域。"

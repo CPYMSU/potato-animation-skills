@@ -1,8 +1,12 @@
 # Potato Animation Skills
 
-**58 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**66 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
+
+## 固定鏡頭反向分層
+
+[從原畫恢復候選底板與差分](skills/potato-film-orchestrator/DECOMPOSITION.md)。需 NumPy 與 Pillow。自動輸出律表與變化圖。提供遮罩可分物件軌，選用 Blender VSE 編輯。只處理指定鏡頭，無需逐幀審片。
 
 ## 共用構圖與差分表演
 
@@ -83,7 +87,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 58 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 66 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run

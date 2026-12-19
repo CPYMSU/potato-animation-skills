@@ -8,6 +8,19 @@ description: 統籌新片、舊片潤色、並行合成和續作。用於動畫�
 先辨認新製或潤色，鎖好不可變更內容，依下方操作交付可播放版本。
 
 
+## 舊片與已有完整原畫
+
+同機位至少三張原畫需要恢復圖層時選用[反向分層流程](DECOMPOSITION.md)。已有乾淨圖層就直接沿用。新作保留 A+B，禁止為分層重抽整景或強制逐幀分析。
+
+- [多幀空間對齊](../potato-frame-registration/SKILL.md)負責將同機位關鍵畫對齊首張底板。
+- [時間變化統計](../potato-temporal-analysis/SKILL.md)負責估計時間中位數、支持度與變化頻率。
+- [動畫反向分解](../potato-sprite-decomposition/SKILL.md)負責從已合成原畫提取底板、殘差和可選物件軌。
+- [動作與漂移區分](../potato-motion-separation/SKILL.md)負責用保護區、允許區與門檻抑制非預期變化。
+- [候選底板恢復](../potato-background-recovery/SKILL.md)負責排除前景後從可見樣本估計靜態底板。
+- [透明差分提取](../potato-alpha-extraction/SKILL.md)負責產生對齊畫布的 RGBA 差分圖。
+- [遮擋與露底修復](../potato-occlusion-recovery/SKILL.md)負責標示無可見樣本的區域並接收補畫。
+- [Blender 二維圖層](../potato-blender-2d/SKILL.md)負責把估計底板和差分律表匯入可編輯 VSE 軌道。
+
 ## 開畫前
 
 先讀[共用前製與律表](PREPRODUCTION.md)。同一鏡頭共用決定稿、構圖與色票。完整母版優先，需局部演出時用定位差分。

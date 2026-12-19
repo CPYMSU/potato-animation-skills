@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 時間變化統計"
+  short_description: "估計時間中位數、支持度與變化頻率，供固定鏡頭原畫與舊片潤色使用"
+  default_prompt: "使用 $potato-temporal-analysis，估計時間中位數、支持度與變化頻率，保留原畫並標明不確定區域。"

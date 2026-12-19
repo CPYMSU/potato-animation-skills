@@ -63,6 +63,7 @@ def plan(file, out):
     paths, hashes, art, missing, costs = {}, {}, {}, [], []
     seen = set()
     tiles, sizes, drawings = {}, {}, {}
+    derived = []
     for name, a in assets.items():
         kind = a["kind"]
         check(kind in ("master", "mask", "cel", "plate", "sheet", "scene", "clip", "audio"), name)
@@ -111,7 +112,10 @@ def plan(file, out):
                         h = positive(im.height // a["rows"] - 2 * border)
                         tiles[name] = dict(source=[w,h], upscale=min(width/w,height/h) > 1,
                                            padding=w*height != h*width)
-            art.setdefault(key, []).append(name)
+            if a.get("derived_sha256") == key:
+                derived.append(name)
+            else:
+                art.setdefault(key, []).append(name)
     audio = config.get("audio")
     if audio is not None:
         check(assets[audio]["kind"] == "audio", "Expected audio")
@@ -178,7 +182,7 @@ def plan(file, out):
         else:
             mode = "opt-in grid" if "scene" in shot else "legacy layers"
         routes[shot["id"]] = mode + ("+D(cels)" if shot.get("cels") else "")
-    report = dict(registered=drawings, routes=routes, scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
+    report = dict(derived=derived, registered=drawings, routes=routes, scene_tiles=tiles, pending_art=pending, fps=fps, frames=start, seconds=start/fps, missing=missing, originals=art,
                   known_cost=sum(x for x in costs if x is not None), unpriced=costs.count(None),
                   cache_bytes=sum(p.stat().st_size for p in out.glob("*.mp4")),
                   shots=jobs, audio=audio, status="planned")

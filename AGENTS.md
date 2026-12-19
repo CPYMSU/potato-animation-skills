@@ -4,6 +4,8 @@ For new films and revisions, start with [parallel production](skills/potato-film
 
 For explicitly requested research, use [the generation lab](skills/potato-generation-lab/SKILL.md). Search local successes and failures across subject types. Transfer methods only as hypotheses, test the target and keep manual review separate. Compare short strips or locked-master edits when a whole sheet fails. Read [source notes](skills/potato-generation-lab/SOURCES.md) before reusing outside code.
 
+For existing fixed-camera drawings with no layers, consult [reverse compositing](skills/potato-film-orchestrator/DECOMPOSITION.md). Only use source drawings. Do not turn it into a movie review pass. Label unknown pixels and retain the draft status.
+
 Before painting, use [shared layout and exposure rules](skills/potato-film-orchestrator/PREPRODUCTION.md). Bind drawings to one design version and camera layout, reuse static regions, and register differences to named anchors. Review new art once. New performance tracks require a clean working master, explicit timing and protected boundaries.
 
 For films, read [routing](skills/potato-shot-routing/SKILL.md) and [failure cases](skills/potato-film-orchestrator/FAILURES.md). Default to one complete locked painting (A) with purposeful protected atmosphere (B). Camera (C) needs a story reason. Actual contact or pose changes require dedicated performance (D). Preserve stillness if motion would harm art. Never default to 24-cell scenes, separate subject generation, limb warping or rectangular patches. Parallelize independent shots, assign one writer each, keep approved clips, record successful settings and reuse cached work. Avoid duplicate reviews.

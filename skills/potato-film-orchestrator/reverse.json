@@ -1,0 +1,7 @@
+{
+  "drawings":["art/start.png","art/contact.png","art/end.png"],
+  "fps":24,
+  "holds":[8,4,12],
+  "radius":0,
+  "threshold":18
+}

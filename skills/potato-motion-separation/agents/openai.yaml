@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 動作與漂移區分"
+  short_description: "用保護區、允許區與門檻抑制非預期變化，供固定鏡頭原畫與舊片潤色使用"
+  default_prompt: "使用 $potato-motion-separation，用保護區、允許區與門檻抑制非預期變化，保留原畫並標明不確定區域。"
