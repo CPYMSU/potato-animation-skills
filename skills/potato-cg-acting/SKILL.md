@@ -1,13 +1,13 @@
 ---
 name: potato-cg-acting
-description: 製作或修復 2D CG 人物表演、精靈換幀、眨眼、抓放道具、穿插遮擋、方塊、背景跳色、殘影及接縫。Use for acting shots, sprite replacements, matte edges and frame QA in films or cutscenes.
+description: 製作或修復 2D CG 人物表演、走路腳滑、上下樓、口型、眨眼、抓放、遮擋、方塊、膚色跳變及人物動時背景跟動。Use for character acting, gait and foot contact, facial replacements and matte checks in films or cutscenes.
 ---
 
 # 人物表演與逐格驗收
 
 由人逐格判斷表演和穿幫。按[人工審片](../potato-human-review/SKILL.md)交付全片與同格比較，助理對每則回報自行追查原始動作和接觸格。無警示的區域也可回報。
 
-精畫前先完成[角色設定](../potato-character-model-sheet/SKILL.md)及[動態分鏡](../potato-animation-previs/SKILL.md)。插幀後做[連續性檢查](../potato-animation-continuity/SKILL.md)。返工先確認[最小重算範圍](../potato-render-cache/SKILL.md)。
+新作先依[角色設定](../potato-character-model-sheet/SKILL.md)畫一版能連讀的[分鏡漫畫](../potato-storyboard/SKILL.md)。讓人一眼看清站位、視線和動作結果。漫畫每格保留對應鏡號，接觸與反應可以各占一格。再把這些格配上聲音排成[動態分鏡](../potato-animation-previs/SKILL.md)，試過節奏與承重再精畫。插幀後做[連續性檢查](../potato-animation-continuity/SKILL.md)。返工先確認[最小重算範圍](../potato-render-cache/SKILL.md)。
 
 先遵循所在專案的規範。電影沿用 [potato-film](../potato-film/SKILL.md) 的試片、輸出與作者審看流程。遊戲內沿用 [potato-cutscene](../potato-cutscene/SKILL.md) 的播放、跳過和存檔約束。只問方案時唯讀。製作時保留原版，另開輸出目錄。禁止順帶改動發版、劇情與存檔。
 
@@ -21,7 +21,8 @@ description: 製作或修復 2D CG 人物表演、精靈換幀、眨眼、抓放
 
 ## 2 按動作選畫法
 
-- 固定視角的小表情用乾淨底圖和互斥透明部件。部件切換用離散格，同一位置只顯示一個狀態。不可在已有五官的插畫上貼膚色矩形。
+- 走路、停步和上下樓先排[落腳、承重與足音](WALK.md)，把每次支撐綁到實際地面，再安排骨盆與手臂。跟拍另保留固定機位診斷版。
+- 對白、眨眼、轉頭及臉旁方塊依[表情與臉部合成](FACE.md)選擇換眼口、換整頭或連同上身重畫。每一處只顯示一個狀態，禁止在已有五官的插畫上貼膚色矩形。
 - 呼吸、髮梢等小幅運動可用拆件。檢查兩個極端姿勢與中途最大露出範圍，依實際覆蓋補足關節。樞軸固定在原畫布座標。
 - 手越過臉、布料受力、抓放與大轉身，逐張畫完整互動區，必要時整個上身或全身。按輪廓和接觸變化決定張數。24 fps 可先每張停兩格，抓放瞬間逐格調整。禁止用交叉淡化代替動作中間格。
 - 先以散圖確認表演，再視播放需要打包精靈圖集。保留原始尺寸、裁切偏移、樞軸及停格時長。用實際縮放和濾鏡比較散圖與圖集，排查鄰格滲色、透明邊黑白線和偏移。離線影片可直接輸出序列。

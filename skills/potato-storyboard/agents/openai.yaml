@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 原文到逐鏡分鏡"
+  short_description: "把作者的文章、想法和修訂轉為可直接繪製的逐鏡分鏡，核對跨場動作與伏筆"
+  default_prompt: "使用 $potato-storyboard 把我的原文和最新補充先做成分鏡漫畫，再拆成具體分鏡，寫清進出場、關鍵動作與聲音，再核對相鄰場次。"

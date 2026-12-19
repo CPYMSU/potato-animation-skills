@@ -5,6 +5,8 @@ description: CG 角色設定集與跨鏡造型。Use before drawing a new charac
 
 # 鎖定角色設定
 
+把同一版造型帶入[逐句配音提示](../potato-voice-direction/SKILL.md)與[分鏡漫畫](../potato-storyboard/references/COMIC.md)。加入全身側面、鞋底、前後腳交替和持物姿勢。角色年齡感、用力、服裝負重與呼吸交給人一併核對。
+
 依[人工審片](../potato-human-review/EXAMPLES.md)準備相同角度、比例和光向的跨鏡對照，交由人判斷角色身份與表情。量測結果只供定位。
 
 先確認製作範圍及 [美術總監](../potato-art-director/SKILL.md)。僅規劃時唯讀。沿用已核准原畫。缺少的原畫交給指定的原畫團隊。缺件請記錄，替換繪圖工具須經同意。僅建立本次鏡頭需要的角度和姿勢。

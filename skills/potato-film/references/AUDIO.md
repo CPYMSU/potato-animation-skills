@@ -1,5 +1,7 @@
 # 聲音規格
 
+先用[逐句選聲與配音](../../potato-voice-direction/SKILL.md)核對造型、表演、情緒與空間。語種、發音及字幕依本片的最新要求。
+
 錄音、播放與編目依 [potato-audio-production](../../potato-audio-production/SKILL.md)。試片沿用核准配樂、對白和音效，混音先封存和逐檔核對。所有新 ElevenLabs 作業只走已連線的 ElevenCreative MCP，先確認現價，保存實際扣點與可用收據。連線失效時保留製作佇列並報告，不切換 API 或供應商。
 
 ## 三條聲軌

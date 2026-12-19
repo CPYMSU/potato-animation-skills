@@ -25,6 +25,8 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 
 ## 每鏡執行順序
 
+多鏡共用時間軸或一段動作重複出現時，先讀[多鏡插幀佇列](REEL.md)。把分鏡的切點、接觸和遮擋轉成絕對格號，對照每個放置位置。佇列預設要求底圖綁定，只有尚未合入場景的獨立前景才能逐項宣告 `foreground_only`。
+
 有固定背景的鏡頭須先按[底圖與接觸檢查](../potato-cg-acting/PLATE_LOCK.md)在工作格上驗證並綁定 plate_guard。基準版與候選版都要有可追溯的 background.json。任何底圖漂色、遮罩改動或缺漏均停止輸出。重新用快取仍須跑檢查。固定底圖加人物插幀優先使用 `mid_layer` 設為 `foreground`，保留原始推理，僅從核准動作範圍取前景。逐格回看 `--compare` 的 `foreground_review` 與 `identical_to_endpoint`。
 
 1. 鎖定原始版與每鏡起訖、聲音時間、接觸格、停頓、運鏡和遮擋表。原畫先過人物表演檢查。方塊、眼線殘留、錯層先修原畫或合成。單一鏡頭單一時間表，切鏡處拆檔。

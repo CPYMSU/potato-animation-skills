@@ -5,6 +5,8 @@ description: CG temporal continuity review. 檢查角色跨幀漂移、固定區
 
 # 逐鏡連續性審查
 
+用漫畫事件和前後場狀態核對[跨鏡交接](../potato-storyboard/SKILL.md)。分開測[腳底支撐與跟拍](../potato-cg-acting/WALK.md)及[表情與背景位移](../potato-cg-acting/FACE.md)。比較同一時刻的相機、人物和光效，保存最先出錯的格號。
+
 依[人工審片](../potato-human-review/SKILL.md)，人逐格看連續性。助理提供不帶警示的原圖、切點兩側和原速片，記錄人看到的跳色或滑動，再對回工作格查第一個出錯階段。
 
 分層鏡頭先查[底圖、遮罩與局部時序](../potato-cg-acting/PLATE_LOCK.md)。核對底圖、遮罩與工作格的雜湊。逐格檢查動作附近的色相、被遮住又露出的背景、接觸前的衣料與道具。停格版與候選版可能同時帶錯，兩者比對不能取代底圖核驗。解碼檢查要跟隨相機，不直接相減移動後的兩格。

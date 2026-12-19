@@ -1,0 +1,517 @@
+{
+  "title": "末班船 · 交付",
+  "fps": 24,
+  "range": [
+    0,
+    239
+  ],
+  "sources": {
+    "P1": "阿蘭已經在末班渡輪上。學徒趕來把黃布包遞給她，自己留在岸上。",
+    "P2": "船上只剩阿蘭。她在無人的河面才拆開布包。",
+    "R1": "我想讓觀眾先以為他要搭船，到最後才看出是送東西。",
+    "V1": "こっちだよ！",
+    "V2": "重いね。",
+    "V3": "またね。"
+  },
+  "initial": {
+    "boat": "靠岸",
+    "knot": "繫好",
+    "boy": "岸上",
+    "captain": "船上",
+    "bundle": "學徒",
+    "shown": "藏在背後"
+  },
+  "end_state": {
+    "boy": "岸上",
+    "knot": "繫好",
+    "boat": "離岸",
+    "captain": "船上",
+    "bundle": "船長"
+  },
+  "cast": {
+    "captain": {
+      "name": "阿蘭",
+      "visual": "船長，肩上搭繩圈，左手靠舵，右手接包。",
+      "language": "標準日語",
+      "voice": "約五十歲的日本女船長，音域居中，聲音帶少量顆粒，吐字清楚，換氣短，句尾向下。隔水能讓人一次聽清。靠近後控制音量，保留字頭。"
+    },
+    "apprentice": {
+      "name": "學徒",
+      "visual": "從畫面右側趕到，左手握黃色繩結，鞋底一直留在碼頭。"
+    }
+  },
+  "events": [
+    {
+      "id": "wheel",
+      "source": "P1",
+      "intent": "船長先在場。",
+      "need": {
+        "captain": "船上"
+      },
+      "then": {},
+      "see": [
+        "captain"
+      ],
+      "protect": false,
+      "plan": false
+    },
+    {
+      "id": "arrive",
+      "source": "R1",
+      "intent": "像在趕船。",
+      "need": {
+        "boy": "岸上",
+        "shown": "藏在背後"
+      },
+      "then": {},
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": true,
+      "require_pose": {
+        "apprentice": {
+          "view": "side",
+          "faces": "captain",
+          "looks": "captain"
+        }
+      }
+    },
+    {
+      "id": "reveal",
+      "source": "P1",
+      "intent": "先看見包，再看清收件人。",
+      "need": {
+        "bundle": "學徒"
+      },
+      "then": {
+        "shown": "黃布包可見"
+      },
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": false
+    },
+    {
+      "id": "grip",
+      "source": "P1",
+      "intent": "新手先握緊。",
+      "need": {
+        "bundle": "學徒",
+        "shown": "黃布包可見"
+      },
+      "then": {
+        "bundle": "共握"
+      },
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": false
+    },
+    {
+      "id": "let-go",
+      "source": "P1",
+      "intent": "交到對方手上。",
+      "need": {
+        "bundle": "共握"
+      },
+      "then": {
+        "bundle": "船長"
+      },
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": false
+    },
+    {
+      "id": "weight",
+      "source": "P1",
+      "intent": "看見重量。",
+      "need": {
+        "bundle": "船長"
+      },
+      "then": {
+        "weight": "已承重"
+      },
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": false
+    },
+    {
+      "id": "depart",
+      "source": "P1",
+      "intent": "留在岸上的人才是送包人。",
+      "need": {
+        "boat": "靠岸",
+        "weight": "已承重",
+        "boy": "岸上"
+      },
+      "then": {
+        "boat": "離岸"
+      },
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": true,
+      "plan": true,
+      "require_pose": {
+        "apprentice": {
+          "view": "side",
+          "faces": "captain",
+          "looks": "captain"
+        }
+      }
+    },
+    {
+      "id": "handoff",
+      "source": "P2",
+      "intent": "帶到下一場，尚未拆包。",
+      "need": {
+        "boat": "離岸",
+        "knot": "繫好",
+        "boy": "岸上",
+        "bundle": "船長"
+      },
+      "then": {},
+      "see": [
+        "captain",
+        "apprentice"
+      ],
+      "protect": false,
+      "plan": true,
+      "require_pose": {
+        "apprentice": {
+          "view": "side",
+          "faces": "captain",
+          "looks": "captain"
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "F01A",
+      "frames": [
+        0,
+        71
+      ],
+      "camera": "平視遠景，船在左，碼頭在右。",
+      "first": "船長在左側舵旁。",
+      "last": "兩人相望，觀眾還看不到布包。",
+      "sound": "船繩輕響。腳步從右後方近來。",
+      "beats": [
+        {
+          "id": "wheel",
+          "at": 0,
+          "proof": "左手停在舵輪旁。",
+          "visible": [
+            "captain"
+          ],
+          "mode": "hold"
+        },
+        {
+          "id": "arrive",
+          "at": 18,
+          "proof": "學徒從畫面右側跑近。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected",
+          "plan": {
+            "landmark": "左為船舷，右為木碼頭，木樁在岸邊。",
+            "camera": [
+              50,
+              93
+            ],
+            "aim": [
+              50,
+              41
+            ],
+            "people": {
+              "captain": {
+                "at": [
+                  36,
+                  41
+                ],
+                "toward": [
+                  74,
+                  41
+                ],
+                "gaze": [
+                  74,
+                  41
+                ],
+                "faces": "apprentice",
+                "looks": "apprentice",
+                "view": "side"
+              },
+              "apprentice": {
+                "at": [
+                  74,
+                  41
+                ],
+                "toward": [
+                  36,
+                  41
+                ],
+                "gaze": [
+                  36,
+                  41
+                ],
+                "faces": "captain",
+                "looks": "captain",
+                "view": "side"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01B",
+      "frames": [
+        72,
+        95
+      ],
+      "camera": "沿同側軸線切中近景。",
+      "first": "木樁仍居中。",
+      "last": "繩結距空掌一指。",
+      "sound": "衣袖掃過麻布。",
+      "beats": [
+        {
+          "id": "reveal",
+          "at": 84,
+          "proof": "學徒左手從身後向前伸出。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected"
+        }
+      ]
+    },
+    {
+      "id": "F01C",
+      "frames": [
+        96,
+        155
+      ],
+      "camera": "沿繩結切到手的特寫。",
+      "first": "一手握繩結。",
+      "last": "船長右臂承重。",
+      "sound": "布料收緊，船舷碰木樁。",
+      "beats": [
+        {
+          "id": "grip",
+          "at": 108,
+          "proof": "船長右手握結，學徒指節仍收緊。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected"
+        },
+        {
+          "id": "let-go",
+          "at": 122,
+          "proof": "左手指節離繩，包落入右掌。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected"
+        },
+        {
+          "id": "weight",
+          "at": 128,
+          "proof": "船長右肘下沉，先吸氣才開口。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected"
+        }
+      ]
+    },
+    {
+      "id": "F01D",
+      "frames": [
+        156,
+        239
+      ],
+      "camera": "回到原側遠景。",
+      "first": "船長持包。",
+      "last": "船已離岸，兩人仍同框。",
+      "sound": "岸邊腳步停，聽覺留在船上。",
+      "beats": [
+        {
+          "id": "depart",
+          "at": 176,
+          "proof": "船舷與木樁間出現水縫。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "protected",
+          "plan": {
+            "landmark": "左為船舷，右為木碼頭，木樁在岸邊。",
+            "camera": [
+              50,
+              93
+            ],
+            "aim": [
+              50,
+              41
+            ],
+            "people": {
+              "captain": {
+                "at": [
+                  33,
+                  41
+                ],
+                "toward": [
+                  60,
+                  41
+                ],
+                "gaze": [
+                  60,
+                  41
+                ],
+                "faces": "apprentice",
+                "looks": "apprentice",
+                "view": "side"
+              },
+              "apprentice": {
+                "at": [
+                  60,
+                  41
+                ],
+                "toward": [
+                  33,
+                  41
+                ],
+                "gaze": [
+                  33,
+                  41
+                ],
+                "faces": "captain",
+                "looks": "captain",
+                "view": "side"
+              }
+            }
+          }
+        },
+        {
+          "id": "handoff",
+          "at": 216,
+          "proof": "停到第 239 格。黃結完整，學徒的鞋仍踩著木板。",
+          "visible": [
+            "captain",
+            "apprentice"
+          ],
+          "mode": "hold",
+          "plan": {
+            "landmark": "左為船舷，右為木碼頭，木樁在岸邊。",
+            "camera": [
+              50,
+              93
+            ],
+            "aim": [
+              50,
+              41
+            ],
+            "people": {
+              "captain": {
+                "at": [
+                  23,
+                  41
+                ],
+                "toward": [
+                  60,
+                  41
+                ],
+                "gaze": [
+                  60,
+                  41
+                ],
+                "faces": "apprentice",
+                "looks": "apprentice",
+                "view": "side"
+              },
+              "apprentice": {
+                "at": [
+                  60,
+                  41
+                ],
+                "toward": [
+                  23,
+                  41
+                ],
+                "gaze": [
+                  23,
+                  41
+                ],
+                "faces": "captain",
+                "looks": "captain",
+                "view": "side"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "V1",
+      "source": "V1",
+      "speaker": "captain",
+      "listener": "學徒",
+      "words": "こっちだよ！",
+      "direction": "いつもの歯切れのいい船長の声。桟橋を走ってくる子に、一息で声を通す。「こっち」を遠くへ投げ、最後の「だよ」は短く。叱らず、目が合ったら肩の力を抜く。",
+      "mix": "風在右後方，字頭清晰。",
+      "frames": [
+        30,
+        55
+      ]
+    },
+    {
+      "id": "V2",
+      "source": "V2",
+      "speaker": "captain",
+      "listener": "學徒",
+      "words": "重いね。",
+      "direction": "同じ船長。相手がもうすぐ目の前にいるので、声を張らない。思ったより重くて、受け止めた瞬間だけ息が詰まる。「重い」の「お」に重さを乗せて、語尾は小さく落とす。",
+      "mix": "先有麻布落入手心的聲音，船舷擦過木樁。",
+      "frames": [
+        129,
+        149
+      ]
+    },
+    {
+      "id": "V3",
+      "source": "V3",
+      "speaker": "captain",
+      "listener": "自己",
+      "words": "またね。",
+      "direction": "さっきの船長のまま。もう相手には届かないと分かっている。息をひとつ吐き、独り言の大きさで「またね」。笑顔は声の最後に少しだけ残す。",
+      "mix": "聲音視點留在船上，念完只餘水聲。",
+      "frames": [
+        184,
+        204
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 角色選聲與逐句配音"
+  short_description: "核對人物造型、表演與場景聲學，替分鏡裡的每一句台詞寫出配音提示詞"
+  default_prompt: "使用 $potato-voice-direction 依角色原畫和場面調度，為分鏡逐句產出配音提示、送錄文字與混音提示。"

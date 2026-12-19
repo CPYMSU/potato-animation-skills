@@ -48,6 +48,8 @@ python "$skill/scripts/interpolate.py" "$job/shot.json" --out "$job/frames" --ex
 
 ## 驗收與預覽
 
+若有多個鏡頭或同一動作反覆出現，通過單鏡試段後，依[多鏡插幀佇列](REEL.md)檢查全片切點、保護格與重用位置，再以同一個 Vulkan 索引依序運算。
+
 以下以 12 格 1280×720 工作格為例。真實鏡頭要修改首尾格、事件格及檢查區。先測單鏡無聲預覽，最終音軌、字幕與無損母版依[電影輸出規範](../potato-film/references/RENDER.md)處理。
 
 ~~~powershell
