@@ -53,15 +53,16 @@ NAMES = tuple('potato-' + s for s in (
 ))
 
 
-def install(target, dry_run=False):
+def install(target, dry_run=False, minimal=False):
+    selected = ('potato-film-orchestrator',) if minimal else NAMES
     target = target.resolve()
     if target.is_relative_to(SKILLS):
         raise ValueError('Choose a destination outside the source skills folder.')
-    conflicts = [n for n in NAMES if (target / n).exists() or (target / n).is_symlink()]
+    conflicts = [n for n in selected if (target / n).exists() or (target / n).is_symlink()]
     if conflicts:
         raise FileExistsError('No files copied. Existing skills: ' + ', '.join(conflicts))
     planned = []
-    for name in NAMES:
+    for name in selected:
         src = SKILLS / name
         if src.is_symlink() or not (src / 'SKILL.md').is_file():
             raise ValueError(f'Invalid or incomplete skill: {name}')
@@ -78,11 +79,11 @@ def install(target, dry_run=False):
         planned.append((ROOT / 'LICENSE', target / name / 'LICENSE'))
     if not (ROOT / 'LICENSE').is_file():
         raise ValueError('Missing license.')
-    print(f'{len(NAMES)} skills, {len(planned)} files -> {target}')
+    print(f'{len(selected)} skills, {len(planned)} files -> {target}')
     if dry_run:
         return
     target.mkdir(parents=True, exist_ok=True)
-    for name in NAMES:
+    for name in selected:
         (target / name).mkdir()
     for src, dest in planned:
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -95,8 +96,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', type=Path, help='explicit destination, e.g. ../short/.agents/skills')
     parser.add_argument('--dry-run', action='store_true', help='check names and paths without copying')
+    parser.add_argument('--minimal', action='store_true', help='Install only the recommended film entry point')
     args = parser.parse_args()
     try:
-        install(args.target, args.dry_run)
+        install(args.target, args.dry_run, args.minimal)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

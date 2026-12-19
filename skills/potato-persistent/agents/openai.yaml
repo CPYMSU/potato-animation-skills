@@ -1,4 +1,4 @@
 interface:
   display_name: "Potato · 動畫製作統籌"
   short_description: "按鏡頭記錄工作依賴、交接、輸出證據與費用，續作時核對版本"
-  default_prompt: "使用 $potato-persistent，核對整姿圖集任務和上下游依賴，同一動作只派一人出圖，不啟動付費工作。"
+  default_prompt: "使用 $potato-persistent，沿用核准素材，只啟用完成當前任務必要的工具，達成即停。"

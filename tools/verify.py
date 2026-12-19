@@ -15,10 +15,10 @@ def check(value, message):
         raise RuntimeError(message)
 
 
-def check_skills(folder):
+def check_skills(folder, names=NAMES):
     actual = {d.name for d in folder.iterdir() if d.is_dir() and d.name.startswith('potato-')}
-    check(actual == set(NAMES), f'Unexpected or missing skills: {actual ^ set(NAMES)}')
-    for name in NAMES:
+    check(actual == set(names), f'Unexpected or missing skills: {actual ^ set(names)}')
+    for name in names:
         home = folder / name
         entry = (home / 'SKILL.md').read_text(encoding='utf-8')
         header = entry.partition('---\n')[2].partition('\n---\n')[0]
@@ -41,6 +41,10 @@ def run(browser):
         env.pop('POTATO_REVIEW_BROWSER', None)
     with TemporaryDirectory() as temp:
         target = Path(temp) / 'test project' / '.agents' / 'skills'
+        minimal = Path(temp) / "minimal"
+        install(minimal, minimal=True)
+        check_skills(minimal, ("potato-film-orchestrator",))
+        check(len(list(minimal.rglob("SKILL.md")))==1,"Unexpected skill in minimal install")
         install(target, dry_run=True)
         check(not target.exists(), 'dry run wrote a file')
         install(target)

@@ -1,5 +1,9 @@
 # Potato animation production
 
+## Minimum necessary tools (applies to every agent and persistent resume)
+
+Use one entry point, potato-film-orchestrator. The full collection is a reference library, never a checklist. Select the simplest proven route that meets the shot's purpose. Reuse approved work. Read only the guide needed for a concrete missing capability. Do not enumerate, activate or test the whole catalog during production. Pass this rule to workers. Stop when the requested result exists. Never chain competing models or launch another backend just because it is installed. Use one heavy job per GPU. A request for a particular tool takes precedence. Collection maintenance tests below apply only to changes to this repository.
+
 For new films and revisions, start with [parallel production](skills/potato-film-orchestrator/SKILL.md). Production overrides older review routines throughout this collection. Review each unique master painting once for art and script fit. Deliver a playable cut for human review. No automated per-frame or per-shot visual QA, listening, research loops or mandatory preview signoffs. Use diagnostics only on requested issues.
 
 For explicitly requested research, use [the generation lab](skills/potato-generation-lab/SKILL.md). Search local successes and failures across subject types. Transfer methods only as hypotheses, test the target and keep manual review separate. Compare short strips or locked-master edits when a whole sheet fails. Read [source notes](skills/potato-generation-lab/SOURCES.md) before reusing outside code.

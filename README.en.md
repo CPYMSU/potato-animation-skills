@@ -1,5 +1,10 @@
 # Potato Animation Skills
 
+## Recommended single entry point
+
+Run `python tools/install.py ../my-film/.agents/skills --minimal`. Use $potato-film-orchestrator. The full catalog is optional. Reuse approved assets and select one method per missing capability. See [automatic masks](skills/potato-film-orchestrator/MASKS.md) only for shots that need them.
+
+
 [繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
 
 Sixty-six Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.

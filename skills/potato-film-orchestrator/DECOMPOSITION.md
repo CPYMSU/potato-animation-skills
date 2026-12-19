@@ -2,6 +2,8 @@
 
 只在已有完整關鍵畫且需要分層時啟用。未改動的核准片段直接沿用。每鏡一位負責人，獨立鏡頭可並行。先拆切點，排除推拉、視差、換機位及大幅光照改變。不要為了分析去重畫背景或把影片的重複停格全數輸入。
 
+需要自動產生人物與動物遮罩時，只選[一條自動遮罩路徑](MASKS.md)。已有可用遮罩就直接沿用。
+
 ## 實作
 
 從本模組目錄執行。Python 3.10+、NumPy 和 Pillow 用於分解，FFmpeg 和 ffprobe 用於編碼。Blender 可選，匯出在 4.3.2 實測。複製[最小範例](reverse.json)到專案，填入同鏡頭的 3–96 張有序不透明原圖。所有路徑相對於輸入清單且位於其目錄內。寬高一致且為偶數。目標資料夾需為新路徑。
@@ -35,4 +37,4 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/blender_layers.py -
 
 ## 研究來源與界線
 
-[ToonDecompose](https://github.com/lllyasviel/ToonDecompose) 探討卡通物件與運動變換的恢復。[Fast Sprite Decomposition](https://cyberagentailab.github.io/sprite-decompose/) 研究利用標註與靜態紋理的分解。這裡是獨立實作的固定機位統計方法，未複製其程式或權重。沒有自動語義追蹤、RAFT、生成式補洞、原生 Grease Pencil 轉換或 GPU 依賴。遇到不可靠的分解，保留核准鏡頭，僅按作者指定範圍修正。
+[ToonDecompose](https://github.com/lllyasviel/ToonDecompose) 探討卡通物件與運動變換的恢復。[Fast Sprite Decomposition](https://cyberagentailab.github.io/sprite-decompose/) 研究利用標註與靜態紋理的分解。decompose.py 保留獨立統計實作。另備可選的 ToonDecompose 上游程式及語義遮罩入口，權重於本機首次使用時取得。

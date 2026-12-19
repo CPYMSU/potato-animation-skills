@@ -1,5 +1,14 @@
 # Potato Animation Skills
 
+## 建議只安裝一個入口
+
+~~~sh
+python tools/install.py ../my-film/.agents/skills --minimal
+~~~
+
+使用 $potato-film-orchestrator。66 個模組是備選庫。預設沿用核准畫面，缺什麼才啟用對應流程。只在需要人物或動物分軌且沒有遮罩時讀[自動遮罩](skills/potato-film-orchestrator/MASKS.md)。工具不會自行輪流試模型。已安裝完整版的專案不必重裝整套，按同樣規則選用。安裝器不覆寫舊版本。
+
+
 **66 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
