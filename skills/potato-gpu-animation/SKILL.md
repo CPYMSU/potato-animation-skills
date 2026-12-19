@@ -11,6 +11,10 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 
 先依[角色設定](../potato-character-model-sheet/SKILL.md)和[預演](../potato-animation-previs/SKILL.md)鎖定時間表。建立同一份計畫的 --baseline 與候選，再做[跨幀比較](../potato-animation-continuity/SKILL.md)。按[快取規則](../potato-render-cache/SKILL.md)重算。
 
+若有[導演稿](../potato-kling-direction/SKILL.md)，執行 direction.py 並逐鏡提供 --timeline，確認接觸和停頓都受保護。稿件不會自動開啟 mid、變更時間表或呼叫任何生成平台。
+
+生成素材先按[分層規格](../potato-ai-layered-scene/SKILL.md)分離固定底圖與動態組，只對核准的動態組插幀。合成後仍須執行底圖驗證及人工審片。
+
 1. 眨眼、接觸、急轉用直接換畫或停格。鏡頭平移、光影與水波由合成端按時間計算。小幅連續動作試 RIFE。大幅度先補畫，FILM 只列為待獨立驗證候選，本工具沒有安裝或調用 FILM。
 2. 同一格段比較停格、RIFE 配套模型 A 及可用的模型 B。列出版本、異常格、接觸正確性、線條穩定、節奏、重算時間和顯存。先淘汰可見瑕疵，無可見改善保留原有節奏。不得以速度覆蓋畫質問題。
 3. 若只選部分 mid，改其餘段為 hold 或補原畫，重出同版基準與候選。每次執行用一種模型，跨模型按獨立鏡段拆分，交界保留原畫，複核無重複或缺格。

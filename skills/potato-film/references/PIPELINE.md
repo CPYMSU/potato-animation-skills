@@ -2,6 +2,8 @@
 
 新作先交[分鏡漫畫](../../potato-storyboard/references/COMIC.md)與機位圖，附逐句聲音提示。再配聲試演，核對方向、接觸和停頓，最後進正式製作。
 
+以[導演稿](../../potato-kling-direction/SKILL.md)接續分鏡。預演後用實際時間表核對每鏡，精畫前解決接觸與遮擋矛盾，建立[獨立圖層清單](../../potato-ai-layered-scene/SKILL.md)。已鎖定的片段只核對影響範圍。
+
 安排[人工審片](../../potato-human-review/HANDOFF.md)的時間。助理先給動態分鏡，再給完整初剪和逐格頁。修後附同格回看位置，讓人直接確認先前指出的細節。人的觀看與回覆時間另列。
 
 ## 本機試片

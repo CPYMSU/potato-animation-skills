@@ -7,6 +7,8 @@ description: CG animatic, pose-to-pose blocking, timing sheets and contact plann
 
 先排[分鏡漫畫](../potato-storyboard/references/COMIC.md)，把每個事件 ID 連到動態分鏡格段。使用[逐句聲音提示](../potato-voice-direction/SKILL.md)和現有聲帶試時間。步行另用固定機位試[腳掌承重](../potato-cg-acting/WALK.md)，再加入跟拍。
 
+沿用[導演稿](../potato-kling-direction/SKILL.md)的鏡號與動作節拍。先看起幅能否直接進入第一拍，再將保護區和聲音落格對到同版時間表。預演改動後同步更新文字稿。
+
 預演先交正常速度的片段，讓人判斷視線、停頓、切點和情緒，再按[人工審片](../potato-human-review/SKILL.md)提供逐格版本。預演獲肯定的範圍不延伸到新繪的動作。
 
 參照[角色設定](../potato-character-model-sheet/SKILL.md)及[人物表演](../potato-cg-acting/SKILL.md)。方案唯讀。製作時以已核准草圖或 原畫團隊提供的低成本姿勢預演，保留舊版。

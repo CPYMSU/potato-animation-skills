@@ -1,6 +1,6 @@
 # Potato Animation Skills
 
-**17 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
+**19 個給 Codex 的 2D 動畫製作 Skill**，搭配可獨立執行的 Python 工具與離線逐格審片頁。涵蓋角色設定、動態分鏡、表演、底圖驗證、選擇性插幀、合成、聲音和交付。
 
 [下載正式版](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [English quick start](README.en.md) · [製作總覽](skills/potato-film/SKILL.md) · [背景檢查原理](skills/potato-cg-acting/PLATE_LOCK.md) · [MIT](LICENSE)
 
@@ -12,6 +12,16 @@
 python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --comic ferry.html
 python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --html camera.html
 ~~~
+
+## 把分鏡落到每一格
+
+用[離線導演稿](skills/potato-kling-direction/SKILL.md)把動作和聲音寫到同一個鏡號。下例對照半秒的紙船動作與插幀時間表。第 6 格碰水，第 6–9 格禁止插幀。指令只輸出文字，不會連線到 Kling。
+
+~~~sh
+python skills/potato-kling-direction/scripts/direction.py skills/potato-kling-direction/example.json --timeline skills/potato-gpu-animation/example.json
+~~~
+
+生成素材前依[分層合成規格](skills/potato-ai-layered-scene/SKILL.md)區分固定底圖與活動物件。固定鏡頭可用本機合成器按核准清單依序疊圖，檢查每層的透明度與遮罩。手移開後，再用下面的底圖檢查確認原處顏色。
 
 ## 先試一次背景檢查
 
@@ -45,7 +55,7 @@ python tools/demo.py demo-out
 
 ## 安裝到動畫專案
 
-把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 17 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
+把 `../my-short` 改成目標專案路徑。兩條指令先檢查目的地，再複製 19 個相鄰的 Skill 目錄。若有同名目錄，安裝程式會在複製前停止。原專案已有同名 Skill 時，請用獨立專案試用這一版。
 
 ~~~sh
 python tools/install.py ../my-short/.agents/skills --dry-run
@@ -60,17 +70,19 @@ python tools/install.py ../my-short/.agents/skills
 
 說明中的 `skills/` 路徑從本倉庫根目錄起算。安裝到專案後替換成 `.agents/skills/`。`tools/` 以及範例命令留在下載目錄。`potato-gpu-animation` 會載入旁邊的 `potato-cg-acting`，請保持相鄰。使用指令列工具時只讀取可信來源的本機計畫、檔案和程式。
 
-## 十一個核心 Skill
+## 十三個核心 Skill
 
 | Skill | 適用工作 |
 |---|---|
 | [potato-film](skills/potato-film/SKILL.md) | 從劇本到交付，含[三十秒鏡頭表](skills/potato-film/references/TEST_SHOT.md) |
 | [potato-storyboard](skills/potato-storyboard/SKILL.md) | 原文、分鏡漫畫、機位、動作與跨場核對 |
+| [potato-kling-direction](skills/potato-kling-direction/SKILL.md) | 離線導演稿、首幀續動、動作與聲音落格 |
 | [potato-voice-direction](skills/potato-voice-direction/SKILL.md) | 角色選聲、逐句演出提示、空間及語種 |
 | [potato-human-review](skills/potato-human-review/SKILL.md) | 逐格人工目視、點選位置、原話傳回、修後同格複看和[其他感官工作](skills/potato-human-review/EXAMPLES.md) |
 | [potato-character-model-sheet](skills/potato-character-model-sheet/SKILL.md) | 造型、表情、比例、道具與跨鏡參照 |
 | [potato-animation-previs](skills/potato-animation-previs/SKILL.md) | 動態分鏡、姿勢節奏與接觸保護格 |
 | [potato-cg-acting](skills/potato-cg-acting/SKILL.md) | 眨眼、抓放、遮擋、底圖鎖定和審片頁 |
+| [potato-ai-layered-scene](skills/potato-ai-layered-scene/SKILL.md) | 固定底圖、獨立遮罩、前後遮擋與可重算合成 |
 | [potato-gpu-animation](skills/potato-gpu-animation/SKILL.md) | 原畫停格基準、RIFE 中點、前景合成與獨立讀回 |
 | [potato-animation-continuity](skills/potato-animation-continuity/SKILL.md) | 比較固定區、單格閃爍與跨鏡漂移 |
 | [potato-render-cache](skills/potato-render-cache/SKILL.md) | 根據相依內容和雜湊做局部重算 |

@@ -13,6 +13,8 @@ description: CG 角色設定集與跨鏡造型。Use before drawing a new charac
 
 ## 每套造型交付一份設定表
 
+按[導演稿](../potato-kling-direction/SKILL.md)記錄每張圖的用途、已選區域、候選或已選狀態、允許鏡號及版本。首幀核對支撐腳、持物手、運動餘量。造型圖不自動當成開場畫面。
+
 複製下表到鏡頭工作目錄。每列附資產相對路徑、版本與 SHA-256。PowerShell 可用 Get-FileHash。未取得的資料標待補。
 
 |項目|記錄|

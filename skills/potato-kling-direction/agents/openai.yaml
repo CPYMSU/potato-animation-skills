@@ -1,0 +1,4 @@
+interface:
+  display_name: "Potato · 離線導演稿"
+  short_description: "撰寫文字或首幀續動導演稿，對照鏡內節拍、聲音和接觸保護格"
+  default_prompt: "使用 $potato-kling-direction，將這份分鏡寫成離線導演稿，核對跨鏡動作和聲音落格。"

@@ -2,11 +2,21 @@
 
 [繁體中文 and skill index](README.md) · [Download](https://github.com/CPYMSU/potato-animation-skills/releases/latest) · [MIT](LICENSE)
 
-Seventeen Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
+Nineteen Codex skills for 2D animation, with Python tools for checking an approved background, reviewing individual frames, preserving key drawings and scheduling selective inbetweens. The production guides and review UI are in Traditional Chinese. The Python tools work independently of Codex.
 
 ## Story to screen
 
 Start with the [panel reading copy](skills/potato-storyboard/references/COMIC.md) and [camera and dialogue pages](skills/potato-storyboard/references/CHECK.md). Try `python skills/potato-storyboard/scripts/check_board.py skills/potato-storyboard/example.json --comic ferry.html`. The example is a text layout. Add local images for an illustrated copy and pass `--require-images` to reject missing panels. [Direct voices](skills/potato-voice-direction/SKILL.md) to the acting in each shot, time the animatic, then check [foot contact](skills/potato-cg-acting/WALK.md), [faces](skills/potato-cg-acting/FACE.md) and the [interpolation schedule](skills/potato-gpu-animation/REEL.md).
+
+## Time a shot and separate its layers
+
+The [offline Kling directing draft](skills/potato-kling-direction/SKILL.md) formats a text or first-frame prompt and checks it against a 24 fps timeline. Try the paper boat example. Frame 6 marks water contact and frames 6–9 stay protected. The command makes no network requests.
+
+~~~sh
+python skills/potato-kling-direction/scripts/direction.py skills/potato-kling-direction/example.json --timeline skills/potato-gpu-animation/example.json
+~~~
+
+Plan [independent layers](skills/potato-ai-layered-scene/SKILL.md) before generating assets. For a locked camera, the compositor checks an approved manifest, each layer's alpha limits and the untouched plate pixels. Run the plate guard separately for contact details inside the motion region.
 
 ## Run the offline example
 
@@ -36,7 +46,7 @@ python tools/install.py ../my-short/.agents/skills
 
 Start a new Codex session in the target project. Try “Use $potato-film to plan a 30-second shot list from my script. Identify contact poses and frames to protect before commissioning artwork.”
 
-Keep all 17 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
+Keep all 19 directories together. The [GPU pipeline](skills/potato-gpu-animation/SKILL.md) imports the sibling [acting skill](skills/potato-cg-acting/SKILL.md). Paths starting with `skills/` in the guides refer to the checkout. After project installation, use `.agents/skills/`. The installer leaves the top-level example and test runner in the checkout.
 
 ## Production and verification
 

@@ -56,7 +56,8 @@ def run(browser):
         else:
             raise RuntimeError('installer accepted an occupied destination')
         py = [sys.executable, '-X', 'utf8', '-B']
-        for part in ('potato-storyboard/scripts', 'potato-cg-acting/scripts', 'potato-gpu-animation/scripts',
+        for part in ('potato-storyboard/scripts', 'potato-kling-direction/scripts',
+                     'potato-ai-layered-scene/scripts', 'potato-cg-acting/scripts', 'potato-gpu-animation/scripts',
                      'potato-persistent/tests'):
             subprocess.run([*py, '-m', 'unittest', 'discover', '-s', str(target / part)],
                            cwd=temp, env=env, check=True)
