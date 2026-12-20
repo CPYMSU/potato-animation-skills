@@ -5,6 +5,8 @@ description: Kling 動漫打戲、參考圖分工、成片續寫、4.5 Preview �
 
 # 從分鏡寫到可畫的動作
 
+先依[分鏡導演](../potato-film-orchestrator/DIRECTION.md)定下觀眾何時看見答案。依這個順序選圖，避免把結局或未登場角色帶進前段。分鏡格數與模型輸入圖位分開記錄。
+
 預設只寫一段自然動作，保留方向、因果、接觸和後果。格號供剪輯，步幅與細部運鏡交給模型。見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
 
 ## 續拍已採用的動作戲

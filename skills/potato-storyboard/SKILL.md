@@ -1,9 +1,11 @@
 ---
 name: potato-storyboard
-description: 將作者想法、文章、口述、小說、劇本、分場稿或補充意見轉成可連讀的分鏡漫畫、可繪製的逐鏡分鏡，附每句配音提示詞。用於逐鏡與場景合理性審查、分鏡細化、對白與場面調度、跨幕核對、改鏡與交接。Use for prose-to-storyboard adaptation, concrete shot lists, continuity across scenes and per-line voice prompts before previs, art or recording.
+description: 將作者想法、文章、口述、小說、劇本、分場稿或補充意見轉成可連讀的分鏡漫畫、可繪製的逐鏡分鏡，附每句配音提示詞。用於動畫導演、鏡頭語言、視點與揭曉設計、逐鏡與場景合理性審查、分鏡細化、對白與場面調度、跨幕核對、改鏡與交接。Use for prose-to-storyboard adaptation, concrete shot lists, continuity across scenes and per-line voice prompts before previs, art or recording.
 ---
 
 # 從原文到可以畫的分鏡
+
+拆鏡前執行[分鏡導演](../potato-film-orchestrator/DIRECTION.md)。關鍵戲先用文字比較兩種揭曉順序，只畫獲選方案。每鏡寫明視線落點、何時改變觀眾理解、留鏡或切走的原因。先展示分鏡，技術欄位放後頁。
 
 把蓄力、接觸和後果畫成能無聲連讀的構圖。拿掉亮光後，仍應看得清誰改變了局面。 見[畫風選擇](../potato-film-orchestrator/LOOK.md)與[打擊感設計](../potato-film-orchestrator/IMPACT.md)。
 
@@ -47,6 +49,6 @@ description: 將作者想法、文章、口述、小說、劇本、分場稿或�
 
 從下一場第一個必要事實倒查到本場第一次能證明它的畫格。再從原文每項要求順查到鏡號、格號、畫面或聲音證據。留在畫外時要有意圖和證據。需要兩人同處的戲，指出能同時辨認兩人和同一空間的畫格。不能用兩張孤立特寫替代這條證據。
 
-先給人看無說明的分鏡或靜音預演，聽他復述誰本來就在、誰改變了什麼、結果如何。再給純聲及聲畫合版，確認氣息、距離、時代、年齡感和停頓。主觀暗場先聽聲音，再看何時才看得清。對照[人工審片](../potato-human-review/SKILL.md)，本人未回覆的項目保留待看或待聽。
+將以上核對併入同一次新原畫無聲連讀。成片和聽感交作者判斷，無需等待回覆才完成分鏡。作者要求時再做[人工審片](../potato-human-review/SKILL.md)。
 
 長場次可用[本機核對工具](references/CHECK.md)驗證格號、出入、必要事件、同框、接續及配音欄位。工具讀取分鏡紀錄，無法替人判斷畫面和聲音。新修訂先改源句對照及事件，再追到相鄰鏡、角色表、提示詞、聲帶、口型、字幕和[動態預演](../potato-animation-previs/SKILL.md)。保留未變的鏡號與舊版。

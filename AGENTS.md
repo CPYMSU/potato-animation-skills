@@ -1,5 +1,7 @@
 # Potato animation production
 
+Before storyboards or new narrative shots, use [scene direction](skills/potato-film-orchestrator/DIRECTION.md). Choose the audience viewpoint, reveal and reason to hold or cut before parallel work. Only the selected staging goes to art. Fold checks into one silent board read.
+
 Before assigning art, choose or inherit one [visual direction](skills/potato-film-orchestrator/LOOK.md) across workers. For action, use [impact staging](skills/potato-film-orchestrator/IMPACT.md). Keep precise timing internal and send a concise causal performance by default. Do not run style sweeps or repeated media checks.
 
 ## Minimum necessary tools (applies to every agent and persistent resume)

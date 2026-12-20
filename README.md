@@ -55,6 +55,8 @@ python tools/install.py ../my-film/.agents/skills --minimal
 
 ## 把故事排成分鏡漫畫
 
+先用[分鏡導演](skills/potato-film-orchestrator/DIRECTION.md)選擇觀眾視角、揭曉順序和切點。含一場三鏡六格的無對白示例。最小安裝也可用。
+
 先看[連讀頁](skills/potato-storyboard/references/COMIC.md)，再打開機位與配音工作頁。下列範例只有文字格稿和機位圖。加入本機圖片後可用 `--require-images` 檢查缺圖。配聲試演後，再查[腳底支撐](skills/potato-cg-acting/WALK.md)、[臉部合成](skills/potato-cg-acting/FACE.md)和[多鏡插幀位置](skills/potato-gpu-animation/REEL.md)。
 
 ~~~sh
