@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 from pathlib import Path
 import unittest
@@ -11,6 +12,7 @@ class Board(unittest.TestCase):
         t=tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.root=Path(t.name)
+        shutil.copytree(Path(__file__).resolve().parents[1]/"05-kling", self.root/"05-kling")
         self.src=self.root/"shot.json"
         self.data=json.loads((Path(__file__).resolve().parents[1]/"kling45.json").read_text(encoding="utf8"))
         self.data.pop("first_frame")

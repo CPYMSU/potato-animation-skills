@@ -1,5 +1,7 @@
 # Potato animation production
 
+Use [five separate production files](skills/potato-film-orchestrator/FIVE_FILES.md). Store world, cast, script, board and per-shot Kling copy independently. Never concatenate internal material into a model prompt. Send only the selected shot’s prompt body and its approved input images when authorized.
+
 Keep observable scenery, action and established lore separate. Allow ordinary moments without invented symbols or revelations. For reframing approved footage consult [virtual camera](skills/potato-film-orchestrator/VIRTUAL_CAMERA.md). Preserve the original, edit only requested shots and align audio to the edited take.
 
 Before storyboards or new narrative shots, use [scene direction](skills/potato-film-orchestrator/DIRECTION.md). Choose the audience viewpoint, reveal and reason to hold or cut before parallel work. Only the selected staging goes to art. Fold checks into one silent board read.

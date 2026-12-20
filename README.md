@@ -1,5 +1,7 @@
 # Potato Animation Skills
 
+[五份資料分開製作](skills/potato-film-orchestrator/FIVE_FILES.md) · [單鏡提示詞示例](skills/potato-film-orchestrator/05-kling/wheatfield_01.json)。缺少本鏡獨立提示時，不拼接分鏡或設定代替。
+
 已有影片可用[後期虛擬攝影機](skills/potato-film-orchestrator/VIRTUAL_CAMERA.md)調整推拉、跟拍、停格、變速與命中震動。提供 RTX CUDA、NVENC 與 CPU 路徑。
 
 [選定全片畫風](skills/potato-film-orchestrator/LOOK.md) → [設計張力與打擊感](skills/potato-film-orchestrator/IMPACT.md) → 以簡短動作描述交接。

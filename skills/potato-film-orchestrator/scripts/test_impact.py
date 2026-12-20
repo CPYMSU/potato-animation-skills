@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ class Impact(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root=Path(folder.name)
         home=Path(__file__).resolve().parents[1]
+        shutil.copytree(Path(__file__).resolve().parents[1]/"05-kling", self.root/"05-kling")
         self.src=self.root/"shot.json"
         self.src.write_bytes((home/"impact15.json").read_bytes())
         self.board=home/"impact15-board.json"

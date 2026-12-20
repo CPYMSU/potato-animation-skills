@@ -1,5 +1,6 @@
 """Prepare a Kling 4.5 Preview web handoff offline. No uploads, API or account access."""
 import argparse
+from five_files import read_prompt
 from impact import compile_hits, place
 from board_review import review, write_review
 import json
@@ -24,10 +25,6 @@ def words(s):
     return s.strip()
 
 
-def seconds(frame):
-    return f"{frame/24:.3f}".rstrip("0").rstrip(".")
-
-
 def reference(root, name):
     if name is None:
         return {"state":"missing"}
@@ -43,7 +40,7 @@ def reference(root, name):
     return {"state":"present","file":name,"size":[w,h]}
 
 
-def packet(data,root,final=False,multi=None):
+def packet(data,root,final=False,multi=None,*,archive_only=False):
     check(set(data)<={"mode","style","shots","aspect","first_frame","last_frame"},
           "Only Keyframes text, first frame, or first and last frame are supported")
     mode=data["mode"]
@@ -66,7 +63,8 @@ def packet(data,root,final=False,multi=None):
         check(not ({"first_frame","last_frame"} & data.keys()),"Text mode takes no frames")
     shots=data["shots"]
     check(isinstance(shots,list) and shots,"Missing shots")
-    lines=[words(data["style"])]
+    check(len(shots)==1 or archive_only, "One shot per Kling prompt. Split 04 and 05 by shot ID.")
+    words(data["style"])
     total=0
     ids=[]
     impacts=[]
@@ -83,9 +81,8 @@ def packet(data,root,final=False,multi=None):
             if s["join"]=="continue":
                 check(opening==words(shots[i-1]["ending"]),"Continuity mismatch")
             else:
-                lines.append(words(s["transition"]))
-        lines.append(f"第{i+1}鏡　"+words(s["camera"]))
-        lines.append(("承接首幀，" if not i and refs else "")+opening)
+                words(s["transition"])
+        words(s["camera"])
         start=1
         timing=s.get("timing","free")
         check(timing in ("free","windows"),"Use free or windows")
@@ -95,26 +92,18 @@ def packet(data,root,final=False,multi=None):
             check(type(a) is int and type(b) is int and a==start and a<=b<=n,"Gap or overlap")
             check(kind in ("move","protected","hold"),"Unknown beat")
             action=words(action)
-            if timing=="windows":
-                lines.append(f"約 {seconds(total+a-1)}–{seconds(total+b)} 秒　"+action)
-            elif "performance" not in s:
-                lines.append(action)
             start=b+1
         check(start==n+1,"Incomplete shot")
-        if "performance" in s:
-            lines.append(words(s["performance"]))
         for hit in compile_hits(s):
             place(hit,total)
             impacts.append(hit)
         for frame,cue in s.get("sound",[]):
             check(type(frame) is int and 1<=frame<=n,"Sound outside shot")
             words(cue)
-        lines.append(words(s["ending"]))
+        words(s["ending"])
         total+=n
     check(total%24==0 and (multi is not None or 72<=total<=1080),"Use a 3–45 whole-second job. Regroup shots without retiming.")
-    if "Last frame" in refs:
-        lines.append("最後自然銜接指定尾幀的姿勢與構圖。")
-    lines.append("保持手繪風格，不加字幕、旁白、對白或配樂。")
+    prompt="" if archive_only else read_prompt(root,ids[0])
     settings=dict(model="Kling 4.5 Preview",mode="Keyframes",duration=total//24,
                   resolution="1080p" if final else "480p Draft",aspect=aspect,outputs=1,
                   frames=refs,shots=ids,status="missing_reference" if any(
@@ -125,7 +114,7 @@ def packet(data,root,final=False,multi=None):
     if multi is not None:
         settings.update(model=multi["model"],resolution=multi["resolution"],mode="multi-reference",
                         verified_limit=multi["verified_limit"])
-    return settings,"\n".join(lines)+"\n"
+    return settings,prompt
 
 
 def attach(video,folder,settings,mix=None):
@@ -156,7 +145,9 @@ def export(src,out,final=False,video=None,mix=None,board=None,receipt=None,multi
     check(not mix or video,"--mix requires --clip")
     data=json.loads(src.read_text(encoding="utf-8-sig"))
     check(not multi or (board and not final),"Multi-reference requires --board and its own resolution")
-    settings,prompt=packet(data,src.parent,final,json.loads(multi.read_text(encoding="utf-8-sig")) if multi else None)
+    archive_only=video is not None and not board
+    settings,prompt=packet(data,src.parent,final,json.loads(multi.read_text(encoding="utf-8-sig")) if multi else None,
+                           archive_only=archive_only)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         job=Path(tmp)/"job"
@@ -170,7 +161,7 @@ def export(src,out,final=False,video=None,mix=None,board=None,receipt=None,multi
             settings["status"]=report["status"]
             settings["review_fingerprint"]=report["fingerprint"]
         else:
-            settings["status"]="draft_only"
+            settings["status"]="archive_only" if archive_only else "draft_only"
         if settings.get("impacts"):
             notes=[]
             for hit in settings["impacts"]:
@@ -181,7 +172,8 @@ def export(src,out,final=False,video=None,mix=None,board=None,receipt=None,multi
             (job/"mix-cues.json").write_text(json.dumps(notes,ensure_ascii=False,indent=2),encoding="utf8")
         if video:
             attach(video,job,settings,mix)
-        (job/("prompt.txt" if settings["status"]=="reviewed_offline" else "draft.txt")).write_text(prompt,encoding="utf8")
+        if not archive_only:
+            (job/("prompt.txt" if settings["status"]=="reviewed_offline" else "draft.txt")).write_text(prompt,encoding="utf8")
         (job/"settings.json").write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding="utf8")
         job.rename(out)
     return settings

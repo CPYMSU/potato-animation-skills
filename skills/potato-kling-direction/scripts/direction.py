@@ -93,7 +93,7 @@ if __name__ == '__main__':
             plan = load(path)
             check(plan['shot'] not in plans, 'duplicate timeline')
             plans[plan['shot']] = plan
-    result = draft(load(args.script), plans)
+    result = '內部格表，勿貼入 Kling。使用 05 單鏡提示。\n' + draft(load(args.script), plans)
     if args.out:
         with args.out.open('x', encoding='utf-8') as out:
             print(result, file=out)
