@@ -5,6 +5,8 @@ description: CG 離線插幀、幀生成與 Windows GPU 後期。Use with approv
 
 # 原畫與本機插幀
 
+已合成影片的運鏡、跟拍、震動與短停優先走[後期虛擬攝影機](../potato-film-orchestrator/VIRTUAL_CAMERA.md)，按需啟用 CUDA 與 NVENC。這條路徑跳過下方插幀比較和逐格驗圖。
+
 **影片預設 [A+B 製作](../potato-film-orchestrator/SKILL.md)，優先於下文舊流程。** 每鏡一張完整母版，安全區域加環境微動。C 運鏡和 D 表演按需選用。先讀[失敗原因](../potato-film-orchestrator/FAILURES.md)。禁止預設 24 格整景、拆肢、分開生成再拼接。每張新原畫只看一次美術及劇本符合度。成片由作者觀看，免逐鏡、逐格、聽音與重複審查。只對指定問題診斷，另有要求才研究。
 
 

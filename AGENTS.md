@@ -1,5 +1,7 @@
 # Potato animation production
 
+Keep observable scenery, action and established lore separate. Allow ordinary moments without invented symbols or revelations. For reframing approved footage consult [virtual camera](skills/potato-film-orchestrator/VIRTUAL_CAMERA.md). Preserve the original, edit only requested shots and align audio to the edited take.
+
 Before storyboards or new narrative shots, use [scene direction](skills/potato-film-orchestrator/DIRECTION.md). Choose the audience viewpoint, reveal and reason to hold or cut before parallel work. Only the selected staging goes to art. Fold checks into one silent board read.
 
 Before assigning art, choose or inherit one [visual direction](skills/potato-film-orchestrator/LOOK.md) across workers. For action, use [impact staging](skills/potato-film-orchestrator/IMPACT.md). Keep precise timing internal and send a concise causal performance by default. Do not run style sweeps or repeated media checks.

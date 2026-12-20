@@ -1,5 +1,7 @@
 # Potato Animation Skills
 
+已有影片可用[後期虛擬攝影機](skills/potato-film-orchestrator/VIRTUAL_CAMERA.md)調整推拉、跟拍、停格、變速與命中震動。提供 RTX CUDA、NVENC 與 CPU 路徑。
+
 [選定全片畫風](skills/potato-film-orchestrator/LOOK.md) → [設計張力與打擊感](skills/potato-film-orchestrator/IMPACT.md) → 以簡短動作描述交接。
 
 [分鏡與送件核對](skills/potato-film-orchestrator/STORY_PREFLIGHT.md)先檢查每拍的意義、實際送圖及跨段接點。未通過只出草稿。
